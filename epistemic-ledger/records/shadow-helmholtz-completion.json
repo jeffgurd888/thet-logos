@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 780,
+  "strict": 16616,
+  "total": 17259
+ },
+ "claim": "P-B (the Helmholtz verdict on the weld): the full real-valued Helmholtz form left open by ShadowRingWeldPin is PROVED at the finite seat (helmholtz_full_form): every antisymmetric edge field splits into its gradient and circulation parts (helmholtz_split_drop), the parts are orthogonal (helmholtz_pairing_self_eq_zero), the circulation data is recovered exactly (helmholtz_circulation_eq), and the split is unique (helmholtz_unique_fields). K-SHADOW-RING did NOT fire. FINDING F-T14-1: the house ruler counts 11 theorems in this module; the board record said 10 \u2014 the ruler governs. The finite form only: no gravity object is constructed and Dial 2 stays 0. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14c integration): fence PASS 3182/3182 (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS); targeted + root builds PASS (root 9391 jobs); census TOTAL 17259 by the house ruler",
+ "id": "shadow-helmholtz-completion",
+ "kill_id": null,
+ "module": "lean/ThetLogos/ShadowHelmholtzCompletion.lean",
+ "status": "standing",
+ "tier": "T1"
+}

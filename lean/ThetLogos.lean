@@ -225,3 +225,7 @@ import ThetLogos.SwimMemoryTheoremPin
 import ThetLogos.RiemannZeroCountPin
 import ThetLogos.NestedShellPin
 import ThetLogos.SpectromagneticBridgePin
+import ThetLogos.CorrectionTermPin
+import ThetLogos.ShadowHelmholtzCompletion
+import ThetLogos.AbsorptionExhibitPin
+import ThetLogos.TROEncompassmentPin

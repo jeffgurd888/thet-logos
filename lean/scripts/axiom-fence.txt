@@ -3810,3 +3810,59 @@ ThetLogos.mem_zetaStripBox
 ThetLogos.zetaStripBox_finite
 ThetLogos.distinctZeroCount_eq_zero_of_nonpos
 ThetLogos.distinctZeroCount_mono
+
+# ── CorrectionTermPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.CorrectionTermPin
+ThetLogos.corrExhibitField_outflow
+ThetLogos.pairingCorrectionNontrivial_proved
+ThetLogos.corrExhibitPotential_sum_eq_zero
+ThetLogos.pairingCorrectionRepresentativeFree_proved
+ThetLogos.corrExhibitCurrent_antisymm
+ThetLogos.corrExhibitCurrent_outflow
+ThetLogos.corrExhibitCurrent_rim
+ThetLogos.pairingCorrection_test_eval
+ThetLogos.pairingDefect_eq_pairingCorrection
+ThetLogos.pairingCorrection_unique
+ThetLogos.pairingCorrection_inj
+ThetLogos.pairing_exact_iff_outflow_eq_zero
+ThetLogos.pairingCorrection_indicator_eq_neg_rimFlux
+ThetLogos.pairingCorrectionCharacterization_holds
+
+# ── ShadowHelmholtzCompletion — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.ShadowHelmholtzCompletion
+ThetLogos.helmUnitWeight_symm
+ThetLogos.helmUnitWeight_nonneg
+ThetLogos.helmUnitWeight_pos
+ThetLogos.flowVec_helmUnitWeight
+ThetLogos.helmholtz_split_drop
+ThetLogos.helmholtz_pairing_self_eq_zero
+ThetLogos.helmholtz_unique_fields
+ThetLogos.helmholtz_split_obstruction
+ThetLogos.vortexComponent_dropVec
+ThetLogos.helmholtz_circulation_eq
+ThetLogos.helmholtz_full_form
+
+# ── AbsorptionExhibitPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.AbsorptionExhibitPin
+ThetLogos.absExhibitLoop_antisymm
+ThetLogos.absExhibitLoop_diverge_zero
+ThetLogos.absComponent_exhibit_loop
+ThetLogos.absComponent_exhibit_shifted
+ThetLogos.absComponent_add
+ThetLogos.absComponent_dropVec
+ThetLogos.absComponent_const
+ThetLogos.absComponent_const_independent
+ThetLogos.absIndependenceClaim_false
+
+# ── TROEncompassmentPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.TROEncompassmentPin
+ThetLogos.tro_correspondence_abstract
+ThetLogos.tro_correspondence_scalar
+ThetLogos.tro_correspondence_matrix
+ThetLogos.troScaledNorm_nonneg
+ThetLogos.troScaledNorm_eq_zero
+ThetLogos.troScaledNorm_add_le
+ThetLogos.troScaledNorm_smul
+ThetLogos.troScaledNorm_ternary_le
+ThetLogos.troScaledNorm_cubic_fails
+ThetLogos.norm_seam_statement

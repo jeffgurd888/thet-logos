@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 780,
+  "strict": 16616,
+  "total": 17259
+ },
+ "claim": "P-E (the TRO encompassment): the correspondence holds at the abstract, scalar, and matrix readings (tro_correspondence_abstract / _scalar / _matrix), and the seam is LOCATED exactly at the cubic norm law: the scaled norm N(a) = 2||a|| is a genuine norm reading (nonnegative, definite, homogeneous, triangle and ternary bounds all proved) that FAILS the cubic norm identity (troScaledNorm_cubic_fails), and norm_seam_statement pins the seam there. K-TRO-SEAM did NOT fire \u2014 the seam sits inside the carried axioms, where predicted. The encompassment therefore holds up to the located seam and no further. NO CLAIM beyond the finite correspondence.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14c integration): fence PASS 3182/3182 (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS); targeted + root builds PASS (root 9391 jobs); census TOTAL 17259 by the house ruler",
+ "id": "tro-encompassment-pin",
+ "kill_id": "K-TRO-SEAM",
+ "module": "lean/ThetLogos/TROEncompassmentPin.lean",
+ "status": "partial",
+ "tier": "T1"
+}

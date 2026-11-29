@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 780,
+  "strict": 16616,
+  "total": 17259
+ },
+ "claim": "P-A (the correction term, interrogated): the characterization is PROVED (pairingCorrectionCharacterization_holds). The outflow correction term of the S-2 adjoint pairing is not bookkeeping: it is unique (pairingCorrection_unique), injective (pairingCorrection_inj), nontrivial (pairingCorrectionNontrivial_proved), representative-free, and equals the negative rim flux (pairingCorrection_indicator_eq_neg_rimFlux); the naive pairing is exact iff the outflow vanishes (pairing_exact_iff_outflow_eq_zero). K-CORRECTION-TRIVIAL did NOT fire. A characterization of a finite pairing's defect \u2014 not a gravity object, not a continuum statement. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14c integration): fence PASS 3182/3182 (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS); targeted + root builds PASS (root 9391 jobs); census TOTAL 17259 by the house ruler",
+ "id": "correction-term-pin",
+ "kill_id": "K-CORRECTION-TRIVIAL",
+ "module": "lean/ThetLogos/CorrectionTermPin.lean",
+ "status": "standing",
+ "tier": "T1"
+}
