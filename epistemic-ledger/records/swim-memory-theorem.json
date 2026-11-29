@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 776,
+  "strict": 16572,
+  "total": 17215
+ },
+ "claim": "SWIM Brick 1 (the memory theorem) PROVED as stated on the finite seat: swim_memory_theorem \u2014 a history is remembered exactly when a state-1 time exists in it; supported by the up/down run computations, same-input determinacy, and projection separation. K-SWIM-MEMORY did NOT fire: the equivalence holds as pinned. Finite-seat statement only; no continuum memory claim. NO CLAIM beyond the seat.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14b integration): fence PASS 3138/3138; targeted + root builds PASS (root 9387 jobs; attempt 1 OOM-killed at the root job, exit 137, NO VERDICT, attempt 2 PASS); census TOTAL 17215 by the house ruler",
+ "id": "swim-memory-theorem",
+ "kill_id": null,
+ "module": "lean/ThetLogos/SwimMemoryTheoremPin.lean",
+ "status": "standing",
+ "tier": "T1"
+}

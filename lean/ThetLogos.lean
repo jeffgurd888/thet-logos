@@ -218,3 +218,10 @@ import ThetLogos.TripletGenerationBrick1
 import ThetLogos.RouteFreeTestBrick
 import ThetLogos.SnapOrderTestBrick
 import ThetLogos.GeomEntropyArmsTestBrick
+import ThetLogos.NegativeDensityExhibit
+import ThetLogos.NegativeDensityFinOne
+import ThetLogos.NegativeDensityKill
+import ThetLogos.SwimMemoryTheoremPin
+import ThetLogos.RiemannZeroCountPin
+import ThetLogos.NestedShellPin
+import ThetLogos.SpectromagneticBridgePin

@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 776,
+  "strict": 16572,
+  "total": 17215
+ },
+ "claim": "Nested-Shell Brick 0 statement pin (0 theorems by design): the nested seat is pinned (nestedSeatW, nestedCharge on Fin 5, nestedBoundaryDrop) and the exterior statement is posed in owned vocabulary (nestedExteriorStatement). K-NEST-EXTERIOR is ARMED, untested: whether the exterior of a nested shell is forced by the boundary drop is the Brick 1 question. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14b integration): fence PASS 3138/3138; targeted + root builds PASS (root 9387 jobs; attempt 1 OOM-killed at the root job, exit 137, NO VERDICT, attempt 2 PASS); census TOTAL 17215 by the house ruler",
+ "id": "nested-shell-pin",
+ "kill_id": "K-NEST-EXTERIOR",
+ "module": "lean/ThetLogos/NestedShellPin.lean",
+ "status": "standing",
+ "tier": "T1"
+}

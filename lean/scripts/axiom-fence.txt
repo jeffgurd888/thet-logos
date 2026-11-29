@@ -3764,3 +3764,49 @@ import ThetLogos.TripletGenerationBrick1
 ThetLogos.genReplication_eq
 ThetLogos.dial1_coincide_kill_fires
 ThetLogos.generation_forcing_target_false
+
+# ── NegativeDensityExhibit — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.NegativeDensityExhibit
+ThetLogos.nedExhibitFam_charge
+ThetLogos.nedExhibitFam_entropy
+ThetLogos.nedExhibitFam_density
+ThetLogos.nedExhibit_entropy_unbounded
+ThetLogos.nedExhibit_density_unbounded_below
+ThetLogos.nedExhibit_no_max_entropy
+ThetLogos.nedExhibit_no_negative_extreme
+ThetLogos.nedExhibit_rhs_empty
+
+# ── NegativeDensityFinOne — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.NegativeDensityFinOne
+ThetLogos.nedFinOneCharge
+ThetLogos.nedFinOneEntropy
+ThetLogos.nedFinOneDensity
+ThetLogos.nedFinOne_entropy_unbounded
+ThetLogos.nedFinOne_no_max_entropy
+ThetLogos.nedFinOne_zeroCharge_iff
+
+# ── NegativeDensityKill — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.NegativeDensityKill
+ThetLogos.nedFinOneDensity_eq
+ThetLogos.nedFinOneDensityFun_at_quarter
+ThetLogos.nedFinOneDensityFun_nonneg_of_nonpos
+ThetLogos.nedFinOneDensityFun_pos_of_two_le_abs
+ThetLogos.nedFinOneDensityFun_gt_quarter_of_band
+ThetLogos.nedFinOneDensityFun_exists_min
+ThetLogos.ned_kNED_fires
+ThetLogos.ned_K_NED_witness
+
+# ── SwimMemoryTheoremPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.SwimMemoryTheoremPin
+ThetLogos.swimHistoryUp_run
+ThetLogos.swimHistoryDown_run
+ThetLogos.swimHistory_same_input
+ThetLogos.swimProjection_separates
+ThetLogos.swim_memory_theorem
+
+# ── RiemannZeroCountPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.RiemannZeroCountPin
+ThetLogos.mem_zetaStripBox
+ThetLogos.zetaStripBox_finite
+ThetLogos.distinctZeroCount_eq_zero_of_nonpos
+ThetLogos.distinctZeroCount_mono

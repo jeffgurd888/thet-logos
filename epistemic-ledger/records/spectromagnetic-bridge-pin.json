@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 776,
+  "strict": 16572,
+  "total": 17215
+ },
+ "claim": "Spectromagnetic Bridge Brick 0 statement pin (0 theorems by design): the bridge statement (smgBridgeStatement) and the potential-blindness statement (smgPotentialBlindness) are pinned in owned vocabulary, welded by construction to the ShadowRingWeldPin and SpectralMagnetismExhibit seats. K-SMG-BRIDGE is ARMED, untested; K-SHADOW-RING remains armed separately on its own record. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14b integration): fence PASS 3138/3138; targeted + root builds PASS (root 9387 jobs; attempt 1 OOM-killed at the root job, exit 137, NO VERDICT, attempt 2 PASS); census TOTAL 17215 by the house ruler",
+ "id": "spectromagnetic-bridge-pin",
+ "kill_id": "K-SMG-BRIDGE",
+ "module": "lean/ThetLogos/SpectromagneticBridgePin.lean",
+ "status": "standing",
+ "tier": "T1"
+}

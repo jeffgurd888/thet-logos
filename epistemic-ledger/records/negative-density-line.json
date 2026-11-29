@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 776,
+  "strict": 16572,
+  "total": 17215
+ },
+ "claim": "The negative-density line is COMPLETE. Exhibit (Brick 2a): over the integer charge family the entropy and density functionals are unbounded (entropy unbounded above, density unbounded below, no maximum entropy, no negative extreme, candidate RHS empty). FinOne (Brick 2b): on the Fin 1 seat the density function is computed exactly (nedFinOneDensity_eq and its quarter-band lemmas). Kill (Brick 2c): K-NED FIRED in proved form (ned_kNED_fires with explicit witness ned_K_NED_witness) \u2014 the candidate identity's solution set on the seat is empty, so the identity as posed has no model. Nothing here speaks about real densities or continuum entropy. NO CLAIM beyond the finite seats.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14b integration): fence PASS 3138/3138; targeted + root builds PASS (root 9387 jobs; attempt 1 OOM-killed at the root job, exit 137, NO VERDICT, attempt 2 PASS); census TOTAL 17215 by the house ruler",
+ "id": "negative-density-line",
+ "kill_id": "K-NED",
+ "module": "lean/ThetLogos/NegativeDensityKill.lean",
+ "status": "standing",
+ "tier": "T1"
+}

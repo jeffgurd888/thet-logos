@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 776,
+  "strict": 16572,
+  "total": 17215
+ },
+ "claim": "RH3-1 (finite counting shadow only): the strip box zetaStripBox T is a finite set (zetaStripBox_finite, membership characterized by mem_zetaStripBox), and the distinct zero count over it is zero when the height is nonpositive and monotone in the height (distinctZeroCount_eq_zero_of_nonpos, distinctZeroCount_mono). This counts lattice points of the pin's own finite box definition; sigma = 1 is UNTOUCHED and nothing here is about the zeros of zeta. The Riemann board remains NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Lean kernel (T14b integration): fence PASS 3138/3138; targeted + root builds PASS (root 9387 jobs; attempt 1 OOM-killed at the root job, exit 137, NO VERDICT, attempt 2 PASS); census TOTAL 17215 by the house ruler",
+ "id": "riemann-zero-count",
+ "kill_id": null,
+ "module": "lean/ThetLogos/RiemannZeroCountPin.lean",
+ "status": "standing",
+ "tier": "T1"
+}
