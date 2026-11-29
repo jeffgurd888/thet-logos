@@ -234,3 +234,10 @@ import ThetLogos.TurnedAdjointPair
 import ThetLogos.EBShapeSpec
 import ThetLogos.InversionSplitSpec
 import ThetLogos.ThermalStringB0
+import ThetLogos.TSTVertexSeat
+import ThetLogos.TSTVertexFaces
+import ThetLogos.TSTVertexNoUniversal
+import ThetLogos.TSTVertexCoupling
+import ThetLogos.TSTVertexTurn
+import ThetLogos.TSTVertexTransport
+import ThetLogos.TSTVertexSpec

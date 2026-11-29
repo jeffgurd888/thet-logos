@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M4b: sub-verdict (b), the INVERSION SPLIT, PROVED on the derived seats, and the exam SAT. invP_sq (the transported inversion squares to the identity), invP_turn_anticommute (inversion and quarter-turn anticommute on the pair seat), E_odd (the derived E-face is odd under the inversion \u2014 polar) and B_even (the derived B-face is even \u2014 axial), all proved from the computed coordinates of the derived faces; the derived pair thereby assembles into the banked P3+P4 specification (ThetLogos.EBInversionSpec). Q1' CLOSES MIXED: turn proved on the graded seat (existential), universal form killed (M3), inversion split proved, coupling derived = -2*sigma3. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-spec",
+ "kill_id": null,
+ "module": "lean/ThetLogos/TSTVertexSpec.lean",
+ "status": "standing",
+ "tier": "T1"
+}

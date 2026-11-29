@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M3: the UNIVERSAL form of the turn relation, KILLED at full rank. no_universal_turn: there is NO function of the E-face alone that produces the B-face for all pairs \u2014 the pairs A = 2e12 and (1+i)*sigma1 have the SAME E-face (sigma1) but DIFFERENT B-faces (sigma2 versus sigma1) (Eface_pauli1 / Bface_pauli1 / Eface_scaled_pauli1 / Bface_scaled_pauli1 / pauli1_ne_pauli2). K-TST-VERTEX FIRES \u2014 against the universal reading ONLY: the turn relation is a property of duality-aligned pairs on the graded seat, not a consequence of adjoint-pair-hood alone. The existential form on this seat stands (TSTVertexTurn). NO CLAIM beyond the kill's exact scope.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-no-universal",
+ "kill_id": "K-TST-VERTEX",
+ "module": "lean/ThetLogos/TSTVertexNoUniversal.lean",
+ "status": "killed",
+ "tier": "T1"
+}

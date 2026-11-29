@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M1b: the DERIVED FACES. From the seat's data alone, the two faces are computed: E_eq and B_eq give the faces explicitly (the Pauli faces on the graded seat); cartesian (the pair is the Cartesian pair of its faces), E_selfadj / B_selfadj (both faces self-adjoint), E_ne_zero / B_ne_zero. The faces are DERIVED, not inserted: this is the pair the rest of Q1' examines. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-faces",
+ "kill_id": null,
+ "module": "lean/ThetLogos/TSTVertexFaces.lean",
+ "status": "standing",
+ "tier": "T1"
+}

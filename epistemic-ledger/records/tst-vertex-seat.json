@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M1a: the GRADED SEAT for the TST vertex exam \u2014 the seat definitions (5 definitions, 0 theorems by design) on which the derived pair of Q1' lives: the graded matrix seat and the face projections Eface / Bface. Statement-and-definition grade only; the exam's content is in M1b\u2013M4b. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-seat",
+ "kill_id": null,
+ "module": "lean/ThetLogos/TSTVertexSeat.lean",
+ "status": "standing",
+ "tier": "T2"
+}

@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' coupling brick: the coupling is DERIVED, not inserted. E_mul_B : E * B = i*sigma3 and B_mul_E : B * E = -i*sigma3 (computed products of the derived faces), and coupling_eq : couplingOp E B = -2 * sigma3 \u2014 the derived coupling is -2*sigma3 \u2014 with coupling_ne_zero and fieldObs_coupling (the derived pair assembles into B0's FieldObservables with that coupling value, filling the slot B0 left uninterpreted and P3 required empty until derived). Zero's Q1' safeguard is met: the value appears from the faces' algebra, nowhere upstream. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-coupling",
+ "kill_id": "K-TURN-BUILT-IN",
+ "module": "lean/ThetLogos/TSTVertexCoupling.lean",
+ "status": "standing",
+ "tier": "T1"
+}

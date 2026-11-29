@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M2: sub-verdict (a), the TURN relation, PROVED in its existential form on the graded seat. The turn under test is P1's pairTurn J(x,y) = (-y,x) on the pair seat, defined from the pair structure alone; the faces are read in by the entry-coordinate retraction coords (defined from matrix entries alone). coords_E / coords_B compute the faces' coordinates ((1,0) and (0,1)); turnM_pauli1 / turnM_pauli2 fix the turn's action on the Pauli basis; turn_rel : coords B = pairTurn (coords E). The same statement is FALSE for other pairs (see M3) \u2014 the relation is a theorem about THIS derived pair on its graded seat. NO CLAIM beyond the seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-turn",
+ "kill_id": "K-TURN-TRIVIAL",
+ "module": "lean/ThetLogos/TSTVertexTurn.lean",
+ "status": "standing",
+ "tier": "T1"
+}

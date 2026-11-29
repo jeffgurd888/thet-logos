@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 792,
+  "strict": 16671,
+  "total": 17314
+ },
+ "claim": "Q1' brick M4a: the TRANSPORT of the inversion. The inversion on the matrix seat (negative transpose) is transported to the flip invP (a, b) = (-a, b) on the pair seat, and the transport is a THEOREM: pauli1_transpose / pauli2_transpose (sigma1 symmetric, sigma2 antisymmetric \u2014 the split's origin is the transpose parity of the faces, computed, not assigned), turnM_add / turnM_smul (the turn is linear on the pair seat), transport_turn and transport_inv (the transported operators correspond). NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14g integration): fence PASS 3237/3237; targeted builds 7/7 PASS + root build PASS 9403 jobs; census TOTAL 17314 by the house ruler. Q1' overall verdict: MIXED (see the module records).",
+ "id": "tst-vertex-transport",
+ "kill_id": null,
+ "module": "lean/ThetLogos/TSTVertexTransport.lean",
+ "status": "standing",
+ "tier": "T1"
+}

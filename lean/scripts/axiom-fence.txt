@@ -3899,3 +3899,55 @@ ThetLogos.InversionSplitSpec.faces_coincide_selfneg
 ThetLogos.EBInversionSpec.inv_turn_E
 ThetLogos.EBInversionSpec.turn_inv_E
 ThetLogos.ebInversionSpec_consistent
+
+# ── TSTVertexFaces — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexFaces
+ThetLogos.TSTVertex.E_eq
+ThetLogos.TSTVertex.B_eq
+ThetLogos.TSTVertex.cartesian
+ThetLogos.TSTVertex.E_selfadj
+ThetLogos.TSTVertex.B_selfadj
+ThetLogos.TSTVertex.E_ne_zero
+ThetLogos.TSTVertex.B_ne_zero
+
+# ── TSTVertexNoUniversal — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexNoUniversal
+ThetLogos.TSTVertex.Eface_pauli1
+ThetLogos.TSTVertex.Bface_pauli1
+ThetLogos.TSTVertex.Eface_scaled_pauli1
+ThetLogos.TSTVertex.Bface_scaled_pauli1
+ThetLogos.TSTVertex.pauli1_ne_pauli2
+ThetLogos.TSTVertex.no_universal_turn
+
+# ── TSTVertexCoupling — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexCoupling
+ThetLogos.TSTVertex.E_mul_B
+ThetLogos.TSTVertex.B_mul_E
+ThetLogos.TSTVertex.coupling_eq
+ThetLogos.TSTVertex.coupling_ne_zero
+ThetLogos.TSTVertex.fieldObs_coupling
+
+# ── TSTVertexTurn — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexTurn
+ThetLogos.TSTVertex.coords_E
+ThetLogos.TSTVertex.coords_B
+ThetLogos.TSTVertex.star_Umat
+ThetLogos.TSTVertex.turnM_pauli1
+ThetLogos.TSTVertex.turnM_pauli2
+ThetLogos.TSTVertex.turn_rel
+
+# ── TSTVertexTransport — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexTransport
+ThetLogos.TSTVertex.pauli1_transpose
+ThetLogos.TSTVertex.pauli2_transpose
+ThetLogos.TSTVertex.turnM_add
+ThetLogos.TSTVertex.turnM_smul
+ThetLogos.TSTVertex.transport_turn
+ThetLogos.TSTVertex.transport_inv
+
+# ── TSTVertexSpec — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.TSTVertexSpec
+ThetLogos.TSTVertex.invP_sq
+ThetLogos.TSTVertex.invP_turn_anticommute
+ThetLogos.TSTVertex.E_odd
+ThetLogos.TSTVertex.B_even
