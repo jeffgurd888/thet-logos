@@ -229,3 +229,5 @@ import ThetLogos.CorrectionTermPin
 import ThetLogos.ShadowHelmholtzCompletion
 import ThetLogos.AbsorptionExhibitPin
 import ThetLogos.TROEncompassmentPin
+import ThetLogos.QuarterTurnPair
+import ThetLogos.TurnedAdjointPair

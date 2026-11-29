@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 782,
+  "strict": 16626,
+  "total": 17269
+ },
+ "claim": "P2 of the quarter-turn lane: the TURNED adjoint pair \u2014 pairStarFlip (the componentwise adjoint flip (star p.1, star p.2)) composed with the quarter-turn: turnedPair = pairStarFlip \u2218 pairTurn, with turnedPair_apply, turnedPair_sq (square = -id) and turnedPair_four (fourth power = id) proved. RENAMED AT INTEGRATION under Zero's naming ruling (2026-11-29 02:41 EST): the lane's original name pairFlip collided with EdgeSignature.pairFlip (component swap, census) \u2014 Zero ruled the NEW one changes: pairFlip \u2192 pairStarFlip, pairFlip_fst/snd/involutive \u2192 pairStarFlip_fst/snd/involutive; pairStarFlip is BONES's working name under the ruling and Zero may strike it later; EdgeSignature's pairFlip keeps its name, untouched. Lane rename commit b587e10 (quarter-turn-lane), lane rebuild PASS (olean 57,896 B). NO CLAIM beyond the finite pair seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14d integration): fence PASS 3192/3192 (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS after starvation under the post-reboot lane pileup \u2014 Mover yield arbitration); targeted + root builds PASS (root 9393 jobs; root attempt 1 also reboot-killed, NO VERDICT, attempt 2 PASS); census TOTAL 17269 by the house ruler",
+ "id": "turned-adjoint-pair",
+ "kill_id": "K-TURN-BUILT-IN",
+ "module": "lean/ThetLogos/TurnedAdjointPair.lean",
+ "status": "standing",
+ "tier": "T1"
+}

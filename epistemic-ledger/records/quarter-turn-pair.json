@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 782,
+  "strict": 16626,
+  "total": 17269
+ },
+ "claim": "P1 of the quarter-turn lane: the quarter-turn operator on the bare pair, pairTurn (x, y) = (-y, x) over a ring, with pairTurn_fst / pairTurn_snd (components), pairTurn_sq (J^2 = -id: two turns negate both components) and pairTurn_four (J^4 = id). Pure bookkeeping at specification grade, exactly as the lane framed it. K-TURN-TRIVIAL's condition is MET for the bare-pair seat (the lane's own assessment): the bare-pair turn closes entirely from the component definitions. K-TURN-BUILT-IN does NOT fire (nothing was inserted upstream; the identities are computed from the definition). NO CLAIM beyond the bare-pair seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14d integration): fence PASS 3192/3192 (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS after starvation under the post-reboot lane pileup \u2014 Mover yield arbitration); targeted + root builds PASS (root 9393 jobs; root attempt 1 also reboot-killed, NO VERDICT, attempt 2 PASS); census TOTAL 17269 by the house ruler",
+ "id": "quarter-turn-pair",
+ "kill_id": "K-TURN-TRIVIAL",
+ "module": "lean/ThetLogos/QuarterTurnPair.lean",
+ "status": "standing",
+ "tier": "T1"
+}

@@ -3866,3 +3866,19 @@ ThetLogos.troScaledNorm_smul
 ThetLogos.troScaledNorm_ternary_le
 ThetLogos.troScaledNorm_cubic_fails
 ThetLogos.norm_seam_statement
+
+# ── QuarterTurnPair — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.QuarterTurnPair
+ThetLogos.pairTurn_fst
+ThetLogos.pairTurn_snd
+ThetLogos.pairTurn_sq
+ThetLogos.pairTurn_four
+
+# ── TurnedAdjointPair — T14 names (INTEG-EVERYTHING T14, 2026-11-29; pairStarFlip per Zero's naming ruling) ──
+import ThetLogos.TurnedAdjointPair
+ThetLogos.pairStarFlip_fst
+ThetLogos.pairStarFlip_snd
+ThetLogos.pairStarFlip_involutive
+ThetLogos.turnedPair_apply
+ThetLogos.turnedPair_sq
+ThetLogos.turnedPair_four
