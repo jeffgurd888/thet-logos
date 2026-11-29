@@ -3951,3 +3951,45 @@ ThetLogos.TSTVertex.invP_sq
 ThetLogos.TSTVertex.invP_turn_anticommute
 ThetLogos.TSTVertex.E_odd
 ThetLogos.TSTVertex.B_even
+
+# ── SpinBondExchange — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.SpinBondExchange
+ThetLogos.SpinBond.bond_eq
+ThetLogos.SpinBond.bond_eq_pauli
+ThetLogos.SpinBond.liftL_mul_liftR
+ThetLogos.SpinBond.liftR_mul_liftL
+ThetLogos.SpinBond.swapM_sq
+
+# ── SpinBondSpectrum — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.SpinBondSpectrum
+ThetLogos.SpinBond.bond_eigenvalues
+ThetLogos.SpinBond.bond_mulVec_basisVec00
+ThetLogos.SpinBond.bond_mulVec_basisVec11
+ThetLogos.SpinBond.bond_mulVec_singlet
+ThetLogos.SpinBond.bond_mulVec_tripMid
+ThetLogos.SpinBond.bond_sq
+ThetLogos.SpinBond.swapM_mulVec_basisVec
+ThetLogos.SpinBond.swapM_mulVec_singlet
+ThetLogos.SpinBond.swapM_mulVec_tripMid
+
+# ── SpinBondHam — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.SpinBondHam
+ThetLogos.SpinBond.ham_eigenvalues
+ThetLogos.SpinBond.ham_levels_J_neg
+ThetLogos.SpinBond.ham_levels_J_pos
+ThetLogos.SpinBond.ham_mulVec_singlet
+ThetLogos.SpinBond.ham_mulVec_tripMid
+ThetLogos.SpinBond.spinDot_eigenvalues
+ThetLogos.SpinBond.spinDot_mulVec_singlet
+ThetLogos.SpinBond.spinDot_mulVec_tripMid
+
+# ── SpinBondEntangle — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.SpinBondEntangle
+ThetLogos.SpinBond.innerProd_singletN_prodVec
+ThetLogos.SpinBond.innerProd_singletN_self
+ThetLogos.SpinBond.lagrange_fin2
+ThetLogos.SpinBond.overlap_bound
+ThetLogos.SpinBond.singletN_apply_00
+ThetLogos.SpinBond.singletN_apply_01
+ThetLogos.SpinBond.singletN_apply_10
+ThetLogos.SpinBond.singletN_apply_11

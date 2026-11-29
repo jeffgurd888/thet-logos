@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 797,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "SPIN-2: the bond's SPECTRUM, computed. bond_sq (the bond's square in closed form), its actions bond_mulVec_singlet / bond_mulVec_tripMid / bond_mulVec_basisVec00 / bond_mulVec_basisVec11 on the named vectors, and bond_eigenvalues (the bond's eigenvalue set as computed); likewise the spin-dot operator's actions (spinDot_mulVec_singlet / spinDot_mulVec_tripMid) and spinDot_eigenvalues. Every value is the output of the finite computation on the derived bond \u2014 none is assumed. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14h integration): fence PASS 3267/3267; targeted builds 5/5 PASS + root build PASS 9408 jobs; census TOTAL 17344 by the house ruler",
+ "id": "spin-bond-spectrum",
+ "kill_id": "K-SPIN-BUILT-IN",
+ "module": "lean/ThetLogos/SpinBondSpectrum.lean",
+ "status": "standing",
+ "tier": "T1"
+}

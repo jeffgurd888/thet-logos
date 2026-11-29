@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 797,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "SPIN-3 (Hamiltonian): the two-site Hamiltonian built from the bond, with its actions ham_mulVec_singlet / ham_mulVec_tripMid computed, ham_eigenvalues (the level set as computed), and the level orderings ham_levels_J_pos / ham_levels_J_neg \u2014 for positive coupling the singlet level lies below the triplet level, for negative coupling the order reverses, both as proved finite statements about the computed spectrum. NO CLAIM beyond the finite seat; no continuum or physical-system reading is asserted.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14h integration): fence PASS 3267/3267; targeted builds 5/5 PASS + root build PASS 9408 jobs; census TOTAL 17344 by the house ruler",
+ "id": "spin-bond-ham",
+ "kill_id": null,
+ "module": "lean/ThetLogos/SpinBondHam.lean",
+ "status": "standing",
+ "tier": "T1"
+}

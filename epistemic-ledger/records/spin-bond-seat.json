@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 797,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "SPIN-0: the Spin Bond SEAT \u2014 9 definitions, 0 theorems by design (12 definitions across the line per the lane's corrected count: 9 here + 3 in SpinBondEntangle). The two-site seat built on the Q1' derived faces: the left/right lifts (liftL / liftR) of a face operator to the two-site space, the swap operator swapM, and the named vectors basisVec, prodVec, singlet, tripMid. Definition grade only; the bond itself is defined in SpinBondExchange. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14h integration): fence PASS 3267/3267; targeted builds 5/5 PASS + root build PASS 9408 jobs; census TOTAL 17344 by the house ruler",
+ "id": "spin-bond-seat",
+ "kill_id": null,
+ "module": "lean/ThetLogos/SpinBondSeat.lean",
+ "status": "standing",
+ "tier": "T2"
+}

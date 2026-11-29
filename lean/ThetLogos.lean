@@ -241,3 +241,8 @@ import ThetLogos.TSTVertexCoupling
 import ThetLogos.TSTVertexTurn
 import ThetLogos.TSTVertexTransport
 import ThetLogos.TSTVertexSpec
+import ThetLogos.SpinBondSeat
+import ThetLogos.SpinBondExchange
+import ThetLogos.SpinBondSpectrum
+import ThetLogos.SpinBondHam
+import ThetLogos.SpinBondEntangle

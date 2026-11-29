@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 797,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "SPIN-1: the BOND, defined from the Q1' DERIVED faces \u2014 bond = E(x)E + B(x)B + sigma3(x)sigma3 on the two-site seat, with bond_eq_pauli / bond_eq fixing the bond as the Pauli-form sum of the derived faces (Pauli values enter ONLY via the proved Q1' face theorems E_eq / B_eq). The exchange algebra is computed: swapM_sq (swap squares to the identity), liftL_mul_liftR / liftR_mul_liftL (cross-lift products), swapM_mulVec_basisVec / _singlet / _tripMid (swap acts as site exchange on the named vectors). K-SPIN-WELD did NOT fire \u2014 the bond is welded from derived faces, not postulated. K-SPIN-BUILT-IN did NOT fire \u2014 the exchange identity is computed over all 256 entries of the two-site operators; no eigenvalue is inserted upstream. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14h integration): fence PASS 3267/3267; targeted builds 5/5 PASS + root build PASS 9408 jobs; census TOTAL 17344 by the house ruler",
+ "id": "spin-bond-exchange",
+ "kill_id": "K-SPIN-WELD",
+ "module": "lean/ThetLogos/SpinBondExchange.lean",
+ "status": "standing",
+ "tier": "T1"
+}

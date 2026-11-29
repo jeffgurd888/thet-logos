@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 797,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "SPIN-3 (entanglement side): the singlet's normalization and overlaps, computed on the seat: singletN_apply_00 / _01 / _10 / _11 (the normalized singlet's entries), innerProd_singletN_self (unit norm), innerProd_singletN_prodVec (orthogonality to the product vector), lagrange_fin2 (the finite Lagrange identity used), and overlap_bound (the proved bound on product-state overlap with the singlet). The entanglement content is exactly these finite statements \u2014 no measure or continuum claim. NO CLAIM beyond the finite seat.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14h integration): fence PASS 3267/3267; targeted builds 5/5 PASS + root build PASS 9408 jobs; census TOTAL 17344 by the house ruler",
+ "id": "spin-bond-entangle",
+ "kill_id": null,
+ "module": "lean/ThetLogos/SpinBondEntangle.lean",
+ "status": "standing",
+ "tier": "T1"
+}
