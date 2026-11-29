@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 784,
+  "strict": 16637,
+  "total": 17280
+ },
+ "claim": "P4 of the turn-spec lane: the INVERSION SPLIT SPECIFICATION \u2014 the inversion half of the Q1' exam: an inversion operator P with P^2 = 1 under which the E-face is odd (polar) and the B-face even (axial), stated as requirement fields on candidate data (E_odd / B_even, never constructions), plus the compatibility requirement that inversion and P3's quarter-turn anticommute. Proved at specification grade: inv_bijective, faces_coincide_selfneg, EBInversionSpec.inv_turn_E / turn_inv_E (the anticommutation consequences on the E-face), and ebInversionSpec_consistent. The inversion split the Q1' derivation must exhibit is thereby pinned as an exam requirement; the derived-side proof lives in the Q1' modules (T14g). No concrete pair is claimed by this brick. Specification grade (T2/T5) per the module's own header. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14e integration): fence PASS 3203/3203; targeted + root builds PASS (root 9395 jobs, attempt 2 \u2014 attempt 1 killed by VM reboot, NO VERDICT); census TOTAL 17280 by the house ruler",
+ "id": "inversion-split-spec",
+ "kill_id": "K-TURN-BUILT-IN",
+ "module": "lean/ThetLogos/InversionSplitSpec.lean",
+ "status": "standing",
+ "tier": "T2"
+}

@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 784,
+  "strict": 16637,
+  "total": 17280
+ },
+ "claim": "P3 of the turn-spec lane: the E/B SHAPE SPECIFICATION \u2014 the exam Q1' must pass, written as a structure of requirements on a derived pair of field observables: two observables on one seat, B required to be the quarter-turn image of E via the requirement field turn_rel on independently given candidate data (B is never DEFINED as the turn of E), and a coupling slot typed Option with the requirement coupling_empty : coupling = none \u2014 no coupling value is written anywhere in the line. Proved at specification grade: turn_B / turn_four_E / turn_four_B (the turn acts on the required shape with order 4), turn_bijective, E_eq_zero_iff, and ebShapeSpec_consistent (the requirements are jointly satisfiable as stated). No concrete pair of observables is claimed to satisfy the specification by this brick. Specification / definition grade (T2/T5) per the module's own header. K-TURN-BUILT-IN does NOT fire \u2014 Zero's Q1' safeguard is the brick's stated design. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14e integration): fence PASS 3203/3203; targeted + root builds PASS (root 9395 jobs, attempt 2 \u2014 attempt 1 killed by VM reboot, NO VERDICT); census TOTAL 17280 by the house ruler",
+ "id": "eb-shape-spec",
+ "kill_id": "K-TURN-BUILT-IN",
+ "module": "lean/ThetLogos/EBShapeSpec.lean",
+ "status": "standing",
+ "tier": "T2"
+}

@@ -231,3 +231,5 @@ import ThetLogos.AbsorptionExhibitPin
 import ThetLogos.TROEncompassmentPin
 import ThetLogos.QuarterTurnPair
 import ThetLogos.TurnedAdjointPair
+import ThetLogos.EBShapeSpec
+import ThetLogos.InversionSplitSpec

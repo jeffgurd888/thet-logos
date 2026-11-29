@@ -3882,3 +3882,20 @@ ThetLogos.pairStarFlip_involutive
 ThetLogos.turnedPair_apply
 ThetLogos.turnedPair_sq
 ThetLogos.turnedPair_four
+
+# ── EBShapeSpec — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.EBShapeSpec
+ThetLogos.EBShapeSpec.turn_B
+ThetLogos.EBShapeSpec.turn_four_E
+ThetLogos.EBShapeSpec.turn_four_B
+ThetLogos.EBShapeSpec.turn_bijective
+ThetLogos.EBShapeSpec.E_eq_zero_iff
+ThetLogos.ebShapeSpec_consistent
+
+# ── InversionSplitSpec — T14 names (INTEG-EVERYTHING T14, 2026-11-29) ──
+import ThetLogos.InversionSplitSpec
+ThetLogos.InversionSplitSpec.inv_bijective
+ThetLogos.InversionSplitSpec.faces_coincide_selfneg
+ThetLogos.EBInversionSpec.inv_turn_E
+ThetLogos.EBInversionSpec.turn_inv_E
+ThetLogos.ebInversionSpec_consistent
