@@ -246,3 +246,4 @@ import ThetLogos.SpinBondExchange
 import ThetLogos.SpinBondSpectrum
 import ThetLogos.SpinBondHam
 import ThetLogos.SpinBondEntangle
+import ThetLogos.ThermalRingPin

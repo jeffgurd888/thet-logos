@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 798,
+  "strict": 16701,
+  "total": 17344
+ },
+ "claim": "The RING PIN: Zero's ring-closure seeing of 2026-11-29 03:31 EST, seated as a definition pin in the TST-B0 pattern (fired by his word 03:33 EST). The ring's objects and shape: gravity -> thermal sorting -> charge separation -> collapse -> Schwinger pair production -> matter/mass -> mass as the only static thermal equilibrium point -> that point attracts the fall (gravity) \u2014 the last arrow returning to the first seat, closure carried as coherence data in TheRing. Six structures (ThermalSorting, SchwingerProduction reusing B0's Collapse + MatterProduction, MassSeat, StaticEquilibriumPoint with uniqueness as a requirement slot, FallAttraction, TheRing), reusing B0's ChargeSeparatedState / Collapse / MatterProduction without redefinition. Definitions only \u2014 no theorems, no instances, no mechanism; it is NOT a theorem that the ring closes in nature. DESTINATION NAME, stamped at integration under Zero's ruling of 2026-11-29 04:51\u201304:52 EST: the FallAttraction seat is named Gravity as a DESTINATION \u2014 the name marks where the ring's shape arrives, gates on the pin's face (K-RING-GRAVITY armed; no G, no force formula, no fall law in the module); NAME != DERIVATION. The stamp is the one deliberate divergence from the lane-banked blob (ring-lane 149b441, a8bf2e52; stamped census copy 3953f44f), recorded here on the record's face. Kills armed on the face: K-RING-MATTER, K-RING-GRAVITY, K-RING-BUILT-IN; K-TST-MATTER stays armed; the matter step sits behind H1; dial 2 untouched (G a free positive input, K-GHUNT-INPUT). Classification T5 / FRONTIER per the module's own header. 0 strict BY DESIGN. Dial effect: NONE. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14i integration): fence PASS 3267/3267 (registry unchanged \u2014 the pin carries no theorems); targeted build of the STAMPED pin PASS (olean 239,840 B) + root build PASS 9409 jobs (attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS); census TOTAL 17344 unchanged by the house ruler, modules 798",
+ "id": "thermal-ring-pin",
+ "kill_id": "K-RING-GRAVITY",
+ "module": "lean/ThetLogos/ThermalRingPin.lean",
+ "status": "frontier",
+ "tier": "T5"
+}
