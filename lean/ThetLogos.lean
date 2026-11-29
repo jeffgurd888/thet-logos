@@ -233,3 +233,4 @@ import ThetLogos.QuarterTurnPair
 import ThetLogos.TurnedAdjointPair
 import ThetLogos.EBShapeSpec
 import ThetLogos.InversionSplitSpec
+import ThetLogos.ThermalStringB0

@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 785,
+  "strict": 16637,
+  "total": 17280
+ },
+ "claim": "TST Brick 0 (TST-B0): the Thermal String Theory DEFINITION LOCK, fired by Zero's ruling of 2026-11-28 23:32 EST with his definitional ruling on the face (2026-11-28 23:28 EST: 'TST=Framework'; 'TST supersedes QTST', 23:27 EST). Definitions and structures only \u2014 the TST string seat S = (Sigma, dSigma, Q) as a provisionally accepted definitional candidate (a one-dimensional boundary structure proposed to maintain/constrain/encode a thermodynamic charge-separated state; NOT assumed a fundamental vibrating string; charge-holding a hypothesis, not a property), ChargeSeparatedState, TSTStringSeat, Collapse, AdjointPairVertex, FieldObservables (its coupling an uninterpreted slot \u2014 no coupling value constructed anywhere, per B0 restriction 2), MatterProduction. No theorems, no instances, no physical conclusions. Classification T5 foundational research specification per the module's own header. 0 strict BY DESIGN \u2014 a definition lock proves nothing. Dial effect: NONE. NO CLAIM.",
+ "date": "2026-11-29",
+ "dossier": null,
+ "evidence": "Lean kernel (T14f integration): fence PASS 3203/3203 (registry unchanged \u2014 the module carries no theorems; attempt 1 killed by VM reboot, NO VERDICT; attempt 2 PASS); targeted + root builds PASS (root 9396 jobs); census TOTAL 17280 unchanged by the house ruler, modules 785",
+ "id": "thermal-string-b0",
+ "kill_id": null,
+ "module": "lean/ThetLogos/ThermalStringB0.lean",
+ "status": "standing",
+ "tier": "T5"
+}
