@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 769,
+  "strict": 16541,
+  "total": 17184
+ },
+ "claim": "Dial-1 candidate C1 (the generation number forced by the tripotent grading of the ternary TRO) is KILLED at proof rank. Brick 0 pinned the seat (I32 := Fin 32, I96 := I32 x Fin 3, genReplication := card I96 / card I32, tripotentGradeCard). Brick 1 proved genReplication = 3 from the seat's own index data, proved dial1CoincideKill on the Fin 2 witness seat, and REFUTED generationForcingTarget: one grade-card function would have to return both 2 and 3 at the same input. The numerical agreement of genReplication and tripotentGradeCard is coincidence-grade, not a derivation. K-DIAL1-COINCIDE fired; Dial 1 = 0; WP1 stands (count ZERO enrollable candidates); the ternary-triplet route to Dial 1 is CLOSED. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Dossier: Dial-1 ternary-triplet scope 2026-11-27 (sections 4-6); T14a integration 2026-11-28. Lean kernel: fence PASS 3107/3107; targeted + root builds PASS (root 9380 jobs); census TOTAL 17184 by the house ruler",
+ "id": "triplet-generation-pin",
+ "kill_id": "K-DIAL1-COINCIDE",
+ "module": "lean/ThetLogos/TripletGenerationBrick1.lean",
+ "status": "killed",
+ "tier": "T1"
+}

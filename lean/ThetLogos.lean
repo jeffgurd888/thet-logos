@@ -209,3 +209,12 @@ import ThetLogos.ThreeRoutesBrick2
 import ThetLogos.TriunityInstancePin
 import ThetLogos.RecursiveTurmoilPin
 import ThetLogos.RecursiveTurmoilBrick1
+import ThetLogos.GHuntPin
+import ThetLogos.GHuntScalePin
+import ThetLogos.GHuntA2Pin
+import ThetLogos.GHuntVerdictPin
+import ThetLogos.TripletGenerationPin
+import ThetLogos.TripletGenerationBrick1
+import ThetLogos.RouteFreeTestBrick
+import ThetLogos.SnapOrderTestBrick
+import ThetLogos.GeomEntropyArmsTestBrick

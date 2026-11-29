@@ -3715,3 +3715,52 @@ ThetLogos.turmoil_orbit_exhibit
 ThetLogos.iterate_dichotomy
 ThetLogos.geom_orbit_fin
 ThetLogos.turmoil_unbound_kill
+
+# ── RouteFreeTestBrick — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.RouteFreeTestBrick
+ThetLogos.free_lower_entropy
+ThetLogos.route_free_kill
+
+# ── SnapOrderTestBrick — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.SnapOrderTestBrick
+ThetLogos.snap_skip_condenses
+ThetLogos.snap_skip_not_via_motion
+ThetLogos.snap_order_kill
+
+# ── GeomEntropyArmsTestBrick — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.GeomEntropyArmsTestBrick
+ThetLogos.arm_one_entropy_zero
+ThetLogos.arm_one_balanced
+ThetLogos.arm_one_kill
+ThetLogos.arm_three_geom_eq
+ThetLogos.arm_three_balancedA
+ThetLogos.arm_three_balancedB
+ThetLogos.arm_three_kill
+
+# ── GHuntScalePin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.GHuntScalePin
+ThetLogos.ghunt_laplacianOp_scaling
+ThetLogos.ghunt_laplacianOp_scaling_fun
+ThetLogos.ghunt_sepU_scaling
+ThetLogos.ghunt_pairU_scaling
+ThetLogos.ghunt_totalU_scaling
+ThetLogos.ghunt_totalU_scaling_sign
+
+# ── GHuntA2Pin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.GHuntA2Pin
+ThetLogos.ghunt_a2_separated_cited
+ThetLogos.ghunt_a2_affine_cited
+ThetLogos.ghunt_a2_coeff_ne_zero_cited
+ThetLogos.ghunt_grpose_decision_cited
+ThetLogos.ghunt_a2_grade
+
+# ── GHuntVerdictPin — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.GHuntVerdictPin
+ThetLogos.ghunt_verdict_card
+ThetLogos.ghunt_verdict_no_mover
+
+# ── TripletGenerationBrick1 — T14 names (INTEG-EVERYTHING T14, 2026-11-28) ──
+import ThetLogos.TripletGenerationBrick1
+ThetLogos.genReplication_eq
+ThetLogos.dial1_coincide_kill_fires
+ThetLogos.generation_forcing_target_false

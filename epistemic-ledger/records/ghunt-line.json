@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 769,
+  "strict": 16541,
+  "total": 17184
+ },
+ "claim": "The G-hunt is CLOSED. Verdict: G is derived at NONE of the three owned seats. Poisson seat: the candidate input functionals (lap constant, diagonal, row sums, max entry) are all nonconstant on the seat class (K-GHUNT-INPUT fired at proof rank, G-1). Newton seat (G-2, citation grade): on the two-body seat every pair potential is an input or a reparametrization of one; a2 is imported from continuum analysis, not derived (K-GHUNT-IMPORT recorded on the record's face). Shadow seat: no derived functional exists on the Fin 2 shadow cone. The mover brick (a proved mover-plus-exhibition theorem on an owned seat) is named and UNFOUND; anything toward it is FRONTIER. Dial 2 = 0. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Dossier: G-hunt bricks G-0..G-3 (GHuntPin, GHuntScalePin, GHuntA2Pin, GHuntVerdictPin); T14a integration 2026-11-28. Lean kernel: fence PASS 3107/3107; targeted + root builds PASS; census TOTAL 17184 by the house ruler",
+ "id": "ghunt-line",
+ "kill_id": "K-GHUNT-INPUT",
+ "module": "lean/ThetLogos/GHuntVerdictPin.lean",
+ "status": "standing",
+ "tier": "T1"
+}

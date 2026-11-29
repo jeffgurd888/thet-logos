@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 769,
+  "strict": 16541,
+  "total": 17184
+ },
+ "claim": "K-SNAP-ORDER fired at proof rank (skip form): on the Fin 4 archetype seats (mover m = 2i+1 mod 4, snap rho = i+2 mod 4), snapAfterMover is NOT monotone for the divisibility order (witness 0 <= 2 with images 2, 0) and NOT monotone for the reverse-divisibility order (witness 1 <= 3 with images 3, 1); the divisibility order does not transport through the snap. The mod-4 shadow of the claim dies on both readings; the real-line original was already out of owned vocabulary. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Dossier: continuum carried-kills test bricks, bench program 2026-11-28; T14a integration 2026-11-28. Lean kernel: fence PASS 3107/3107; targeted + root builds PASS; census TOTAL 17184 by the house ruler",
+ "id": "snap-order-test",
+ "kill_id": "K-SNAP-ORDER",
+ "module": "lean/ThetLogos/SnapOrderTestBrick.lean",
+ "status": "killed",
+ "tier": "T1"
+}

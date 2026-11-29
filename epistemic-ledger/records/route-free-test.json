@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 769,
+  "strict": 16541,
+  "total": 17184
+ },
+ "claim": "The continuum cycle's derived-form route claim (routeOrder on the real archetype) was already refuted at T13; this brick carried the FREE-form companion: no order structure on the jump set forces the route order either (routeOrderFree refuted on the Fin 3 archetype by the swap permutation, fixing 0, swapping 1 and 2, verified a bijection commuting with the route map). K-ROUTE-FREE fired at proof rank. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Dossier: continuum carried-kills test bricks, bench program 2026-11-28; T14a integration 2026-11-28. Lean kernel: fence PASS 3107/3107; targeted + root builds PASS; census TOTAL 17184 by the house ruler",
+ "id": "route-free-test",
+ "kill_id": "K-ROUTE-FREE",
+ "module": "lean/ThetLogos/RouteFreeTestBrick.lean",
+ "status": "killed",
+ "tier": "T1"
+}

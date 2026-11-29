@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 769,
+  "strict": 16541,
+  "total": 17184
+ },
+ "claim": "K-GEOM-ENTROPY fired on ALL THREE arms; the geomForcesEntropy line is CLOSED. Arm 1 (definitional): on Fin 2 x Fin 2 the geometry varies at frozen entropy (entropy-blind: entropy depends only on the mass histogram; mass-preserving geometry moves exist). Arm 3 (witness): on Fin 2 the capstone's own entropy operator has entropyV 0 = entropyV 1 while geomWitness separates the same pair, on both the mass and log readings. Arm 2 (implication form) fired at T13. Geometry does not force entropy in any armed reading. NO CLAIM.",
+ "date": "2026-11-28",
+ "dossier": null,
+ "evidence": "Dossier: continuum carried-kills test bricks, bench program 2026-11-28; T14a integration 2026-11-28. Lean kernel: fence PASS 3107/3107; targeted + root builds PASS; census TOTAL 17184 by the house ruler",
+ "id": "geom-entropy-arms-test",
+ "kill_id": "K-GEOM-ENTROPY",
+ "module": "lean/ThetLogos/GeomEntropyArmsTestBrick.lean",
+ "status": "killed",
+ "tier": "T1"
+}
