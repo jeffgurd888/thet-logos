@@ -4003,3 +4003,11 @@ ThetLogos.gravitySelfSeatSolves_transport
 ThetLogos.gravitySelfSeatSolves_rescaling
 ThetLogos.gravity_no_self_mover
 ThetLogos.gravity_mover_attempt_card
+
+# ── TSTCollapseNoTime — Q2' integration names (2026-11-30) ──
+import ThetLogos.TSTCollapseNoTime
+ThetLogos.TSTCollapseTime.timedA_width
+ThetLogos.TSTCollapseTime.timedB_width
+ThetLogos.TSTCollapseTime.timedA_tick
+ThetLogos.TSTCollapseTime.timedB_tick
+ThetLogos.TSTCollapseTime.no_derived_collapse_time

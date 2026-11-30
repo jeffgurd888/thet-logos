@@ -249,3 +249,5 @@ import ThetLogos.SpinBondEntangle
 import ThetLogos.ThermalRingPin
 import ThetLogos.ThermalGradientPin
 import ThetLogos.GravityMoverPin
+import ThetLogos.TSTCollapseTimePin
+import ThetLogos.TSTCollapseNoTime
