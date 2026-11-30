@@ -248,3 +248,4 @@ import ThetLogos.SpinBondHam
 import ThetLogos.SpinBondEntangle
 import ThetLogos.ThermalRingPin
 import ThetLogos.ThermalGradientPin
+import ThetLogos.GravityMoverPin

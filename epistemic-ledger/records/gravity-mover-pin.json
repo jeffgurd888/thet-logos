@@ -1,0 +1,16 @@
+{
+ "census_at_landing": {
+  "modules": 800,
+  "strict": 16708,
+  "total": 17351
+ },
+ "claim": "The GRAVITY MOVER attempt (gate 1's doorway): the minimal breaker named by the ceiling audit, the D2 mover brick ghuntDialTwoMoverForm, attempted as an admissibility test of every seat class the G-0 registry criteria admit - and STOPPED at Brick 1. Class L (linear source-multiplier seat; every field-equation seat in the audited registry): the wall is now KERNEL-PROVED at class level - at every nonzero coupling the seat's solution theory is the theory at coupling 1, rescaled (gravitySeatSolves_scaling, gravitySeat_exists_scaling), so no ratio exists in this class to audit; its mover form is proved EMPTY (gravity_no_linear_mover, proof rank). Class Q (quadratic self-sourced seat, L phi = kappa . phi^2 - the one nonlinear shape that escapes operator scaling): the wall is KERNEL-PROVED - for any two nonzero couplings the solution sets are in bijection by field rescaling, even the sign transports (gravitySelfSeatSolves_transport, gravitySelfSeatSolves_rescaling); its mover form is proved EMPTY (gravity_no_self_mover, proof rank). Class U (unified two-coefficient ratio, the 160/3 shape): K-BREAKER-IMPORT fires at DESIGN level, unchanged - the only in-tree instance's ancestry is the imported Gilkey form (cited grades, G-0/G-2) plus input Dirac/Yukawa data; no derived input-free Dirac exists in-tree to build a new instance from. The Pauli/spin invariants (-2, -3) were audited and NOT seated: ancestry clean, but placement would be a definition wearing a costume (G-0 criterion (a)), secondarily K-BREAKER-NOTGRAVITY. K-BREAKER-BUILT-IN does not fire (no seat reverse-engineered around a target number); K-BREAKER-NOTGRAVITY does not fire on Classes L/Q (field-equation seats of the registry's own pattern; their failure is proved scale-blindness, not seat identity). The verdict card (gravity_mover_attempt_card) cites ghunt_verdict_no_mover, never re-proved (K-GHUNT-DUP). The mover ghuntDialTwoMoverForm remains named and UNFOUND. The seat wears Zero's DESTINATION NAME Gravity (ruled 2026-11-29 04:51-04:52 EST): NAME != DERIVATION; gate 1 UNPASSED, gates 2-4 not part of this build and not gestured at. 7 strict by the house ruler. Dial effect: NONE - Dial 2 = 0. NO CLAIM.",
+ "date": "2026-11-30",
+ "dossier": null,
+ "evidence": "Lean kernel (Gravity Mover integration, 2026-11-30): axiom fence PASS 3274/3274 (registry 3267 + 7 new declarations; every registered declaration's axiom set within {propext, Classical.choice, Quot.sound}; the seven GravityMoverPin theorems each on exactly that set - lane axiom spot-check completed beforehand, STATUS addendum ed69bb8); targeted build PASS 9033 jobs, main-tree olean BYTE-IDENTICAL to the lane bank (209,328 B, sha256 6e96e7fa...); root build PASS 9411 jobs; zero-sorry PASS 815 files; census by the house ruler TOTAL 17351, FILES 815, FWD 736, strict 16708, modules 800. Lane bank gravity-mover-lane 1a7ff1dd (attempt 9 BUILD PASS after two in-place proof repairs, statements unchanged); source sha256 e9c5f39a... (hash gate PASS, disk == banked blob, same-command).",
+ "id": "gravity-mover-pin",
+ "kill_id": "K-BREAKER-IMPORT",
+ "module": "lean/ThetLogos/GravityMoverPin.lean",
+ "status": "frontier",
+ "tier": "T5"
+}
