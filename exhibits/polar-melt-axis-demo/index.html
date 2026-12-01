@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Melt, the Gap, and the Intermediate Axis — a demonstration</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0c0e;
+        --panel: #121518;
+        --panel-2: #171b1f;
+        --line: #262c31;
+        --ink: #e8e6e0;
+        --ink-dim: #9aa0a3;
+        --ink-faint: #6b7176;
+        --x-red: #ff5a52;
+        --y-blue: #5b9dff;
+        --z-green: #43d97e;
+        --paper: #f2efe6;
+        --accent: #d8c58f;
+        --gold: #e8b34b;
+        --bad: #ff7a6b;
+        --ice: #a8d8f0;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+        font-size: 16px;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 22px 14px 44px; }
+
+      header { margin-bottom: 18px; }
+      .plate {
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        border-bottom: 1px solid var(--line); padding-bottom: 14px;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+        font-size: clamp(27px, 7vw, 42px); letter-spacing: 0.01em; margin: 0; color: var(--paper);
+      }
+      .plate .no {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-faint); white-space: nowrap;
+      }
+      .subtitle {
+        font-family: Georgia, "Times New Roman", serif; font-style: italic;
+        font-size: clamp(16px, 4.4vw, 20px); color: var(--ink-dim); margin: 12px 0 0;
+      }
+      .subtitle b { color: var(--ink); font-style: normal; font-weight: 600; }
+
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px; margin-bottom: 16px;
+      }
+      .card h2 {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-dim); margin: 0 0 12px; font-weight: 600;
+      }
+      .card p { margin: 0 0 10px; font-size: 16px; }
+      .card p:last-child { margin-bottom: 0; }
+      .dim { color: var(--ink-dim); } .faint { color: var(--ink-faint); }
+      .small { font-size: 13.5px; }
+
+      /* the fence card — the honesty lines, on the face, up top */
+      .fence-card { border-color: var(--accent); background: var(--panel-2); }
+      .fence-card .stamp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        display: inline-block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+        border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 5px 10px; margin: 0 0 12px;
+      }
+      .fence-card p { font-size: 16px; }
+      .fence-card p b { color: var(--paper); }
+
+      #cv {
+        width: 100%; height: 340px; display: block; border-radius: 8px;
+        background: radial-gradient(120% 90% at 50% 38%, #141a20 0%, #0a0c0e 70%);
+        touch-action: none; cursor: grab;
+      }
+      #cv:active { cursor: grabbing; }
+      @media (min-width: 700px) { #cv { height: 420px; } }
+      .hint { font-size: 13.5px; color: var(--ink-faint); margin-top: 8px; }
+
+      .state-line { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+      .chip {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; background: var(--panel-2); color: var(--ink-dim); white-space: nowrap;
+      }
+      .chip b { color: var(--ink); font-weight: 600; }
+      .chip.state-stable b { color: var(--z-green); }
+      .chip.state-flip b { color: var(--bad); }
+      .chip.state-building b { color: var(--gold); }
+
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+      button {
+        font: inherit; font-size: 15px; min-height: 48px; padding: 10px 16px;
+        border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2);
+        color: var(--ink); cursor: pointer;
+      }
+      button:hover { border-color: var(--ink-faint); }
+      button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      button.primary { border-color: var(--accent); color: var(--accent); }
+      button.danger { border-color: var(--bad); color: var(--bad); }
+      .btnrow-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--ink-faint); width: 100%; margin-top: 4px;
+      }
+
+      .slider-block { margin: 14px 0; }
+      .slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .slider-head .name { font-size: 16px; }
+      .slider-head .val {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13.5px; color: var(--ink);
+      }
+      .rank { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.06em; }
+      .rank.smallest { color: var(--x-red); } .rank.intermediate { color: var(--gold); } .rank.largest { color: var(--z-green); }
+      input[type="range"] { width: 100%; height: 48px; accent-color: var(--accent); }
+      .axisdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: baseline; }
+      .dot-a { background: var(--x-red); } .dot-b { background: var(--y-blue); } .dot-c { background: var(--z-green); }
+
+      .melt-big {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 15px; color: var(--ice); margin: 4px 0 2px;
+      }
+      .melt-big b { color: var(--paper); font-size: 19px; }
+
+      /* moments ranked live */
+      .moment-row { margin: 12px 0; }
+      .moment-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .moment-head .name { font-size: 16px; }
+      .moment-head .val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+      .mbar { height: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); margin-top: 6px; overflow: hidden; }
+      .mbar .fill { height: 100%; }
+      .fill-a { background: var(--x-red); } .fill-b { background: var(--y-blue); } .fill-c { background: var(--z-green); }
+      .badge-int {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.1em; color: var(--gold);
+        border: 1px solid var(--gold); border-radius: 4px; padding: 2px 7px; white-space: nowrap;
+      }
+
+      .gauge-wrap { margin: 8px 0 4px; }
+      .gauge {
+        position: relative; height: 26px; border: 1px solid var(--line); border-radius: 6px;
+        background: linear-gradient(90deg, #3a1512 0%, #2c2313 45%, #14231a 100%);
+        overflow: visible;
+      }
+      .gauge .needle {
+        position: absolute; top: -5px; width: 3px; height: 34px; background: var(--paper);
+        border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 6px rgba(0,0,0,0.7);
+      }
+      .gauge .todaytick {
+        position: absolute; top: -3px; width: 1px; height: 30px; background: var(--ink-faint);
+      }
+      .gauge-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); margin-top: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .zoomwrap { margin: 14px 0 2px; }
+      .zoomtrack {
+        position: relative; height: 14px; border: 1px solid var(--line); border-radius: 5px;
+        background: linear-gradient(90deg, #2c2313 0%, #171b1f 12.5%, #14231a 100%);
+      }
+      .zoomtrack .zerotick {
+        position: absolute; top: -3px; width: 1px; height: 18px; background: var(--ink-faint);
+      }
+      .zoomtrack .zneedle {
+        position: absolute; top: -4px; width: 3px; height: 20px; background: var(--ice);
+        border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 6px rgba(0,0,0,0.7);
+      }
+      .zoom-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); margin-top: 5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .zoom-scale .zv { color: var(--ice); }
+      .gauge-verdict { font-size: 16px; margin-top: 10px; }
+      .gauge-verdict b.flip { color: var(--bad); } .gauge-verdict b.safe { color: var(--z-green); }
+
+      .preset-note { font-size: 14.5px; color: var(--ink-dim); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin-top: 12px; }
+      .preset-note b { color: var(--ink); }
+      .preset-note.danger { border-left-color: var(--bad); }
+
+      .nums { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+      .nums .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+      .nums .row:last-child { border-bottom: none; }
+      .nums .k { color: var(--ink-dim); } .nums .v { color: var(--ink); text-align: right; }
+      .nums .v.up { color: var(--z-green); } .nums .v.ice { color: var(--ice); }
+
+      .seqbar {
+        border: 1px solid var(--accent); border-radius: 8px; background: var(--panel-2);
+        padding: 12px 14px; margin: 14px 0 6px;
+      }
+      .seqbar .stage-name {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+        display: block; margin-bottom: 6px;
+      }
+      .seqbar p { margin: 0; font-size: 15.5px; }
+      .seqfence { font-size: 13.5px; color: var(--gold); margin-top: 8px; }
+      .modebanner {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+        border-radius: 6px; padding: 8px 12px; margin: 0 0 12px; text-align: center;
+      }
+      .modebanner.honest { border: 1px solid var(--z-green); color: var(--z-green); }
+      .modebanner.forced { border: 1px solid var(--bad); color: var(--bad); }
+
+      /* the correlation chain */
+      .chain { list-style: none; margin: 6px 0 0; padding: 0; }
+      .chain li {
+        border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
+        padding: 10px 14px; font-size: 15.5px;
+      }
+      .chain li b { color: var(--paper); }
+      .chain li .live {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px; color: var(--ice); display: block; margin-top: 3px;
+      }
+      .chain .arrow { text-align: center; color: var(--accent); font-size: 18px; padding: 3px 0; border: none; background: none; }
+      .chain li.final { border-color: var(--z-green); }
+      .chain li.final b { color: var(--z-green); }
+
+      .label-card .stamp {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        display: inline-block; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+        border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 4px 9px; margin: 0 0 12px;
+      }
+      .label-card p { font-size: 14.5px; color: var(--ink-dim); }
+      .label-card p b { color: var(--ink); }
+      footer { color: var(--ink-faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="plate">
+          <h1>The Melt, the Gap, and the Intermediate Axis</h1>
+          <span class="no">Exhibit · Rigid-body dynamics × the melt</span>
+        </div>
+        <p class="subtitle">
+          Take the polar flipping model — the Earth integrated live from <b>Euler's equations</b>,
+          the same mathematics as the space-station wingnut — and drive it with the
+          <b>Antarctic melt</b> instead of a hand. Drag the melt from nothing to the whole ice
+          sheet and watch what actually correlates with what: the moments of inertia, the
+          polar gap (C−A), the wobble, the wandering pole — and the distance to the
+          <b>intermediate axis</b>, the unstable middle seat of the Dzhanibekov theorem.
+          The correlations are real. Their direction is the lesson.
+        </p>
+      </header>
+
+      <div class="card fence-card">
+        <p class="stamp">T5 · Demonstration · NO CLAIM</p>
+        <p><b>A demonstration of how, not a forecast.</b></p>
+        <p><b>Earth spins about its MAXIMUM-moment axis — the stable seat of the intermediate-axis theorem. The intermediate axis is not the axis Earth uses.</b></p>
+        <p><b>Melt widens the gap. Nothing in the melt brings a flip closer.</b></p>
+        <p class="small dim">Every number below is priced in the open on this page: the gap, the
+          melt ceiling, and what closing the gap would actually take. The one place this page
+          lets a flip happen is fenced, forced, and labeled — a model pushed through the
+          boundary by hand, with mass the planet does not have.</p>
+      </div>
+
+      <div class="card">
+        <h2>1 · The melt — drag Antarctica into the ocean</h2>
+        <p class="dim">Antarctica holds about <b>90% of Earth's land ice</b> — ≈24.3 million
+          gigatonnes of it, worth ≈<b>58 m</b> of sea-level equivalent if it all went. Move the
+          slider and the meltwater spreads through the world ocean, exactly as melt does:
+          mass leaves the pole and distributes around the globe. Everything else on this page
+          is driven by this one control.</p>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="name">🧊 Antarctic ice melted</span>
+            <span class="val" id="meltPctVal">0% of the ice sheet</span>
+          </div>
+          <input type="range" id="meltRange" min="0" max="1000" step="0.1" value="0" aria-label="Antarctic ice melted, percent of the ice sheet" />
+        </div>
+        <p class="melt-big">Melted: <b id="meltGtVal">0 Gt</b> · sea-level equivalent <b id="meltSleVal">0 m</b></p>
+        <p class="small dim" id="meltNote">No melt: Earth as it stands. The satellite era so far —
+          a few thousand gigatonnes since 1992 — is the first preset; try it and watch how far
+          the needle <i>doesn't</i> move, and which way.</p>
+        <div class="controls">
+          <span class="btnrow-label">Melt presets</span>
+          <button id="meltZero">No melt</button>
+          <button id="meltSat">Satellite era so far (≈2,700 Gt)</button>
+          <button id="melt1">1%</button>
+          <button id="melt10">10%</button>
+          <button id="melt50">Half of Antarctica</button>
+          <button id="melt100">All of Antarctica</button>
+          <button id="meltAll">⚠ ALL land ice</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 · The ledger — what the melt does to the spin</h2>
+        <div class="nums">
+          <div class="row"><span class="k">The polar gap (C−A), today</span><span class="v">2.64×10³⁵ kg·m²</span></div>
+          <div class="row"><span class="k">The gap (C−A), now</span><span class="v ice" id="ledGap">2.640×10³⁵ kg·m²</span></div>
+          <div class="row"><span class="k">Gap change from the melt</span><span class="v up" id="ledGapDelta">+0.000% — none</span></div>
+          <div class="row"><span class="k">H = (C−A)/C</span><span class="v" id="ledH">≈ 1/305</span></div>
+          <div class="row"><span class="k">Rigid-body Euler wobble period</span><span class="v" id="ledEuler">≈ 305 days</span></div>
+          <div class="row"><span class="k">Observed wobble (Chandler)</span><span class="v">≈ 433 days · meters at the pole</span></div>
+          <div class="row"><span class="k">Pole position</span><span class="v" id="ledPole">at home — no melt, no melt-driven drift</span></div>
+          <div class="row"><span class="k">Redistribution needed to CLOSE the gap</span><span class="v" id="ledNeed">≈ 5×10²¹ kg</span></div>
+          <div class="row"><span class="k">…in ocean masses</span><span class="v" id="ledNeedOc">≈ 4 ocean masses</span></div>
+          <div class="row"><span class="k">…in all the ice on Earth</span><span class="v" id="ledNeedIce">≈ 200× every glacier and ice sheet</span></div>
+        </div>
+        <p class="small dim">The observed wobble is the 433-day Chandler wobble, not the rigid
+          305-day Euler value — Earth is elastic, not rigid, which softens and stretches the
+          period; the wobble is damped and continually re-excited by air and ocean, and melt is
+          one of its feeders. <b>Polar motion is real, measured, and melt-fed</b> — the pole
+          genuinely wanders, meters at a time, and ice loss is part of what drives it. What the
+          melt does <i>not</i> feed is any approach to the flipping point: read the gap rows
+          again — the number goes <i>up</i>.</p>
+      </div>
+
+      <div class="card">
+        <h2>3 · The three moments — ranked live</h2>
+        <p class="dim">Every body has three principal moments of inertia. Ranked smallest to
+          largest they are the whole of the intermediate-axis theorem: spin about the
+          <b>smallest</b> or the <b>largest</b> is stable; spin about the <b>intermediate</b>
+          one somersaults. The bars are drawn on a stretched scale — the three moments differ
+          by only parts in a thousand, which is exactly why the ranking, not the size, is the
+          story. Watch the ranks while the melt runs, and again in the forced mode below.</p>
+        <div class="moment-row">
+          <div class="moment-head">
+            <span class="name"><span class="axisdot dot-a"></span>Axis A — X, red</span>
+            <span><span class="rank smallest" id="rankA">—</span> · <span class="val" id="valA">—</span></span>
+          </div>
+          <div class="mbar"><div class="fill fill-a" id="barA" style="width:20%"></div></div>
+        </div>
+        <div class="moment-row">
+          <div class="moment-head">
+            <span class="name"><span class="axisdot dot-b"></span>Axis B — Y, blue <span class="badge-int" id="badgeB">INTERMEDIATE AXIS</span></span>
+            <span><span class="rank intermediate" id="rankB">—</span> · <span class="val" id="valB">—</span></span>
+          </div>
+          <div class="mbar"><div class="fill fill-b" id="barB" style="width:50%"></div></div>
+        </div>
+        <div class="moment-row">
+          <div class="moment-head">
+            <span class="name"><span class="axisdot dot-c"></span>Axis C — Z, green · the pole · Earth's spin axis</span>
+            <span><span class="rank largest" id="rankC">—</span> · <span class="val" id="valC">—</span></span>
+          </div>
+          <div class="mbar"><div class="fill fill-c" id="barC" style="width:95%"></div></div>
+        </div>
+        <p class="small faint" id="effLine">Moments in the integration: A — · B — · C — (×10³⁷ kg·m²)</p>
+        <p class="small dim" id="spinNote">Earth's spin sits on C, the <b>largest</b> moment — the stable
+          seat. Axis B carries the intermediate moment, and the spin never goes near it.</p>
+      </div>
+
+      <div class="card">
+        <h2>4 · The boundary gauge — distance to the flipping point</h2>
+        <div class="gauge-wrap">
+          <div class="gauge"><div class="todaytick" id="gaugeToday" style="left:53.5%"></div><div class="needle" id="gaugeNeedle" style="left:53.5%"></div></div>
+          <div class="gauge-scale"><span>AT EQUALITY — THE FLIPPING POINT</span><span>FAR FROM EQUALITY</span></div>
+        </div>
+        <div class="zoomwrap">
+          <div class="zoomtrack"><div class="zerotick" style="left:12.5%"></div><div class="zneedle" id="zoomNeedle" style="left:12.5%"></div></div>
+          <div class="zoom-scale"><span>ZOOM · GAP −0.05%</span><span class="zv" id="zoomVal">gap vs today: +0.000%</span><span>+0.35%</span></div>
+        </div>
+        <p class="small dim">The main gauge is logarithmic — it has to be, to fit the forced run all the
+          way to zero on the same dial — so the whole of melt moves its needle by less than a
+          hair. The zoom strip underneath is the melt's own scale: the gap's change against
+          Earth today, from −0.05% to +0.35%. Everything melt can ever do lives on this strip,
+          and all of it is on the <b>widening</b> side of the tick. The forced drive leaves the
+          strip off the left edge within its first seconds.</p>
+        <p class="gauge-verdict" id="gaugeVerdict">—</p>
+        <p class="small dim">The needle measures the gap between the <b>spin axis's moment (C)</b> and its
+          <b>nearest neighbour</b> (<span id="gaugeNeighbor">axis B</span>), on a logarithmic scale; the
+          faint tick marks where the needle sits on Earth today. Drag that gap toward zero and the
+          wobble period stretches toward infinity — the freeze. At zero the two moments are equal,
+          the axis's rank changes, and stability is gone.
+          <b>The flipping point is not a place or a date — it is the moment two moments become
+          equal and the spin's axis changes rank.</b> Under melt alone, this needle only ever
+          moves right — away.</p>
+      </div>
+
+      <div class="card">
+        <h2>5 · The flipper — the Earth, integrated live</h2>
+        <div class="modebanner honest" id="modeBanner">HONEST MODE — MELT ONLY · THE NEEDLE MOVES AWAY · NO FLIP IS AVAILABLE</div>
+        <canvas id="cv" aria-label="The Earth as a rigid body, integrated live from Euler's equations, driven by the melt control"></canvas>
+        <div class="state-line">
+          <span class="chip" id="stateChip">STATE <b id="stateVal">—</b></span>
+          <span class="chip">Flips seen <b id="flipsVal">0</b></span>
+          <span class="chip">Period <b id="periodVal">—</b></span>
+          <span class="chip">Cone angle <b id="coneVal">—</b></span>
+          <span class="chip">Toy time <b id="timeVal">0</b></span>
+        </div>
+        <p class="hint">👆 Drag the picture left or right to scrub through the motion. The
+          <b style="color:#ff2a2a">red line</b> is the angular-momentum axis — fixed in space; a flipping
+          body turns around it and the line never moves. The faint <b style="color:#5b9dff">blue trace</b>
+          is the tip of the Earth's figure axis: a tight little circle while the spin is stable.
+          The globe's south cap is Antarctica — it shrinks as you work the melt slider. The
+          drawing is schematic; the integration is exact for the moments shown above.</p>
+        <div class="controls">
+          <button id="btnPlay" class="primary" aria-pressed="true">⏸ Pause</button>
+          <button id="btnReset">Reset the spin</button>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="name">Speed</span>
+            <span class="val" id="speedVal">1×</span>
+          </div>
+          <input type="range" id="speedRange" min="0.25" max="8" step="0.25" value="1" aria-label="Simulation speed" />
+        </div>
+        <div class="seqbar" id="seqBar">
+          <span class="stage-name" id="seqStage">Forced sequence — fenced, separate, off</span>
+          <p id="seqCaption">Everything above is the honest mode: melt only, and the flip never
+            comes. Below is the source exhibit's forced demonstration, kept and kept separate:
+            the model is pushed through the flipping point by moving ≈4 ocean masses of water
+            pole-ward — mass the planet does not have, moved the opposite way from melt — so
+            you can watch <i>how</i> a flip would happen if a body were ever driven across the
+            rank boundary.</p>
+          <p class="seqfence">Fence, printed before it runs: this sequence is a model FORCED through the
+            boundary with ~4 ocean masses of redistribution the planet does not have — a demonstration of
+            HOW a flip would happen, not a scenario and not a forecast. Earth's real melt moves the
+            needle the other way (work the melt slider above).</p>
+        </div>
+        <div class="controls">
+          <button id="btnSeq" class="danger">🌍 MAKE IT FLIP — the forced demonstration</button>
+          <button id="btnSeqStop">Stop — back to the melt</button>
+          <span class="chip">Mass moved pole-ward <b id="seqMassVal">0.00 ocean masses</b></span>
+          <span class="chip">Sequence <b id="seqPhaseVal">0%</b></span>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="name">Scrub the forced sequence</span>
+            <span class="val" id="seqScrubVal">at Earth today</span>
+          </div>
+          <input type="range" id="seqRange" min="0" max="1000" step="1" value="0" aria-label="Scrub the forced flip sequence" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6 · The correlations — what moves with what</h2>
+        <p class="dim">The whole demonstration in one chain. Every link is live: work the melt
+          slider at the top and watch each value move — including the last one, which moves the
+          way the fear version of this story never mentions.</p>
+        <ol class="chain">
+          <li><b>Antarctic melt ↑</b> — ice leaves the pole and becomes ocean.
+            <span class="live" id="chMelt">now: 0 Gt melted · 0% of the sheet</span></li>
+          <li class="arrow">↓</li>
+          <li><b>Mass moves pole → oceans</b> — water that sat on the spin axis spreads around
+            the globe, farther from the axis on average, so the polar moment C grows.
+            <span class="live" id="chC">now: C = 8.040 ×10³⁷ kg·m²</span></li>
+          <li class="arrow">↓</li>
+          <li><b>The gap (C−A) ↑</b> — C pulls further ahead of A. Total melt of <i>all</i> land
+            ice widens the gap by only ~0.3% — small, and in the widening direction.
+            <span class="live" id="chGap">now: gap = 2.640×10³⁵ kg·m² (+0.000%)</span></li>
+          <li class="arrow">↓</li>
+          <li><b>The wobble period shifts slightly</b> — the Euler period rides on the gap:
+            wider gap, slightly quicker wobble. The observed Chandler wobble (≈433 days,
+            meters at the pole) is this motion in the real, elastic Earth.
+            <span class="live" id="chPeriod">now: Euler period ≈ 305.0 days (Δ 0.0 days)</span></li>
+          <li class="arrow">↓</li>
+          <li><b>The pole drifts</b> — polar motion is real, measured, and melt-fed: as mass
+            redistributes, the pole walks away from the lost mass. This is the genuine,
+            observed correlation between melt and the axis.
+            <span class="live" id="chPole">now: pole at home</span></li>
+          <li class="arrow">↓</li>
+          <li class="final"><b>Distance to the intermediate-axis flipping point INCREASES</b> —
+            the flipping point lives at gap = 0. Every tonne of melt moves the gap the other
+            way. Melt and flip risk do not correlate upward; the correlation runs negative.
+            <span class="live" id="chNeed">now: closing the gap would still take ≈ 5×10²¹ kg of redistribution</span></li>
+        </ol>
+      </div>
+
+      <div class="card label-card">
+        <p class="stamp">Exhibit — live mathematics, honestly fenced · T5 · Demonstration · NO CLAIM</p>
+        <p><b>A demonstration of how, not a forecast.</b> This page modifies the polar flipping
+          model (the companion exhibit “The Flipping Point”) by putting the Antarctic melt
+          loop's subject — the melt itself — on the controls. The integration is Euler's
+          equations for torque-free rigid rotation, run live; the melt arithmetic is the
+          priced ledger printed above.</p>
+        <p><b>Earth spins about its MAXIMUM-moment axis — the stable seat of the intermediate-axis theorem. The intermediate axis is not the axis Earth uses.</b>
+          The flip is real physics — for bodies spinning on their middle axis: the
+          space-station wingnut, tumbling asteroids like Toutatis. Earth is not such a body,
+          and nothing on this page makes it one.</p>
+        <p><b>Melt widens the gap. Nothing in the melt brings a flip closer.</b> Melt every
+          glacier and both ice sheets and the gap grows by ~0.3% — the seat gets deeper, not
+          shallower. Closing the gap would take ≈5×10²¹ kg of redistribution — about 4 ocean
+          masses, about 200× all the ice on Earth — moved pole-ward, the opposite direction
+          from melt. The forced MAKE IT FLIP sequence spends exactly that impossible currency,
+          which is why it is fenced as a demonstration of <i>how</i>, never a scenario.</p>
+        <p><b>One more fence, because the number circulates:</b> the ~26,000-year cycle in
+          Earth's climate is lunisolar axial precession — the Moon and Sun torquing the
+          equatorial bulge, an external handle turning the axis like a top. It is not an
+          intermediate-axis flip, it is not driven by one, and no flip cycle of 26,000 or
+          13,000 years exists in this mechanics. That mechanism was examined in the record
+          behind these exhibits and killed on three independent grounds; this page does not
+          revive it. The melt does talk back into the precession's tempo — capped at the same
+          honest +0.3%, and only for melting all modern ice — which is the subject of the
+          companion exhibit, “Why Does Antarctic Polar Ice Melt Matter?”</p>
+        <p>Rigid-body fences, stated plainly: the body in this toy is perfectly rigid and
+          torque-free. Earth is neither — it flows, its bulge follows its spin, and the Moon
+          and Sun hold torques on it. Every one of those differences makes the real planet
+          <i>more</i> settled in its seat, not less. The drawing is a schematic Earth; the
+          moments are the numbers shown, and the integration is exact for the body those
+          numbers describe.</p>
+        <p>It runs right here in your browser. No account, no install, no tracking.</p>
+        <p><b>Free forever, for everyone — one common bond.</b></p>
+      </div>
+
+      <footer>
+        The Melt, the Gap, and the Intermediate Axis · an exhibit of Nexus Research · a
+        modification of “The Flipping Point” (Euler's equations for torque-free rigid
+        rotation, integrated live, RK4), driven by the subject of “Why Does Antarctic Polar
+        Ice Melt Matter?” · T5 · Demonstration · NO CLAIM
+      </footer>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       THE MELT, THE GAP, AND THE INTERMEDIATE AXIS
+       The polar flipping model (live RK4 integration of Euler's
+       equations for torque-free rigid rotation — state: omega in
+       the body frame + quaternion q, body -> space) with the
+       Antarctic melt on the controls.
+
+       THE MELT MODEL (the priced ledger, from the exhibits' own
+       audit — do not retune):
+         Earth today: (A, B, C) = (8.01, 8.02, 8.04) x1e37 kg m^2,
+         measured gap (C-A) = 2.64e35 kg m^2, H = (C-A)/C ~ 1/305.
+         Meltwater leaves the pole and spreads through the oceans,
+         so C GROWS. Melting ALL land ice adds +0.3% of the gap to
+         C: +7.9e32 kg m^2 (MELT_BOOST_C, in 1e37 units). Antarctica
+         is ~90% of land ice, so the Antarctic-only case scales by
+         its share. The gap widens; the needle moves AWAY from the
+         flipping point. That sign is the exhibit.
+       THE FORCED SEQUENCE (MAKE IT FLIP) is the source exhibit's
+       fenced demonstration, kept separate: a parameter m — "mass
+       moved pole-ward", 0 -> 4 ocean masses — drives the moments
+       along the ring-model path (per ocean mass: dA = dB =
+       +3/8 mR^2, dC = -3/4 mR^2, R = 6.371e6 m, one ocean mass =
+       1.4e21 kg) until C crosses B and the seat changes rank.
+       ============================================================ */
+    var DT = 0.004;              // fixed integration step (toy time)
+    var OMEGA0 = 1.5;            // spin magnitude at reset
+    var TILT = 4 * Math.PI / 180; // built-in off-axis tilt, ~4 degrees
+    var MELT_BOOST_C = 0.0000792; // +0.3% of 2.64e35 kg m^2, in 1e37 units
+
+    /* the priced anchors */
+    var GAP_TODAY = 2.64e35;                 // (C-A) today, kg m^2
+    var NEED_KG_TODAY = 5e21;                // redistribution that would close it
+    var NEED_OCEAN_TODAY = 4;                // ...in ocean masses
+    var NEED_ICE_TODAY = 200;                // ...in all land ice
+    var EULER_TODAY = 305;                   // rigid Euler wobble period, days
+
+    /* the melt inventory */
+    var ANT_GT = 24300000;                   // Antarctic ice sheet, gigatonnes (approx)
+    var ANT_SLE = 58;                        // its sea-level equivalent, m
+    var ANT_SHARE = 0.9;                     // Antarctica's share of all land ice
+    var REST_SLE = 7.8;                      // Greenland + glaciers, m SLE (approx)
+    var SAT_ERA_GT = 2700;                   // Antarctic loss, satellite era (approx)
+
+    function $(id) { return document.getElementById(id); }
+
+    /* ---------- the melt state ---------- */
+    var melt = {
+      antFrac: 0,        // fraction of the Antarctic sheet melted, 0..1
+      restFrac: 0        // fraction of the OTHER land ice melted, 0..1 (all-ice preset)
+    };
+    function meltLandFrac() {
+      // fraction of ALL land ice melted: Antarctica carries ANT_SHARE of it
+      return ANT_SHARE * melt.antFrac + (1 - ANT_SHARE) * melt.restFrac;
+    }
+    function meltBoostC() { return MELT_BOOST_C * meltLandFrac(); }
+    function meltGt() { return melt.antFrac * ANT_GT; }
+    function meltSle() { return melt.antFrac * ANT_SLE + melt.restFrac * REST_SLE; }
+    /* the headline gap, priced: melt mode uses the audit's numbers
+       directly (the integration's rounded moments are a drawing of
+       them); forced mode reads the gap off the driven moments,
+       rescaled so the drive starts exactly at the priced 2.64e35 —
+       the rounded moments' own (C-A) is 3.0e35, a drawing artifact
+       the source exhibit keeps off its headline the same way. */
+    function gapCA() {
+      if (SEQ.active) { var e = effI(); return (e[2] - e[0]) * 1e37 * (GAP_TODAY / 3.0e35); }
+      return GAP_TODAY * (1 + 0.003 * meltLandFrac());
+    }
+    function gapCB() { var e = effI(); return e[2] - e[1]; } // 1e37 units
+
+    /* ---------- the toy ---------- */
+    var toy = {
+      I: [8.01, 8.02, 8.04],   // Earth-today moments (1e37 kg m^2), axes A,B,C
+      spinAxis: 2,             // Earth spins on C — always, in both modes
+      w: [0, 0, 0],            // omega, body frame
+      q: [1, 0, 0, 0],         // quaternion body -> space
+      t: 0,
+      playing: true,
+      speed: 1,
+      sHist: [],               // spin-axis component history (unit)
+      flips: 0,
+      armedSign: 0,            // hysteresis arming for flip detection
+      lastFlipT: null,
+      flipInterval: null,
+      history: [],             // snapshots for scrubbing
+      stepsSinceSnap: 0,
+      trail: []                // figure-axis tip trail (space frame)
+    };
+
+    /* ---------- the forced sequence (MAKE IT FLIP) ---------- */
+    var OCEAN_KG = 1.4e21, EARTH_R = 6.371e6;
+    var PER_OCEAN = OCEAN_KG * EARTH_R * EARTH_R / 1e37; // mR^2 in 1e37 units
+    var SEQ = {
+      active: false,
+      phase: 0,                  // 0..1
+      LEN: 40,                   // ~40 s at speed 1
+      M_END: 4,                  // ocean masses at the end of the drive
+      m: 0,
+      stage: 0,
+      basePeriod: null,          // analytic period at Earth today (stretch reference)
+      done: false
+    };
+    var FREEZE_GAP = 0.0025;       // (C-B) gap, 1e37 units = 2.5e34 kg m^2
+
+    function seqMoments(m) {
+      return [8.01 + 0.375 * PER_OCEAN * m, 8.02 + 0.375 * PER_OCEAN * m, 8.04 - 0.75 * PER_OCEAN * m];
+    }
+    function seqMassAt(phase) {
+      // m reaches M_END at phase 0.72, then holds while the flip develops
+      var p = Math.min(phase, 0.72) / 0.72;
+      return SEQ.M_END * p;
+    }
+
+    function effI() {
+      if (SEQ.active) return seqMoments(SEQ.m);
+      return [toy.I[0], toy.I[1], toy.I[2] + meltBoostC()];
+    }
+    function ranks() {
+      // rank label per axis: 0 smallest, 1 intermediate, 2 largest
+      var e = effI();
+      var order = [0, 1, 2].sort(function (a, b) { return e[a] - e[b]; });
+      var r = [0, 0, 0];
+      r[order[0]] = 0; r[order[1]] = 1; r[order[2]] = 2;
+      return r;
+    }
+    function spinS() {
+      var n = Math.hypot(toy.w[0], toy.w[1], toy.w[2]);
+      return n > 0 ? toy.w[toy.spinAxis] / n : 1;
+    }
+
+    /* ---------- quaternion helpers ---------- */
+    function qMul(a, b) {
+      return [
+        a[0]*b[0] - a[1]*b[1] - a[2]*b[2] - a[3]*b[3],
+        a[0]*b[1] + a[1]*b[0] + a[2]*b[3] - a[3]*b[2],
+        a[0]*b[2] - a[1]*b[3] + a[2]*b[0] + a[3]*b[1],
+        a[0]*b[3] + a[1]*b[2] - a[2]*b[1] + a[3]*b[0]
+      ];
+    }
+    function qRot(q, v) {
+      var p = qMul(q, [0, v[0], v[1], v[2]]);
+      var qc = [q[0], -q[1], -q[2], -q[3]];
+      var r = qMul(p, qc);
+      return [r[1], r[2], r[3]];
+    }
+    function qNorm(q) {
+      var n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+      return [q[0]/n, q[1]/n, q[2]/n, q[3]/n];
+    }
+
+    /* ---------- dynamics: Euler's equations, RK4 (from the source exhibit) ---------- */
+    function deriv(state) {
+      var e = effI();
+      var w1 = state[0], w2 = state[1], w3 = state[2];
+      var q = [state[3], state[4], state[5], state[6]];
+      var dw = [
+        (e[1] - e[2]) * w2 * w3 / e[0],
+        (e[2] - e[0]) * w3 * w1 / e[1],
+        (e[0] - e[1]) * w1 * w2 / e[2]
+      ];
+      var qd = qMul(q, [0, w1, w2, w3]);
+      return [dw[0], dw[1], dw[2], 0.5*qd[0], 0.5*qd[1], 0.5*qd[2], 0.5*qd[3]];
+    }
+    function stepOnce() {
+      var y = [toy.w[0], toy.w[1], toy.w[2], toy.q[0], toy.q[1], toy.q[2], toy.q[3]];
+      var k1 = deriv(y);
+      var y2 = y.map(function (v, i) { return v + 0.5 * DT * k1[i]; });
+      var k2 = deriv(y2);
+      var y3 = y.map(function (v, i) { return v + 0.5 * DT * k2[i]; });
+      var k3 = deriv(y3);
+      var y4 = y.map(function (v, i) { return v + DT * k3[i]; });
+      var k4 = deriv(y4);
+      for (var i = 0; i < 7; i++) y[i] += (DT / 6) * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]);
+      toy.w = [y[0], y[1], y[2]];
+      toy.q = qNorm([y[3], y[4], y[5], y[6]]);
+      toy.t += DT;
+      // flip classifier bookkeeping (hysteresis on the spin component)
+      var s = spinS();
+      toy.sHist.push(s);
+      if (toy.sHist.length > 20000) toy.sHist.shift();
+      if (s > 0.5) {
+        if (toy.armedSign < 0) registerFlip();
+        toy.armedSign = 1;
+      } else if (s < -0.5) {
+        if (toy.armedSign > 0) registerFlip();
+        toy.armedSign = -1;
+      }
+      // scrub history
+      toy.stepsSinceSnap++;
+      if (toy.stepsSinceSnap >= 25) {
+        toy.stepsSinceSnap = 0;
+        toy.history.push({ t: toy.t, w: toy.w.slice(), q: toy.q.slice() });
+        if (toy.history.length > 800) toy.history.shift();
+      }
+    }
+    function registerFlip() {
+      toy.flips++;
+      if (toy.lastFlipT !== null) toy.flipInterval = toy.t - toy.lastFlipT;
+      toy.lastFlipT = toy.t;
+    }
+    function stepN(n) { for (var i = 0; i < n; i++) stepOnce(); }
+
+    function resetSpin() {
+      var dir = [0, 0, 0];
+      var others = [0, 1, 2].filter(function (a) { return a !== toy.spinAxis; });
+      dir[toy.spinAxis] = Math.cos(TILT);
+      dir[others[0]] = Math.sin(TILT) * 0.8;
+      dir[others[1]] = Math.sin(TILT) * 0.6;
+      toy.w = [dir[0] * OMEGA0, dir[1] * OMEGA0, dir[2] * OMEGA0];
+      toy.q = [1, 0, 0, 0];
+      toy.t = 0;
+      toy.sHist = []; toy.flips = 0; toy.armedSign = 0;
+      toy.lastFlipT = null; toy.flipInterval = null;
+      toy.history = []; toy.stepsSinceSnap = 0; toy.trail = [];
+      recordTrail(true);
+    }
+    /* angular momentum in space, recomputed from the live state —
+       conserved by the dynamics, and still correct when the melt
+       (or the sequence) changes the moments under the spin. */
+    function LspaceNow() {
+      var e = effI();
+      return qRot(toy.q, [e[0] * toy.w[0], e[1] * toy.w[1], e[2] * toy.w[2]]);
+    }
+    function coneDegNow() {
+      var e = effI();
+      var l3 = e[2] * toy.w[2];
+      var ln = Math.hypot(e[0] * toy.w[0], e[1] * toy.w[1], l3);
+      if (ln === 0) return 0;
+      return Math.acos(Math.min(1, Math.abs(l3) / ln)) * 180 / Math.PI;
+    }
+
+    /* ---------- classification & analytic period ---------- */
+    function classify() {
+      var r = ranks();
+      if (r[toy.spinAxis] === 1) {
+        return toy.flips > 0 ? "flip" : "building";
+      }
+      return "stable";
+    }
+    function analyticPeriod() {
+      // frozen-coefficient polhode period for spin near the chosen axis
+      var e = effI();
+      var k = toy.spinAxis;
+      var oth = [0, 1, 2].filter(function (a) { return a !== k; });
+      var i = oth[0], j = oth[1];
+      var f = Math.abs((e[k] - e[i]) * (e[k] - e[j]));
+      var om = Math.abs(toy.w[k]);
+      if (om === 0 || f === 0) return Infinity;
+      var freq = om * Math.sqrt(f / (e[i] * e[j]));
+      return freq > 0 ? (2 * Math.PI) / freq : Infinity;
+    }
+    function gapInfo() {
+      var e = effI();
+      var k = toy.spinAxis;
+      var best = null, bestAxis = -1;
+      for (var a = 0; a < 3; a++) {
+        if (a === k) continue;
+        var g = Math.abs(e[k] - e[a]);
+        if (best === null || g < best) { best = g; bestAxis = a; }
+      }
+      return { gap: best, neighbor: bestAxis }; // gap in 1e37 units
+    }
+
+
+    /* ---------- the forced sequence engine ---------- */
+    var SEQ_STAGES = [
+      "Stage 0 — Earth today: the stable seat",
+      "Stage 1 — The gap closes",
+      "Stage 2 — The freeze",
+      "Stage 3 — The rank crosses",
+      "Stage 4 — The flip"
+    ];
+    function seqStageFromState() {
+      if (toy.flips > 0) return 4;
+      if (ranks()[2] === 1) return 3;
+      if (SEQ.m > 0.02 && gapCB() <= FREEZE_GAP) return 2;
+      if (SEQ.m > 0.02) return 1;
+      return 0;
+    }
+    function seqCaptionText(stage) {
+      var per = analyticPeriod();
+      var stretch = SEQ.basePeriod ? (per / SEQ.basePeriod) : 1;
+      switch (stage) {
+        case 0: return "Earth today: the spin sits on C, the largest moment, with the gap (C−A) = 2.64×10³⁵ kg·m² standing guard. The forced drive is about to move mass pole-ward — the direction melt never moves it.";
+        case 1: return "Mass is moving pole-ward — " + SEQ.m.toFixed(2) + " ocean masses so far, spent by hand. The gap (C−A) is shrinking from 2.64×10³⁵ kg·m² toward zero, and the wobble cone is widening as the seat shallows. Melt does the opposite of every part of this sentence.";
+        case 2: return "The moments are nearly equal, so the wobble can barely decide: its period has stretched to about " + (isFinite(stretch) ? stretch.toFixed(1) : "∞") + "× its Earth-today value. The closer the moments, the slower the undecided wobble — the freeze at the flipping point.";
+        case 3: return "C has crossed B: the polar moment is now the INTERMEDIATE moment. The seat itself has become unstable — the spin never moved; the ranking underneath it did. (Time is sped up from here: near Earth's moments the instability grows slowly.)";
+        case 4: return "The Earth is somersaulting end-over-end around the red line — " + toy.flips + " full flip" + (toy.flips === 1 ? "" : "s") + " counted. The red line never moved: angular momentum stays fixed in space while the body turns around it. This is what the boundary buys — and it took ≈4 ocean masses of impossible redistribution to buy it.";
+      }
+      return "";
+    }
+    function seqRefresh() {
+      SEQ.stage = seqStageFromState();
+      $("seqStage").textContent = (SEQ.active ? "Forced sequence — running · " : "Forced sequence · ") + SEQ_STAGES[SEQ.stage];
+      if (SEQ.active) $("seqCaption").textContent = seqCaptionText(SEQ.stage);
+      $("seqMassVal").textContent = SEQ.m.toFixed(2) + " ocean masses";
+      $("seqPhaseVal").textContent = Math.round(SEQ.phase * 100) + "%";
+      $("seqRange").value = Math.round(SEQ.phase * 1000);
+      $("seqScrubVal").textContent = SEQ.m <= 0.001 ? "at Earth today" :
+        "at " + SEQ.m.toFixed(2) + " ocean masses moved — " + SEQ_STAGES[SEQ.stage].split(" — ")[1];
+    }
+    function seqStart() {
+      SEQ.active = true; SEQ.phase = 0; SEQ.m = 0; SEQ.stage = 0; SEQ.done = false;
+      resetSpin();
+      SEQ.basePeriod = analyticPeriod();
+      seqRefresh(); refreshReadouts();
+    }
+    function seqStop() {
+      SEQ.active = false; SEQ.phase = 0; SEQ.m = 0; SEQ.stage = 0; SEQ.done = false;
+      resetSpin();
+      $("seqCaption").textContent = "Back to the honest mode: melt only, and the flip never comes. The forced sequence is off; the moments above are Earth's, plus whatever the melt slider has honestly added to C.";
+      seqRefresh(); refreshReadouts();
+    }
+    function seqScrub(phase) {
+      SEQ.phase = Math.min(1, Math.max(0, phase));
+      SEQ.m = seqMassAt(SEQ.phase);
+      SEQ.active = true; SEQ.done = false;
+      resetSpin(); // scrubbing restarts the spin at this redistribution state
+      if (SEQ.basePeriod === null) {
+        SEQ.active = false;
+        SEQ.basePeriod = analyticPeriod();
+        SEQ.active = true;
+      }
+      seqRefresh(); refreshReadouts();
+    }
+    function seqAdvance(dtSec) {
+      if (!SEQ.active) return;
+      SEQ.phase = Math.min(1, SEQ.phase + (dtSec / SEQ.LEN) * toy.speed);
+      SEQ.m = seqMassAt(SEQ.phase);
+      var st = seqStageFromState();
+      var accel = st >= 3 ? 30 : st === 2 ? 6 : 1; // near Earth's moments the instability grows slowly — time is sped up, and the stage-3 caption says so
+      var steps = Math.max(1, Math.round(3360 * toy.speed * accel * dtSec));
+      stepN(steps);
+      recordTrail(false);
+      SEQ.stage = seqStageFromState();
+      if (SEQ.phase >= 1 && toy.flips >= 2) SEQ.done = true;
+      seqRefresh();
+    }
+
+    /* ---------- the melt control ---------- */
+    function setMelt(antFrac, restFrac, note) {
+      if (SEQ.active) seqStop(); // touching the melt leaves the forced mode
+      melt.antFrac = Math.min(1, Math.max(0, antFrac));
+      melt.restFrac = Math.min(1, Math.max(0, restFrac));
+      $("meltRange").value = Math.round(melt.antFrac * 1000 * 10) / 10;
+      if (note) $("meltNote").innerHTML = note;
+      refreshReadouts();
+    }
+    var NOTE_SAT = "The satellite era so far: ≈2,700 Gt of Antarctica gone since 1992 — about a hundredth of one percent of the sheet. On the main gauge the movement is too small to see; on the zoom strip under the gauge it is a small step — <i>away</i> from the flipping point. That direction, at that size, is the honest shape of the real correlation.";
+    var NOTE_ALL = "<b>All land ice</b> — Antarctica, Greenland, and every glacier: the absolute ceiling of melt. The gap widens by the full +0.3% — and the redistribution needed to close it grows with it. Even the ceiling moves the needle the wrong way for a flip.";
+    function meltNoteFor() {
+      if (melt.restFrac > 0) return NOTE_ALL;
+      if (melt.antFrac <= 0) return "No melt: Earth as it stands. The satellite era so far — a few thousand gigatonnes since 1992 — is the first preset; try it and watch how far the needle <i>doesn't</i> move, and which way.";
+      if (melt.antFrac >= 1) return "<b>All of Antarctica</b> — 58 m of sea-level equivalent in the ocean. The gap has widened by ≈0.27% (Antarctica's ~90% share of the full-melt ceiling). The seat is deeper than when you started.";
+      return "Meltwater spreads through the oceans and C grows. Every readout on this page is being driven by this setting — including the gauge needle, which moves <i>away</i> from the flipping point as the gap widens.";
+    }
+
+    /* ---------- rendering (schematic, from the source exhibit) ---------- */
+    var cv = $("cv"), ctx = cv.getContext("2d");
+    var CW = 0, CH = 0;
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      CW = Math.max(280, r.width); CH = Math.max(240, r.height);
+      cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function view(v) {
+      // fixed camera: rotY then rotX, orthographic
+      var cy = Math.cos(0.55), sy = Math.sin(0.55);
+      var cx = Math.cos(-0.45), sx = Math.sin(-0.45);
+      var x1 = cy * v[0] + sy * v[2];
+      var z1 = -sy * v[0] + cy * v[2];
+      var y2 = cx * v[1] - sx * z1;
+      var z2 = sx * v[1] + cx * z1;
+      return [x1, y2, z2];
+    }
+    function proj(v) {
+      var p = view(v);
+      var scale = Math.min(CW, CH) * 0.30;
+      return [CW / 2 + p[0] * scale, CH / 2 - p[1] * scale, p[2]];
+    }
+    // schematic EARTH: a stylized globe — graticule, a marked equator, and the
+    // two ice caps — with its polar (figure) axis along C. Body coordinates:
+    // x = A, y = B, z = C (the pole). The drawn flattening follows the moment
+    // state qualitatively: oblate while C is the largest moment, rounding at
+    // equality, prolate past the crossing — exaggerated, and labeled schematic.
+    // NEW IN THIS MODIFICATION: the caps are drawn from the melt state — the
+    // south cap (Antarctica) shrinks toward the pole as antFrac grows, and the
+    // north cap shrinks only when the rest of the land ice goes (all-ice preset).
+    function spherePoint(latDeg, lonDeg) {
+      var la = latDeg * Math.PI / 180, lo = lonDeg * Math.PI / 180;
+      return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+    }
+    var MERIDIANS = [], PARALLELS = [], EQUATOR = [];
+    (function buildGlobe() {
+      var lo, la, pts;
+      for (lo = 0; lo < 180; lo += 30) {
+        pts = [];
+        for (la = -84; la <= 84; la += 6) pts.push(spherePoint(la, lo));
+        MERIDIANS.push(pts);
+      }
+      for (la = -60; la <= 75; la += 15) {
+        pts = [];
+        for (lo = 0; lo <= 360; lo += 6) pts.push(spherePoint(la, lo));
+        PARALLELS.push(pts);
+      }
+      for (lo = 0; lo <= 360; lo += 4) EQUATOR.push(spherePoint(0, lo));
+    })();
+    function capRing(latDeg) {
+      var pts = [];
+      for (var lo = 0; lo <= 360; lo += 6) pts.push(spherePoint(latDeg, lo));
+      return pts;
+    }
+    function capLatS() { return -66 - 21 * melt.antFrac; }  // -66 -> -87: the cap shrinks to the pole
+    function capLatN() { return 66 + 21 * melt.restFrac; }
+    function oblateness() {
+      // scale applied to the polar axis when drawing: <1 oblate, >1 prolate
+      var e = effI();
+      var s = e[2] - (e[0] + e[1]) / 2; // C vs the equatorial mean, 1e37 units
+      return 1 - 0.35 * Math.tanh(s / 0.06);
+    }
+    function bodyToSpace(p) {
+      var f = oblateness();
+      return qRot(toy.q, [p[0], p[1], p[2] * f]);
+    }
+    function drawPolyline(pts, style, width) {
+      var prev = null, started = false;
+      ctx.strokeStyle = style; ctx.lineWidth = width;
+      ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) {
+        var sp = bodyToSpace(pts[i]);
+        var pr = proj(sp);
+        var facing = pr[2];
+        if (prev !== null && facing < -0.25 && prev < -0.25) { started = false; prev = facing; continue; }
+        if (!started) { ctx.moveTo(pr[0], pr[1]); started = true; }
+        else ctx.lineTo(pr[0], pr[1]);
+        prev = facing;
+      }
+      ctx.stroke();
+    }
+    function drawCap(ring, poleLat) {
+      var pole = bodyToSpace(spherePoint(poleLat, 0));
+      var pp = proj(pole);
+      if (pp[2] < -0.45) return; // cap on the far side
+      ctx.beginPath();
+      for (var i = 0; i < ring.length; i++) {
+        var pr = proj(bodyToSpace(ring[i]));
+        if (i === 0) ctx.moveTo(pr[0], pr[1]); else ctx.lineTo(pr[0], pr[1]);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(238,246,255,0.88)";
+      ctx.fill();
+    }
+    var AXIS_COLORS = ["#ff5a52", "#5b9dff", "#43d97e"];
+    var AXIS_NAMES = ["A", "B", "C"];
+    function recordTrail(force) {
+      var ax = [0, 0, 0]; ax[2] = 1.55; // the figure axis (polar axis, C)
+      var tip = qRot(toy.q, ax);
+      var last = toy.trail[toy.trail.length - 1];
+      if (force || !last || Math.hypot(tip[0]-last[0], tip[1]-last[1], tip[2]-last[2]) > 0.03) {
+        toy.trail.push(tip);
+        if (toy.trail.length > 260) toy.trail.shift();
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, CW, CH);
+      // The RED LINE: the angular-momentum axis, a full line through the body,
+      // fixed in space. A flipping body turns around it; the line never moves.
+      var Ls = LspaceNow();
+      var Ln = Math.hypot(Ls[0], Ls[1], Ls[2]) || 1;
+      var Lu = [Ls[0]/Ln, Ls[1]/Ln, Ls[2]/Ln];
+      var Lp = proj([Lu[0]*2.35, Lu[1]*2.35, Lu[2]*2.35]);
+      var Lm = proj([Lu[0]*-2.35, Lu[1]*-2.35, Lu[2]*-2.35]);
+      ctx.strokeStyle = "rgba(255,42,42,0.9)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(Lm[0], Lm[1]); ctx.lineTo(Lp[0], Lp[1]); ctx.stroke();
+      ctx.fillStyle = "#ff2a2a";
+      ctx.font = "12px ui-monospace, Menlo, monospace";
+      ctx.fillText("L — fixed in space", Lp[0] + 8, Lp[1] + 4);
+      // faint BLUE trace: the tip of the Earth's figure axis wandering / flipping
+      if (toy.trail.length > 1) {
+        ctx.strokeStyle = "rgba(91,157,255,0.55)"; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (var i = 0; i < toy.trail.length; i++) {
+          var tp = proj(toy.trail[i]);
+          if (i === 0) ctx.moveTo(tp[0], tp[1]); else ctx.lineTo(tp[0], tp[1]);
+        }
+        ctx.stroke();
+        var lastTp = proj(toy.trail[toy.trail.length - 1]);
+        ctx.fillStyle = "rgba(140,190,255,0.95)";
+        ctx.beginPath(); ctx.arc(lastTp[0], lastTp[1], 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      // the globe: filled disc, graticule, equator, ice caps (far-side dimmed)
+      var cen = proj([0, 0, 0]);
+      var discR = Math.min(CW, CH) * 0.30 * 1.04;
+      var grad = ctx.createRadialGradient(cen[0] - discR * 0.35, cen[1] - discR * 0.35, discR * 0.15, cen[0], cen[1], discR);
+      grad.addColorStop(0, "#274b63"); grad.addColorStop(0.65, "#17334a"); grad.addColorStop(1, "#0d1f30");
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(cen[0], cen[1], discR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(160,200,235,0.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cen[0], cen[1], discR, 0, Math.PI * 2); ctx.stroke();
+      MERIDIANS.forEach(function (pts) { drawPolyline(pts, "rgba(150,195,235,0.40)", 1.1); });
+      PARALLELS.forEach(function (pts) { drawPolyline(pts, "rgba(150,195,235,0.32)", 1.1); });
+      drawCap(capRing(capLatS()), -90);
+      drawCap(capRing(capLatN()), 90);
+      drawPolyline(EQUATOR, "rgba(232,230,224,0.85)", 2.0);
+      // body axes (the polar axis length follows the drawn flattening)
+      var fAx = oblateness();
+      for (var ax = 0; ax < 3; ax++) {
+        var dir = [0, 0, 0]; dir[ax] = 1;
+        var axLen = ax === 2 ? 1.5 * fAx : 1.5;
+        var tipB = [dir[0] * axLen, dir[1] * axLen, dir[2] * axLen];
+        var tailB = [dir[0] * -axLen, dir[1] * -axLen, dir[2] * -axLen];
+        var pt = proj(qRot(toy.q, tipB)), pb = proj(qRot(toy.q, tailB));
+        ctx.strokeStyle = AXIS_COLORS[ax]; ctx.lineWidth = ax === toy.spinAxis ? 3 : 1.6;
+        ctx.beginPath(); ctx.moveTo(pb[0], pb[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+        ctx.fillStyle = AXIS_COLORS[ax];
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "bold 13px ui-monospace, Menlo, monospace";
+        ctx.fillText(AXIS_NAMES[ax], pt[0] + 8, pt[1] - 6);
+      }
+    }
+
+    /* ---------- readouts ---------- */
+    function fmtPeriod(T) {
+      if (!isFinite(T)) return "∞ — frozen at equality";
+      if (T >= 100) return T.toFixed(0) + " toy-time";
+      if (T >= 10) return T.toFixed(1) + " toy-time";
+      return T.toFixed(2) + " toy-time";
+    }
+    function fmtPct(x, digits) {
+      return (x >= 0 ? "+" : "") + x.toFixed(digits) + "%";
+    }
+    function fmtGt(gt) {
+      if (gt <= 0) return "0 Gt";
+      if (gt < 1000) return "≈" + Math.round(gt) + " Gt";
+      return "≈" + Math.round(gt).toLocaleString("en-US") + " Gt";
+    }
+    var RANK_TXT = ["smallest", "intermediate", "largest"];
+    function poleText() {
+      var f = meltLandFrac();
+      if (SEQ.active) return "— (the forced drive is moving the pole by hand)";
+      if (f <= 0) return "at home — no melt, no melt-driven drift";
+      if (f < 0.001) return "drifting — a hair off home, walking away from the lost mass";
+      if (f < 0.05) return "drifting — walking away from the melt source, as measured today";
+      if (f < 0.5) return "well off home — the pole has walked away from the lost mass";
+      return "far off home — a wholesale walk from the emptied pole (schematic scale)";
+    }
+    function refreshReadouts() {
+      var e = effI(), r = ranks();
+      var ids = ["A", "B", "C"];
+      var lf = meltLandFrac();
+      var gap = gapCA();
+      var gapRatio = gap / GAP_TODAY;
+      /* --- melt card --- */
+      var pct = melt.antFrac * 100;
+      $("meltPctVal").textContent = (pct < 0.1 && pct > 0 ? pct.toFixed(3) : pct.toFixed(1)) + "% of the ice sheet" +
+        (melt.restFrac > 0 ? " · + all other land ice" : "");
+      $("meltGtVal").textContent = fmtGt(meltGt());
+      $("meltSleVal").textContent = "≈" + meltSle().toFixed(meltSle() < 1 ? 3 : 1) + " m";
+      /* --- ledger --- */
+      $("ledGap").textContent = (gap / 1e35).toFixed(3) + "×10³⁵ kg·m²";
+      var dPct = (gapRatio - 1) * 100;
+      $("ledGapDelta").textContent = SEQ.active
+        ? fmtPct(dPct, 2) + " — the forced drive is closing it by hand"
+        : (lf <= 0 ? "+0.000% — none" : fmtPct(dPct, 3) + " — wider: melt deepens the seat");
+      var cKg = e[2] * 1e37;
+      $("ledH").textContent = "≈ 1/" + Math.round(cKg / gap);
+      var euler = EULER_TODAY / gapRatio;
+      $("ledEuler").textContent = SEQ.active ? "— (toy period is on the flipper)" :
+        "≈ " + euler.toFixed(1) + " days (" + (euler - EULER_TODAY >= 0 ? "+" : "") + (euler - EULER_TODAY).toFixed(1) + " vs today)";
+      $("ledPole").textContent = poleText();
+      var needKg = NEED_KG_TODAY * gapRatio;
+      $("ledNeed").textContent = "≈ " + (needKg / 1e21).toFixed(2) + "×10²¹ kg";
+      $("ledNeedOc").textContent = "≈ " + (NEED_OCEAN_TODAY * gapRatio).toFixed(1) + " ocean masses";
+      $("ledNeedIce").textContent = "≈ " + Math.round(NEED_ICE_TODAY * gapRatio) + "× every glacier and ice sheet";
+      /* --- moments ranked live --- */
+      for (var a = 0; a < 3; a++) {
+        $("val" + ids[a]).textContent = e[a].toFixed(4) + " ×10³⁷";
+        var rk = $("rank" + ids[a]);
+        rk.textContent = RANK_TXT[r[a]].toUpperCase();
+        rk.className = "rank " + RANK_TXT[r[a]];
+        var wPct = (e[a] - 7.98) / (8.06 - 7.98) * 100;
+        $("bar" + ids[a]).style.width = Math.min(100, Math.max(2, wPct)).toFixed(1) + "%";
+      }
+      $("badgeB").style.display = r[1] === 1 ? "" : "none";
+      $("effLine").textContent = "Moments in the integration: A " + e[0].toFixed(4) +
+        " · B " + e[1].toFixed(4) + " · C " + e[2].toFixed(4) + " (×10³⁷ kg·m²)" +
+        (SEQ.active ? " — driven by the forced sequence" : (lf > 0 ? " — C includes the melt's addition, +" + (meltBoostC() * 1e37 / 1e32).toFixed(1) + "×10³² kg·m²" : ""));
+      var spinRank = r[toy.spinAxis];
+      $("spinNote").innerHTML = SEQ.active && spinRank === 1
+        ? "Under the forced drive, axis C currently carries the <b>intermediate</b> moment — the unstable seat. That is why it flips. No melt did this; the drive did, by hand."
+        : "Earth's spin sits on C, the <b>" + RANK_TXT[spinRank] + "</b> moment — the stable seat. Axis B carries the intermediate moment, and the spin never goes near it.";
+      /* --- gauge (driven by the spin-axis gap to its nearest neighbour) --- */
+      var g = gapInfo();
+      var gapKg = g.gap * 1e37;
+      var pos = 100 * (Math.log10(Math.max(gapKg, 1e33)) - 33) / (37.3 - 33);
+      pos = Math.min(100, Math.max(0, pos));
+      $("gaugeNeedle").style.left = pos.toFixed(1) + "%";
+      var todayGapKg = (8.04 - 8.02) * 1e37;
+      var todayPos = 100 * (Math.log10(todayGapKg) - 33) / (37.3 - 33);
+      $("gaugeToday").style.left = todayPos.toFixed(1) + "%";
+      $("gaugeNeighbor").textContent = "axis " + AXIS_NAMES[g.neighbor];
+      /* --- the zoom strip: the melt's own scale for the gap change --- */
+      var zPos = (dPct + 0.05) / 0.40 * 100;
+      zPos = Math.min(100, Math.max(0, zPos));
+      $("zoomNeedle").style.left = zPos.toFixed(1) + "%";
+      $("zoomVal").textContent = "gap vs today: " + fmtPct(dPct, 3) +
+        (SEQ.active ? " — forced drive, off the melt scale" : "");
+      var verdict = $("gaugeVerdict");
+      if (spinRank === 1) {
+        verdict.innerHTML = "Spin-axis gap to nearest neighbour: <b>" +
+          (g.gap * 100).toFixed(2) + "×10³⁵ kg·m²</b> — but under the forced drive the spin axis <b class=\"flip\">IS the intermediate axis</b>: this seat is past the flipping point. Melt never took it there; the drive did.";
+      } else if (SEQ.active && g.gap < 0.005) {
+        verdict.innerHTML = "Spin-axis gap: <b>" + (g.gap * 100).toFixed(2) +
+          "×10³⁵ kg·m²</b> — a hair from equality. The wobble period is stretching toward the freeze.";
+      } else if (lf > 0) {
+        verdict.innerHTML = "Spin-axis gap: <b>" + (g.gap * 100).toFixed(3) +
+          "×10³⁵ kg·m²</b> — the spin axis sits <b class=\"safe\">clear of the flipping point</b>, and the melt just pushed it <b class=\"safe\">further clear</b>: on the zoom strip below, the gap marker moved right, away from equality.";
+      } else {
+        verdict.innerHTML = "Spin-axis gap: <b>" + (g.gap * 100).toFixed(2) +
+          "×10³⁵ kg·m²</b> — the spin axis sits <b class=\"safe\">clear of the flipping point</b>. Work the melt slider: the needle moves right, away.";
+      }
+      /* --- mode banner --- */
+      var banner = $("modeBanner");
+      if (SEQ.active) {
+        banner.className = "modebanner forced";
+        banner.textContent = "FORCED MODE — MAKE IT FLIP · MASS MOVED BY HAND · NOT MELT · NOT A FORECAST";
+      } else {
+        banner.className = "modebanner honest";
+        banner.textContent = "HONEST MODE — MELT ONLY · THE NEEDLE MOVES AWAY · NO FLIP IS AVAILABLE";
+      }
+      /* --- state chips --- */
+      var cls = classify();
+      var chip = $("stateChip");
+      chip.className = "chip " + (cls === "flip" ? "state-flip" : cls === "building" ? "state-building" : "state-stable");
+      $("stateVal").textContent = cls === "flip" ? "FLIPPING (forced)" : cls === "building" ? "UNSTABLE SEAT — FLIP BUILDING (forced)" : "STABLE WOBBLE";
+      $("flipsVal").textContent = toy.flips;
+      if (cls === "flip" && toy.flipInterval) {
+        $("periodVal").textContent = "flip every " + fmtPeriod(toy.flipInterval);
+      } else if (cls === "building") {
+        $("periodVal").textContent = "building… (growth is exponential, then the flip)";
+      } else {
+        $("periodVal").textContent = fmtPeriod(analyticPeriod());
+      }
+      var s = spinS();
+      $("coneVal").textContent = (Math.acos(Math.min(1, Math.abs(s))) * 180 / Math.PI).toFixed(1) + "°";
+      $("timeVal").textContent = toy.t.toFixed(0);
+      /* --- correlation chain (live) --- */
+      $("chMelt").textContent = "now: " + fmtGt(meltGt()) + " melted · " + (pct < 0.1 && pct > 0 ? pct.toFixed(3) : pct.toFixed(1)) + "% of the sheet" + (melt.restFrac > 0 ? " · plus all other land ice" : "");
+      $("chC").textContent = "now: C = " + e[2].toFixed(4) + " ×10³⁷ kg·m²" + (lf > 0 && !SEQ.active ? " (+" + (meltBoostC() * 1e37 / 1e32).toFixed(1) + "×10³² from the melt)" : "");
+      $("chGap").textContent = "now: gap = " + (gap / 1e35).toFixed(3) + "×10³⁵ kg·m² (" + fmtPct(dPct, 3) + " vs today)";
+      $("chPeriod").textContent = SEQ.active ? "now: the toy's wobble is being forced through the freeze — see the flipper" :
+        "now: Euler period ≈ " + euler.toFixed(1) + " days (Δ " + (euler - EULER_TODAY).toFixed(1) + " days)";
+      $("chPole").textContent = "now: " + poleText();
+      $("chNeed").textContent = "now: closing the gap would take ≈ " + (needKg / 1e21).toFixed(2) + "×10²¹ kg of redistribution — " +
+        (SEQ.active ? "the forced drive is spending it by hand" : (lf > 0 ? "and the melt just made it slightly MORE, not less" : "≈ 4 ocean masses ≈ 200× all land ice"));
+    }
+
+    /* ---------- events ---------- */
+    $("meltRange").addEventListener("input", function () {
+      setMelt(parseFloat(this.value) / 1000, 0, null);
+      $("meltNote").innerHTML = meltNoteFor();
+    });
+    $("meltRange").addEventListener("change", function () { resetSpin(); refreshReadouts(); });
+    $("meltZero").addEventListener("click", function () { setMelt(0, 0, null); $("meltNote").innerHTML = meltNoteFor(); resetSpin(); refreshReadouts(); });
+    $("meltSat").addEventListener("click", function () { setMelt(SAT_ERA_GT / ANT_GT, 0, NOTE_SAT); resetSpin(); refreshReadouts(); });
+    $("melt1").addEventListener("click", function () { setMelt(0.01, 0, null); $("meltNote").innerHTML = meltNoteFor(); resetSpin(); refreshReadouts(); });
+    $("melt10").addEventListener("click", function () { setMelt(0.10, 0, null); $("meltNote").innerHTML = meltNoteFor(); resetSpin(); refreshReadouts(); });
+    $("melt50").addEventListener("click", function () { setMelt(0.50, 0, null); $("meltNote").innerHTML = meltNoteFor(); resetSpin(); refreshReadouts(); });
+    $("melt100").addEventListener("click", function () { setMelt(1, 0, null); $("meltNote").innerHTML = meltNoteFor(); resetSpin(); refreshReadouts(); });
+    $("meltAll").addEventListener("click", function () { setMelt(1, 1, NOTE_ALL); resetSpin(); refreshReadouts(); });
+    $("btnSeq").addEventListener("click", function () { seqStart(); });
+    $("btnSeqStop").addEventListener("click", function () { seqStop(); });
+    $("seqRange").addEventListener("input", function () {
+      seqScrub(parseFloat(this.value) / 1000);
+    });
+    $("btnPlay").addEventListener("click", function () {
+      toy.playing = !toy.playing;
+      this.textContent = toy.playing ? "⏸ Pause" : "▶ Play";
+      this.setAttribute("aria-pressed", toy.playing ? "true" : "false");
+    });
+    $("btnReset").addEventListener("click", function () { resetSpin(); refreshReadouts(); });
+    $("speedRange").addEventListener("input", function () {
+      toy.speed = parseFloat(this.value);
+      $("speedVal").textContent = toy.speed + "×";
+    });
+
+    // drag to scrub through the motion
+    var dragging = false, lastX = 0, dragAcc = 0;
+    cv.addEventListener("pointerdown", function (ev) {
+      dragging = true; lastX = ev.clientX; dragAcc = 0;
+      if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId);
+    });
+    cv.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      dragAcc += ev.clientX - lastX; lastX = ev.clientX;
+      var snapSteps = 25;
+      while (dragAcc >= 24) {
+        dragAcc -= 24; stepN(snapSteps); recordTrail(false);
+      }
+      while (dragAcc <= -24) {
+        dragAcc += 24;
+        var snap = toy.history.pop();
+        if (snap) {
+          toy.t = snap.t; toy.w = snap.w.slice(); toy.q = snap.q.slice();
+          toy.sHist = []; toy.flips = 0; toy.armedSign = 0;
+          toy.lastFlipT = null; toy.flipInterval = null; toy.trail = [];
+          recordTrail(true);
+        }
+      }
+      draw(); refreshReadouts();
+    });
+    function endDrag() { dragging = false; }
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", resize);
+
+    /* ---------- main loop ---------- */
+    var frame = 0, lastTs = null;
+    function loop(ts) {
+      var dtSec = 1 / 60;
+      if (typeof ts === "number") {
+        if (lastTs !== null) dtSec = Math.min(0.1, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+      }
+      if (toy.playing) {
+        if (SEQ.active) seqAdvance(dtSec);
+        else stepN(Math.max(1, Math.round(56 * toy.speed)));
+        recordTrail(false);
+      }
+      draw();
+      frame++;
+      if (frame % 6 === 0) refreshReadouts();
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(loop);
+    }
+
+    /* ---------- init ---------- */
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      toy.playing = false;
+      $("btnPlay").textContent = "▶ Play";
+      $("btnPlay").setAttribute("aria-pressed", "false");
+    }
+    resize();
+    resetSpin();
+    refreshReadouts();
+    seqRefresh();
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(loop);
+
+    /* hooks for headless verification */
+    window.__demo = {
+      toy: toy, melt: melt, SEQ: SEQ,
+      effI: effI, ranks: ranks, classify: classify,
+      analyticPeriod: analyticPeriod, gapInfo: gapInfo, spinS: spinS,
+      gapCA: gapCA, gapCB: gapCB, meltLandFrac: meltLandFrac, meltBoostC: meltBoostC,
+      setMelt: setMelt, stepN: stepN, resetSpin: resetSpin,
+      refreshReadouts: refreshReadouts,
+      startSequence: seqStart, stopSequence: seqStop, seqAdvance: seqAdvance,
+      seqState: function () {
+        return {
+          active: SEQ.active, phase: SEQ.phase, m: SEQ.m, stage: seqStageFromState(),
+          flips: toy.flips, done: SEQ.done, gapCB: gapCB(), moments: effI()
+        };
+      }
+    };
+    </script>
+  </body>
+</html>
