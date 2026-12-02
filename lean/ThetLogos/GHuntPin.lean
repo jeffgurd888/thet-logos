@@ -200,6 +200,22 @@ inductive GHuntSeat where
   /-- Address 3: the Gibbs family — `partSum` / `modEigen`
   over an energy function `E` and `β`. -/
   | gibbsEnergies
+  /-- Address 3, folded in at the 2026-12-01 parent
+  integration: the two-coupling Poisson ratio seat
+  (`DialTwoRatioSeatPin`) — the `ThermalChargePoisson`
+  seat carrying the source pair `κ₁ • 𝟙 + κ₂ • δₛ` at
+  once. Its solvable pairs are exactly the ratio line
+  `κ₁ * |V| + κ₂ = 0`: a proved forced ratio
+  `κ₁ / κ₂ = −1 / |V|` sitting as couplings in the seat.
+  The seat's `δₛ` component carries the ancestry audit's
+  one pre-registered ruling on its face (mover-hunt
+  pricing §2.2): the atoms of the index set's subset
+  lattice are seat structure. If that ruling is overruled
+  — Zero's act, not this registry's — the seat's grade
+  reverts per the ancestry card (`DialTwoAncestryPin`):
+  `δₛ` grades open, and this seat's derived grade falls
+  with it. -/
+  | ratioSeat
   deriving DecidableEq, Repr
 
 /-- The audit's chosen-vs-forced grade of a seat: whether
@@ -232,6 +248,13 @@ inductive GHuntSeatStatus where
   /-- The seat's weights route through an input energy
   function and an input `β` (the Gibbs family). -/
   | inputEnergies
+  /-- Forced by proved in-tree theorems, with ancestry
+  audited input-free: no input mass, scale, or cutoff
+  anywhere in the forcing's ancestry (the ratio seat,
+  folded in 2026-12-01). Distinct from `forcedImported`:
+  nothing here is imported — the governing theorems are
+  the corpus's own, kernel-checked in this tree. -/
+  | forcedDerived
   deriving DecidableEq, Repr
 
 /-- The frozen grade of each audited seat, exactly as the
@@ -246,6 +269,7 @@ def ghuntSeatStatus : GHuntSeat → GHuntSeatStatus
   | .gravityShadowWeights => .chosenByDefinition
   | .newtonG => .bareParameter
   | .gibbsEnergies => .inputEnergies
+  | .ratioSeat => .forcedDerived
 
 /-- The forced dimensionless numbers the audit found
 in-tree (the scoping's inventory table). Forced numbers
@@ -265,6 +289,11 @@ inductive GHuntForcedRatio where
   | fresnelRatios
   /-- `1 + √13`, the growth factor of `ThermalExpansionPin`. -/
   | thermalGrowth
+  /-- `−1 / |V|`, the forced ratio of the two-coupling
+  Poisson seat (`DialTwoRatioSeatPin`) — at `Fin 3`,
+  `−1/3` (`DialTwoAncestryPin`). Folded in at the
+  2026-12-01 parent integration. -/
+  | poissonCouplingRatio
   deriving DecidableEq, Repr
 
 /-- Why each forced ratio is *not* a coupling in a gravity
@@ -286,6 +315,15 @@ inductive GHuntRatioGrade where
   /-- A growth factor of a finite dynamics, not a coupling
   (the `1 + √13`). -/
   | dynamicsNotCoupling
+  /-- It IS the coupling content of a gravity seat, forced
+  by in-tree derivation with audited input-free ancestry:
+  the ratio seat's `−1 / |V|` is the seat's only visible
+  coupling content under its rescaling group, and no
+  input mass, scale, or cutoff stands in its ancestry
+  (the first ratio in this registry to grade so; folded
+  in 2026-12-01, carrying the ancestry card's atom
+  ruling on its face — see `GHuntSeat.ratioSeat`). -/
+  | couplingInGravitySeatDerived
   deriving DecidableEq, Repr
 
 /-- The frozen grade of each forced ratio, exactly as the
@@ -296,6 +334,7 @@ def ghuntRatioGrade : GHuntForcedRatio → GHuntRatioGrade
   | .statisticsFork2 => .thermalSeatNotGravity
   | .fresnelRatios => .opticalThermalNotCoupling
   | .thermalGrowth => .dynamicsNotCoupling
+  | .poissonCouplingRatio => .couplingInGravitySeatDerived
 
 /-- The K-GHUNT-* kill registry, pre-registered at the
 scoping (2026-11-23). -/

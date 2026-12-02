@@ -249,6 +249,9 @@ import ThetLogos.SpinBondEntangle
 import ThetLogos.ThermalRingPin
 import ThetLogos.ThermalGradientPin
 import ThetLogos.GravityMoverPin
+import ThetLogos.DialTwoRatioSeatPin
+import ThetLogos.DialTwoAncestryPin
+import ThetLogos.DialTwoRegistryCard
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

@@ -4060,3 +4060,33 @@ ThetLogos.TSTCollapseTime.reask_width
 ThetLogos.TSTCollapseTime.reask_time
 ThetLogos.TSTCollapseTime.reask_flip
 ThetLogos.TSTCollapseTime.reask_claim
+
+# ── DialTwoRatioSeatPin — Dial 2 mover hunt Route A, Brick A-1 (integration 2026-12-01) ──
+import ThetLogos.DialTwoRatioSeatPin
+ThetLogos.ratioSeat_source_chargeSum
+ThetLogos.ratioSeat_solvable_imp_ratio
+ThetLogos.ratioSeat_solvable_at_ratio
+ThetLogos.ratioSeat_ratio_site_independent
+ThetLogos.ratioSeat_mover_form_holds
+
+# ── DialTwoAncestryPin — ancestry audit A-2a/A-2b/A-2c (integration 2026-12-01) ──
+import ThetLogos.DialTwoAncestryPin
+ThetLogos.ratioSeat_rho1_eq_one
+ThetLogos.ratioSeat_ker_laplacianOp
+ThetLogos.ratioSeat_rho1_chargeSum
+ThetLogos.ratioSeat_rho2_eq_single
+ThetLogos.ratioSeat_rho2_unique
+ThetLogos.ratioSeat_rho2_chargeSum
+ThetLogos.ratioSeat_solvable_imp_total
+ThetLogos.ratioSeat_pair_independent
+ThetLogos.ratioSeat_rho2_eq_rho1_of_card_eq_one
+ThetLogos.ratioSeat_solvable_iff_ratio_general_w
+ThetLogos.ratioSeat_solvable_imp_ratio_fin3
+ThetLogos.ratioSeat_mover_form_fin3
+ThetLogos.ratioSeat_ancestry_card
+
+# ── DialTwoRegistryCard — registry folding + verdict card (integration 2026-12-01) ──
+import ThetLogos.DialTwoRegistryCard
+ThetLogos.ghunt_ratio_seat_grade
+ThetLogos.ghunt_derived_mover_found
+ThetLogos.dial_two_ratio_seat_card
