@@ -4011,3 +4011,52 @@ ThetLogos.TSTCollapseTime.timedB_width
 ThetLogos.TSTCollapseTime.timedA_tick
 ThetLogos.TSTCollapseTime.timedB_tick
 ThetLogos.TSTCollapseTime.no_derived_collapse_time
+
+# ── TSTDensityRealizationProofs — Three Bridges integration names (2026-12-01) ──
+import ThetLogos.TSTDensityRealizationProofs
+ThetLogos.TSTDensityRealization.pointA_ne_pointB
+ThetLogos.TSTDensityRealization.scalar_mul_star
+ThetLogos.TSTDensityRealization.psiVec_pointA
+ThetLogos.TSTDensityRealization.psiVec_pointB
+ThetLogos.TSTDensityRealization.coherence_entry
+ThetLogos.TSTDensityRealization.density_trace
+ThetLogos.TSTDensityRealization.quadForm_nonneg
+ThetLogos.TSTDensityRealization.realization_laws
+ThetLogos.TSTDensityRealization.exam_psiVec
+ThetLogos.TSTDensityRealization.exam_densityOp
+
+# ── TSTGeneratorExam — Three Bridges integration names (2026-12-01) ──
+import ThetLogos.TSTGeneratorExam
+ThetLogos.TSTGenerator.gradingOp_isHermitian
+ThetLogos.TSTGenerator.generator_laws
+ThetLogos.TSTGenerator.exam_sectorSign
+ThetLogos.TSTGenerator.exam_generator
+ThetLogos.TSTGenerator.exam_width
+ThetLogos.TSTGenerator.exam_tick
+ThetLogos.TSTGenerator.exam_readOff
+
+# ── TSTFlowTransport — Three Bridges integration names (2026-12-01) ──
+import ThetLogos.TSTFlowTransport
+ThetLogos.TSTFlow.sectorSign_pointA
+ThetLogos.TSTFlow.sectorSign_pointB
+ThetLogos.TSTFlow.sectorSign_le_one
+ThetLogos.TSTFlow.neg_one_le_sectorSign
+ThetLogos.TSTFlow.sectorSign_width
+ThetLogos.TSTFlow.collapseFlow_zero
+ThetLogos.TSTFlow.flow_laws
+
+# ── TSTRealizedExam — Three Bridges integration names (2026-12-01) ──
+import ThetLogos.TSTRealizedExam
+ThetLogos.TSTFlow.exam_flow_laws
+ThetLogos.TSTFlow.exam_tick_value
+ThetLogos.TSTFlow.exam_endpoint_coherence
+ThetLogos.TSTFlow.exam_endpoint_not_dephased
+ThetLogos.TSTFlow.reask_conditions_met
+ThetLogos.TSTFlow.exam_reask
+
+# ── TSTCollapseReask — Q2' re-ask integration names (2026-12-01) ──
+import ThetLogos.TSTCollapseReask
+ThetLogos.TSTCollapseTime.reask_width
+ThetLogos.TSTCollapseTime.reask_time
+ThetLogos.TSTCollapseTime.reask_flip
+ThetLogos.TSTCollapseTime.reask_claim
