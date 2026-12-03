@@ -4105,3 +4105,8 @@ ThetLogos.fallPairEnergy_fin2_eq_sepU
 ThetLogos.fallPairEnergy_symm
 ThetLogos.fallPairEnergy_fin3_distance_decision
 ThetLogos.fall_shadow_card
+
+# ── DialThreeForcingTargetPin — Dial 3 forcing target statement pin (integration 2026-12-03) ──
+import ThetLogos.DialThreeForcingTargetPin
+ThetLogos.forcedScaling_solvable_iff
+ThetLogos.forcedScaling_exponent_unique

@@ -254,6 +254,7 @@ import ThetLogos.DialTwoAncestryPin
 import ThetLogos.DialTwoRegistryCard
 import ThetLogos.DialOneKoideTargetPin
 import ThetLogos.NewtonFallShadowPin
+import ThetLogos.DialThreeForcingTargetPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
