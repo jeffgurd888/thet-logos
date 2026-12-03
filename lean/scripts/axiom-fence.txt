@@ -4090,3 +4090,9 @@ import ThetLogos.DialTwoRegistryCard
 ThetLogos.ghunt_ratio_seat_grade
 ThetLogos.ghunt_derived_mover_found
 ThetLogos.dial_two_ratio_seat_card
+
+# ── DialOneKoideTargetPin — Dial 1 Koide target statement pin (integration 2026-12-02) ──
+import ThetLogos.DialOneKoideTargetPin
+ThetLogos.koideQ_pos
+ThetLogos.koideQ_scale_invariant
+ThetLogos.koideQ_symm
