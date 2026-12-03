@@ -253,6 +253,7 @@ import ThetLogos.DialTwoRatioSeatPin
 import ThetLogos.DialTwoAncestryPin
 import ThetLogos.DialTwoRegistryCard
 import ThetLogos.DialOneKoideTargetPin
+import ThetLogos.NewtonFallShadowPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

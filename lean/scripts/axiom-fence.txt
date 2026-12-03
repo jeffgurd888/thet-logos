@@ -4096,3 +4096,12 @@ import ThetLogos.DialOneKoideTargetPin
 ThetLogos.koideQ_pos
 ThetLogos.koideQ_scale_invariant
 ThetLogos.koideQ_symm
+
+# ── NewtonFallShadowPin — NE-1 Route 1 fall shadow pin (integration 2026-12-02) ──
+import ThetLogos.NewtonFallShadowPin
+ThetLogos.fallPairEnergy_ground_zero
+ThetLogos.fallPairEnergy_neg
+ThetLogos.fallPairEnergy_fin2_eq_sepU
+ThetLogos.fallPairEnergy_symm
+ThetLogos.fallPairEnergy_fin3_distance_decision
+ThetLogos.fall_shadow_card
