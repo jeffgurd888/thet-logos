@@ -4110,3 +4110,7 @@ ThetLogos.fall_shadow_card
 import ThetLogos.DialThreeForcingTargetPin
 ThetLogos.forcedScaling_solvable_iff
 ThetLogos.forcedScaling_exponent_unique
+
+# ── GibbsThermalStringBridgePin — Gibbs thermal string bridge pin (integration 2026-12-05) ──
+import ThetLogos.GibbsThermalStringBridgePin
+ThetLogos.stringGibbs_anchor_zero
