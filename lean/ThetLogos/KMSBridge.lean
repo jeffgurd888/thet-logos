@@ -37,6 +37,25 @@ of this note cited it as a "T3 sorry", which was stale: ModularTime.lean
 contains no sorry of any kind) is the diagonal specialization of
 `gibbs_kms_weight` (β = 1, K diagonal); it stands proved in its own
 module and is left untouched here per intake scope.
+
+INDEX GENERALITY — AND ITS DISCLOSED SPLIT (Route A, Bricks A-1/A-2,
+2026-12-04): the operator-Gibbs apparatus of this module — the five
+definitions `gibbsWeight`, `gibbsZ`, `gibbsState`, `modularFlowImag`,
+`KMSCondition` and the theorems `commute_smul_K`,
+`exp_smul_mul_exp_neg_smul`, `trace_mul_three`, `gibbs_kms_weight`,
+`gibbs_kms`, `gibbsKMSAtOwnBeta_witness`, `magnetophaseKMS_witness`,
+`gibbsWeight_stationary` — is stated over an arbitrary finite index
+type `{ι : Type*} [Fintype ι] [DecidableEq ι]` (the landed `Fin N`
+statements are the instance `ι := Fin N`, same names, same bodies).
+The split, named on the face (kill K-GEN-SPLIT): the two flux
+corollaries `gibbs_kms_flux_stationary` and
+`thermal_flux_observable_vanishing` REMAIN at `Fin N` — they rest on
+`ModularTime.modularFlux` and `ModularFlux.thermal_flux_vanishes`,
+which are Fin-indexed, and generalizing them is a separate price,
+not part of Route A. This module is therefore a general apparatus
+carrying two Fin-seat flux corollaries; it is NOT "fully
+generalized", and the flux pair may not be cited at a non-`Fin`
+seat.
 -/
 
 -- ============================================================================
@@ -45,34 +64,39 @@ module and is left untouched here per intake scope.
 
 /-- The Gibbs (thermal) weight Ω_{β,K} = e^{-βK} (unnormalized).
     Tier T2. -/
-noncomputable def gibbsWeight {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) :
-    Matrix (Fin N) (Fin N) ℂ :=
+noncomputable def gibbsWeight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ) (β : ℝ) :
+    Matrix ι ι ℂ :=
   NormedSpace.exp ((-(β : ℂ)) • K)
 
 /-- Gibbs partition function Z_{β,K} = Tr(e^{-βK}). Tier T2. -/
-noncomputable def gibbsZ {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) : ℂ :=
+noncomputable def gibbsZ {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ) (β : ℝ) : ℂ :=
   Matrix.trace (gibbsWeight K β)
 
 /-- The normalized Gibbs state ρ_{β,K} = e^{-βK}/Z. Tier T2.
     (Trace-one and positivity are not needed for the KMS identity: the
     scalar Z⁻¹ factors out of both sides of `gibbs_kms`.) -/
-noncomputable def gibbsState {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) :
-    Matrix (Fin N) (Fin N) ℂ :=
+noncomputable def gibbsState {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ) (β : ℝ) :
+    Matrix ι ι ℂ :=
   (gibbsZ K β)⁻¹ • gibbsWeight K β
 
 /-- The modular flow at imaginary time iβ: σ_{iβ}(B) = e^{-βK} B e^{+βK}.
     This is the analytic continuation of the real-time modular flow
     σ_s(B) = e^{isK} B e^{-isK} to s = iβ — the object the KMS condition
     is stated with. Tier T2. -/
-noncomputable def modularFlowImag {N : ℕ} (K B : Matrix (Fin N) (Fin N) ℂ)
-    (β : ℝ) : Matrix (Fin N) (Fin N) ℂ :=
+noncomputable def modularFlowImag {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K B : Matrix ι ι ℂ)
+    (β : ℝ) : Matrix ι ι ℂ :=
   NormedSpace.exp ((-(β : ℂ)) • K) * B * NormedSpace.exp (((β : ℂ)) • K)
 
 /-- KMS condition (Tier T2 — definition): the state ρ satisfies KMS at
     inverse temperature β w.r.t. the modular flow of K if
     Tr(ρ A σ_{iβ}(B)) = Tr(ρ B A) for all observables A, B. -/
-def KMSCondition {N : ℕ} (ρ K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) : Prop :=
-  ∀ A B : Matrix (Fin N) (Fin N) ℂ,
+def KMSCondition {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ρ K : Matrix ι ι ℂ) (β : ℝ) : Prop :=
+  ∀ A B : Matrix ι ι ℂ,
     Matrix.trace (ρ * A * modularFlowImag K B β) = Matrix.trace (ρ * B * A)
 
 -- ============================================================================
@@ -80,7 +104,8 @@ def KMSCondition {N : ℕ} (ρ K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) : Prop
 -- ============================================================================
 
 /-- Scalar multiples of K commute (Tier T1 — proved). -/
-theorem commute_smul_K {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (c d : ℂ) :
+theorem commute_smul_K {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ) (c d : ℂ) :
     Commute (c • K) (d • K) := by
   show (c • K) * (d • K) = (d • K) * (c • K)
   rw [Algebra.smul_mul_assoc, Algebra.mul_smul_comm,
@@ -88,14 +113,16 @@ theorem commute_smul_K {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (c d : ℂ) :
 
 /-- Imaginary-time exponentials are mutual inverses (Tier T1 — proved):
     e^{cK} e^{-cK} = 1 for any scalar c, via the matrix `Matrix.exp_neg`. -/
-theorem exp_smul_mul_exp_neg_smul {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ)
+theorem exp_smul_mul_exp_neg_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ)
     (c : ℂ) :
     NormedSpace.exp (c • K) * NormedSpace.exp ((-c) • K) = 1 := by
   rw [neg_smul c K, Matrix.exp_neg, Matrix.nonsing_inv_eq_ringInverse,
     Ring.mul_inverse_cancel _ (Matrix.isUnit_exp _)]
 
 /-- Cyclicity of the trace for three factors (Tier T1 — proved). -/
-theorem trace_mul_three {N : ℕ} (X Y Z : Matrix (Fin N) (Fin N) ℂ) :
+theorem trace_mul_three {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (X Y Z : Matrix ι ι ℂ) :
     Matrix.trace (X * Y * Z) = Matrix.trace (Y * Z * X) := by
   rw [mul_assoc, Matrix.trace_mul_comm X (Y * Z)]
 
@@ -108,15 +135,16 @@ theorem trace_mul_three {N : ℕ} (X Y Z : Matrix (Fin N) (Fin N) ℂ) :
     σ_{iβ}(B) = e^{-βK} B e^{+βK}.
     Proof: reassociate, cycle e^{+βK} to the front by trace cyclicity,
     cancel e^{+βK}e^{-βK} = 1, cycle once more. -/
-theorem gibbs_kms_weight {N : ℕ} (K A B : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) :
+theorem gibbs_kms_weight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K A B : Matrix ι ι ℂ) (β : ℝ) :
     Matrix.trace (gibbsWeight K β * A * modularFlowImag K B β)
       = Matrix.trace (gibbsWeight K β * B * A) := by
   have hFE : NormedSpace.exp (((β : ℂ)) • K) * NormedSpace.exp ((-(β : ℂ)) • K)
-      = (1 : Matrix (Fin N) (Fin N) ℂ) :=
+      = (1 : Matrix ι ι ℂ) :=
     exp_smul_mul_exp_neg_smul K ((β : ℂ))
   unfold gibbsWeight modularFlowImag
-  set E : Matrix (Fin N) (Fin N) ℂ := NormedSpace.exp ((-(β : ℂ)) • K) with hEdef
-  set F : Matrix (Fin N) (Fin N) ℂ := NormedSpace.exp (((β : ℂ)) • K) with hFdef
+  set E : Matrix ι ι ℂ := NormedSpace.exp ((-(β : ℂ)) • K) with hEdef
+  set F : Matrix ι ι ℂ := NormedSpace.exp (((β : ℂ)) • K) with hFdef
   have hFE' : F * E = 1 := hFE
   calc Matrix.trace (E * A * (E * B * F))
       = Matrix.trace (F * (E * A * E * B)) := by
@@ -132,7 +160,8 @@ theorem gibbs_kms_weight {N : ℕ} (K A B : Matrix (Fin N) (Fin N) ℂ) (β : �
     ρ_{β,K} = e^{-βK}/Z satisfies the KMS condition at its own β.
     No Z ≠ 0 hypothesis is needed: the scalar Z⁻¹ factors out of both
     sides. -/
-theorem gibbs_kms {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) :
+theorem gibbs_kms {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ) (β : ℝ) :
     KMSCondition (gibbsState K β) K β := by
   unfold KMSCondition
   intro A B
@@ -145,10 +174,11 @@ theorem gibbs_kms {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ) (β : ℝ) :
     (Tier T1 — proved): the normalized Gibbs state ρ_{β,K} satisfies the
     KMS identity at its own β. The hypotheses (β > 0, K Hermitian) are the
     pinned target's; the proof needs neither. -/
-theorem gibbsKMSAtOwnBeta_witness {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ)
+theorem gibbsKMSAtOwnBeta_witness {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ)
     (β : ℝ) (_hβ : 0 < β) (_hK : K.IsHermitian) :
-    ∃ ρ : Matrix (Fin N) (Fin N) ℂ,
-      ∀ A B : Matrix (Fin N) (Fin N) ℂ,
+    ∃ ρ : Matrix ι ι ℂ,
+      ∀ A B : Matrix ι ι ℂ,
         Matrix.trace (ρ * A *
           (NormedSpace.exp (((-β : ℂ)) • K) * B * NormedSpace.exp (((β : ℂ)) • K)))
           = Matrix.trace (ρ * B * A) := by
@@ -161,10 +191,11 @@ theorem gibbsKMSAtOwnBeta_witness {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ)
     `MagnetophaseKMSAtOwnBeta` target needs no new KMS machinery — it is
     `gibbsKMSAtOwnBeta_witness` at K := D_A² (D_A Hermitian gives D_A²
     Hermitian). -/
-theorem magnetophaseKMS_witness {N : ℕ} (D_A : Matrix (Fin N) (Fin N) ℂ)
+theorem magnetophaseKMS_witness {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (D_A : Matrix ι ι ℂ)
     (β : ℝ) (hβ : 0 < β) (hD : D_A.IsHermitian) :
-    ∃ ρ : Matrix (Fin N) (Fin N) ℂ,
-      ∀ A B : Matrix (Fin N) (Fin N) ℂ,
+    ∃ ρ : Matrix ι ι ℂ,
+      ∀ A B : Matrix ι ι ℂ,
         Matrix.trace (ρ * A *
           (NormedSpace.exp (((-β : ℂ)) • D_A ^ 2) * B *
             NormedSpace.exp (((β : ℂ)) • D_A ^ 2)))
@@ -176,7 +207,8 @@ theorem magnetophaseKMS_witness {N : ℕ} (D_A : Matrix (Fin N) (Fin N) ℂ)
     The Gibbs weight is a function of K, so it commutes with the modular
     unitaries. This is the finite-dimensional "KMS ⟹ stationary"
     direction. (The normalized state inherits it by scalar factoring.) -/
-theorem gibbsWeight_stationary {N : ℕ} (K : Matrix (Fin N) (Fin N) ℂ)
+theorem gibbsWeight_stationary {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (K : Matrix ι ι ℂ)
     (β s : ℝ) :
     NormedSpace.exp ((Complex.I * (s : ℂ)) • K) * gibbsWeight K β *
       NormedSpace.exp ((-(Complex.I * (s : ℂ))) • K) = gibbsWeight K β := by
