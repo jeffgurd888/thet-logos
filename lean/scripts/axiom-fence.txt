@@ -4114,3 +4114,10 @@ ThetLogos.forcedScaling_exponent_unique
 # ── GibbsThermalStringBridgePin — Gibbs thermal string bridge pin (integration 2026-12-05) ──
 import ThetLogos.GibbsThermalStringBridgePin
 ThetLogos.stringGibbs_anchor_zero
+
+# ── StationaryMovingPin — stationary/moving distinction pin (integration 2026-12-05) ──
+import ThetLogos.StationaryMovingPin
+ThetLogos.gibbsState_stateStationary
+ThetLogos.stationary_moving_distinction_card
+ThetLogos.moving_coherence_rotates
+ThetLogos.ternaryStep_trace_loss
