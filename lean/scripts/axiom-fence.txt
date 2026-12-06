@@ -4121,3 +4121,9 @@ ThetLogos.gibbsState_stateStationary
 ThetLogos.stationary_moving_distinction_card
 ThetLogos.moving_coherence_rotates
 ThetLogos.ternaryStep_trace_loss
+
+# ── BinaryTernarySeatWallPin — binary/ternary seat wall (integration 2026-12-05) ──
+import ThetLogos.BinaryTernarySeatWallPin
+ThetLogos.zmod_two_hom_three_trivial
+ThetLogos.zmod_three_hom_two_trivial
+ThetLogos.binary_ternary_seat_wall
