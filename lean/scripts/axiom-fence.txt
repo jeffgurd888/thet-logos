@@ -4127,3 +4127,10 @@ import ThetLogos.BinaryTernarySeatWallPin
 ThetLogos.zmod_two_hom_three_trivial
 ThetLogos.zmod_three_hom_two_trivial
 ThetLogos.binary_ternary_seat_wall
+
+# ── TroMassDistinctionPin — the TRO/mass distinction pin (integration 2026-12-05) ──
+import ThetLogos.TroMassDistinctionPin
+ThetLogos.dfOneGen_not_tripotent_at_two
+ThetLogos.massTernaryForm_false
+ThetLogos.dfOneGen_tripotent_spectrum
+ThetLogos.tro_mass_distinction_card

@@ -258,6 +258,7 @@ import ThetLogos.DialThreeForcingTargetPin
 import ThetLogos.GibbsThermalStringBridgePin
 import ThetLogos.StationaryMovingPin
 import ThetLogos.BinaryTernarySeatWallPin
+import ThetLogos.TroMassDistinctionPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
