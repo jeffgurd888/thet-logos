@@ -4134,3 +4134,10 @@ ThetLogos.dfOneGen_not_tripotent_at_two
 ThetLogos.massTernaryForm_false
 ThetLogos.dfOneGen_tripotent_spectrum
 ThetLogos.tro_mass_distinction_card
+
+# ── RiemannStripIffPin — Riemann strip iff pin (integration 2026-12-06) ──
+import ThetLogos.RiemannStripIffPin
+ThetLogos.nontrivialZero_re_lt_one
+ThetLogos.nontrivialZero_re_pos
+ThetLogos.target_of_criticalStripTarget
+ThetLogos.riemannHypothesisTarget_iff_criticalStripTarget
