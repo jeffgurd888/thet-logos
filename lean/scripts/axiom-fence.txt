@@ -4141,3 +4141,7 @@ ThetLogos.nontrivialZero_re_lt_one
 ThetLogos.nontrivialZero_re_pos
 ThetLogos.target_of_criticalStripTarget
 ThetLogos.riemannHypothesisTarget_iff_criticalStripTarget
+
+# ── TstChargeSeparatedStringPin — TST Brick 0 charge-separated string pin (integration 2026-12-06) ──
+import ThetLogos.TstChargeSeparatedStringPin
+ThetLogos.chargeInterface_nonempty_iff

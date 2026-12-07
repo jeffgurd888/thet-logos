@@ -260,6 +260,7 @@ import ThetLogos.StationaryMovingPin
 import ThetLogos.BinaryTernarySeatWallPin
 import ThetLogos.TroMassDistinctionPin
 import ThetLogos.RiemannStripIffPin
+import ThetLogos.TstChargeSeparatedStringPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
