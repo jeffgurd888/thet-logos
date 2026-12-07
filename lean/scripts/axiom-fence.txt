@@ -4153,3 +4153,8 @@ ThetLogos.designConstraint_weight_independent
 ThetLogos.designConstraint_fin_display
 ThetLogos.designInvariant_eq_forcedScaling
 ThetLogos.forced_coupling_design_card
+
+# ── DialOneMassVocabularyPin — Dial 1 mass-free vocabulary layer (integration 2026-12-07) ──
+import ThetLogos.DialOneMassVocabularyPin
+ThetLogos.koideExtractedTarget
+ThetLogos.koideEntryCondition

@@ -262,6 +262,7 @@ import ThetLogos.TroMassDistinctionPin
 import ThetLogos.RiemannStripIffPin
 import ThetLogos.TstChargeSeparatedStringPin
 import ThetLogos.ForcedCouplingDesignPin
+import ThetLogos.DialOneMassVocabularyPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
