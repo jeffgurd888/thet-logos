@@ -4158,3 +4158,11 @@ ThetLogos.forced_coupling_design_card
 import ThetLogos.DialOneMassVocabularyPin
 ThetLogos.koideExtractedTarget
 ThetLogos.koideEntryCondition
+# ── DialOneKoideObstructionsPin — Dial 1 Packages B/C obstruction facts (integration 2026-12-07) ──
+import ThetLogos.DialOneKoideObstructionsPin
+ThetLogos.koideQ_diag
+ThetLogos.koideQ_one_one_one
+ThetLogos.koideQ_one_four_nine
+ThetLogos.koideFunctional_const
+ThetLogos.koideFunctional_const_ne_two_thirds
+ThetLogos.no_extraction_of_const_triple
