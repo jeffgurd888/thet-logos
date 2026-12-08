@@ -275,6 +275,7 @@ import ThetLogos.PrivacyGeneralTypesPin
 import ThetLogos.PrivacyProbabilityPin
 import ThetLogos.ForcingRegistryPin
 import ThetLogos.GibbsStateEntropyPin
+import ThetLogos.EntropyProductionInstancePin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

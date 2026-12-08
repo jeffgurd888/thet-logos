@@ -4228,3 +4228,8 @@ import ThetLogos.GibbsStateEntropyPin
 ThetLogos.gibbsState_diag_weights
 ThetLogos.gibbsStateEntropy_eq
 ThetLogos.GibbsStateEntropyCeiling
+# ── ACME-2 EntropyProductionInstancePin (integration 2026-12-08) ──
+import ThetLogos.EntropyProductionInstancePin
+ThetLogos.entropyProduction_equilibriumGibbsProcess
+ThetLogos.entropyProduction_bare_interface_countermodel
+ThetLogos.EntropyProductionInstanceCeiling
