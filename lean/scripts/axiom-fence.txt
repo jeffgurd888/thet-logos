@@ -4171,3 +4171,7 @@ import ThetLogos.EntropyProductionPin
 ThetLogos.secondLawLayerPrimitive
 ThetLogos.entropyNondecreaseIsolated
 ThetLogos.entropyProduction_of_isolated
+# ── ThetForgeAbsorptionPin — FORGE-01 new output F05/F06 (integration 2026-12-07) ──
+import ThetLogos.ThetForgeAbsorptionPin
+ThetLogos.ThetIdentity.F05
+ThetLogos.ThetIdentity.F06
