@@ -4166,3 +4166,8 @@ ThetLogos.koideQ_one_four_nine
 ThetLogos.koideFunctional_const
 ThetLogos.koideFunctional_const_ne_two_thirds
 ThetLogos.no_extraction_of_const_triple
+# ── EntropyProductionPin — Gibbs-layer second-law primitive pin (integration 2026-12-07) ──
+import ThetLogos.EntropyProductionPin
+ThetLogos.secondLawLayerPrimitive
+ThetLogos.entropyNondecreaseIsolated
+ThetLogos.entropyProduction_of_isolated
