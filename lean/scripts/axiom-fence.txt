@@ -4219,3 +4219,7 @@ ThetLogos.PrivacyProbabilityPin.probOne_progB_false
 ThetLogos.PrivacyProbabilityPin.probOne_progB_true
 ThetLogos.PrivacyProbabilityPin.avgProb_counterexample_agree
 ThetLogos.PrivacyProbabilityPin.probOne_eq_of_card_le_three
+# ── DN-1 ForcingRegistryPin (integration 2026-12-08) ──
+import ThetLogos.ForcingRegistryPin
+ThetLogos.forcing_registry_card
+ThetLogos.forcingRegistryCeiling
