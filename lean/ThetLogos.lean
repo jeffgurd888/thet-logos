@@ -266,6 +266,13 @@ import ThetLogos.DialOneMassVocabularyPin
 import ThetLogos.DialOneKoideObstructionsPin
 import ThetLogos.EntropyProductionPin
 import ThetLogos.ThetForgeAbsorptionPin
+import ThetLogos.PrivacyContractCounterexamplePin
+import ThetLogos.PrivacyContractMinimalityPin
+import ThetLogos.PrivacyContractBoundaryPin
+import ThetLogos.PrivacyWeightedSeedPin
+import ThetLogos.PrivacyQuantitativePin
+import ThetLogos.PrivacyGeneralTypesPin
+import ThetLogos.PrivacyProbabilityPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
