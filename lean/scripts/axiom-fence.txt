@@ -4223,3 +4223,8 @@ ThetLogos.PrivacyProbabilityPin.probOne_eq_of_card_le_three
 import ThetLogos.ForcingRegistryPin
 ThetLogos.forcing_registry_card
 ThetLogos.forcingRegistryCeiling
+# ── ACME-1 GibbsStateEntropyPin (integration 2026-12-08) ──
+import ThetLogos.GibbsStateEntropyPin
+ThetLogos.gibbsState_diag_weights
+ThetLogos.gibbsStateEntropy_eq
+ThetLogos.GibbsStateEntropyCeiling
