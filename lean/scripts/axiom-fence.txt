@@ -4249,3 +4249,8 @@ ThetLogos.wormhole_pair_card
 import ThetLogos.TetLimitSeatPin
 ThetLogos.tetGradedPrimitive_fockLim
 ThetLogos.fockLimSeat_card
+# ── ComplexCouplingPartitionPin (integration 2026-12-09) ──
+import ThetLogos.ComplexCouplingPartitionPin
+ThetLogos.gibbsDenominatorC_ofReal
+ThetLogos.gibbsDenominatorC_ne_zero_ofReal
+ThetLogos.analyticAt_gibbsDenominatorC_all
