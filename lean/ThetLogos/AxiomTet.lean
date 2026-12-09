@@ -104,7 +104,9 @@ not decoration (see the fence example below). -/
 theorem constant_of_adj_eq {α : Type*} {f : V → α} (hG : G.Connected)
     (h : ∀ u v, G.Adj u v → f u = f v) : ∃ c, ∀ v, f v = c := by
   obtain ⟨r⟩ := hG.nonempty
-  exact ⟨f r, fun v => (eq_of_walk G h (hG.preconnected r v).some).symm⟩
+  refine ⟨f r, fun v => ?_⟩
+  obtain ⟨p⟩ := hG.preconnected r v
+  exact (eq_of_walk G h p).symm
 
 /-- One edge-term of the break energy at a named edge: positive
 need times a square. (Stated before finiteness enters: a single
