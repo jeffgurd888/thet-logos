@@ -277,6 +277,7 @@ import ThetLogos.ForcingRegistryPin
 import ThetLogos.GibbsStateEntropyPin
 import ThetLogos.EntropyProductionInstancePin
 import ThetLogos.YukawaCutGrammarPin
+import ThetLogos.YukawaCutCollapsePin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

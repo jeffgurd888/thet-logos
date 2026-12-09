@@ -4237,3 +4237,7 @@ ThetLogos.EntropyProductionInstanceCeiling
 import ThetLogos.YukawaCutGrammarPin
 ThetLogos.OperatorCondition
 ThetLogos.koideEntryConditionWithOperator
+# ── YC-2 YukawaCutCollapsePin (integration 2026-12-09) ──
+import ThetLogos.YukawaCutCollapsePin
+ThetLogos.entryWithOperator_of_full_sections
+ThetLogos.entryCondition_lift
