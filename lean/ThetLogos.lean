@@ -278,6 +278,7 @@ import ThetLogos.GibbsStateEntropyPin
 import ThetLogos.EntropyProductionInstancePin
 import ThetLogos.YukawaCutGrammarPin
 import ThetLogos.YukawaCutCollapsePin
+import ThetLogos.WormholePairPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

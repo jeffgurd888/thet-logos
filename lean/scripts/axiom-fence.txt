@@ -4241,3 +4241,7 @@ ThetLogos.koideEntryConditionWithOperator
 import ThetLogos.YukawaCutCollapsePin
 ThetLogos.entryWithOperator_of_full_sections
 ThetLogos.entryCondition_lift
+# ── WormholePairPin (integration 2026-12-09) ──
+import ThetLogos.WormholePairPin
+ThetLogos.wormholePairExhibit_circulates
+ThetLogos.wormhole_pair_card
