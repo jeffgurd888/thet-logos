@@ -4233,3 +4233,7 @@ import ThetLogos.EntropyProductionInstancePin
 ThetLogos.entropyProduction_equilibriumGibbsProcess
 ThetLogos.entropyProduction_bare_interface_countermodel
 ThetLogos.EntropyProductionInstanceCeiling
+# ── YC-1 YukawaCutGrammarPin (integration 2026-12-08) ──
+import ThetLogos.YukawaCutGrammarPin
+ThetLogos.OperatorCondition
+ThetLogos.koideEntryConditionWithOperator
