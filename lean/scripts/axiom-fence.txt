@@ -4245,3 +4245,7 @@ ThetLogos.entryCondition_lift
 import ThetLogos.WormholePairPin
 ThetLogos.wormholePairExhibit_circulates
 ThetLogos.wormhole_pair_card
+# ── TetLimitSeatPin (integration 2026-12-09) ──
+import ThetLogos.TetLimitSeatPin
+ThetLogos.tetGradedPrimitive_fockLim
+ThetLogos.fockLimSeat_card
