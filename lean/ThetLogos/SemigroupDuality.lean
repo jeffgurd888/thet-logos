@@ -874,7 +874,7 @@ theorem sgPos_of_quasiPos {A : (K → ℝ) →L[ℝ] (K → ℝ)}
     letI : NormedAlgebra ℚ ((K → ℝ) →L[ℝ] (K → ℝ)) :=
       NormedAlgebra.restrictScalars ℚ ℝ _
     exact NormedSpace.exp_add_of_commute hcomm
-  rw [hexp, exp_smul_one]
+  rw [hexp, exp_smul_one_real]
   exact posOp_mul (posOp_exp hB ht)
     (posOp_smul (Real.exp_nonneg _) posOp_one)
 

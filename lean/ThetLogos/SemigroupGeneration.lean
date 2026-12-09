@@ -756,7 +756,7 @@ theorem norm_exp_le (X : E →L[ℝ] E) :
 
 /-- `exp (c • 1) = (Real.exp c) • 1` in the operator
 algebra, via `algebraMap`. -/
-theorem exp_smul_one (c : ℝ) :
+theorem exp_smul_one_real (c : ℝ) :
     NormedSpace.exp (c • (1 : E →L[ℝ] E))
       = (Real.exp c) • (1 : E →L[ℝ] E) := by
   have h4 : NormedSpace.exp c = Real.exp c :=
@@ -768,7 +768,7 @@ theorem exp_smul_one (c : ℝ) :
 theorem norm_exp_smul_one_le (c : ℝ) :
     ‖NormedSpace.exp (c • (1 : E →L[ℝ] E))‖
       ≤ Real.exp c := by
-  rw [exp_smul_one, norm_smul, Real.norm_eq_abs,
+  rw [exp_smul_one_real, norm_smul, Real.norm_eq_abs,
     abs_of_pos (Real.exp_pos c)]
   calc Real.exp c * ‖(1 : E →L[ℝ] E)‖
       ≤ Real.exp c * 1 :=
