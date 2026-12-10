@@ -4299,3 +4299,8 @@ ThetLogos.pairFin_facesCoincide
 ThetLogos.pairFin_facesCoincide_exchanged
 ThetLogos.pairFin_exchangePreserves
 ThetLogos.pairUnityEqualityExchange_finite_shadow
+# ── ThermalLorentzianMassBridgePin (integration 2026-12-10) ──
+import ThetLogos.ThermalLorentzianMassBridgePin
+ThetLogos.tlbExhibit_stands
+ThetLogos.thermal_lorentzian_mass_bridge_card
+ThetLogos.ThermalLorentzianMassBridgeCeiling
