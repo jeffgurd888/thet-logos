@@ -283,6 +283,7 @@ import ThetLogos.TetLimitSeatPin
 import ThetLogos.ComplexCouplingPartitionPin
 import ThetLogos.GibbsRealizabilityPin
 import ThetLogos.WeightRelativeEntropyPin
+import ThetLogos.PoissonMultiSourceWallPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

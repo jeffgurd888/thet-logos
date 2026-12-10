@@ -4269,3 +4269,9 @@ ThetLogos.relEntropyW_nonneg
 ThetLogos.relEntropyW_self
 ThetLogos.relEntropyW_gibbs
 ThetLogos.WeightRelativeEntropyCeiling
+# ── MTEV1-W PoissonMultiSourceWallPin (integration 2026-12-10) ──
+import ThetLogos.PoissonMultiSourceWallPin
+ThetLogos.multiSource_chargeSum
+ThetLogos.multiSource_solvable_iff_single_constraint
+ThetLogos.multiSource_underdetermined
+ThetLogos.multiSourceWallCeiling
