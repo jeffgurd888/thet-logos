@@ -4304,3 +4304,6 @@ import ThetLogos.ThermalLorentzianMassBridgePin
 ThetLogos.tlbExhibit_stands
 ThetLogos.thermal_lorentzian_mass_bridge_card
 ThetLogos.ThermalLorentzianMassBridgeCeiling
+# ── ACME_ResponseOffice (integration 2026-12-10) ──
+import ThetLogos.ACME_ResponseOffice
+ThetLogos.ACMEResponseOfficeCeiling
