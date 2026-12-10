@@ -286,6 +286,7 @@ import ThetLogos.WeightRelativeEntropyPin
 import ThetLogos.PoissonMultiSourceWallPin
 import ThetLogos.OGResponseCompositionPin
 import ThetLogos.GibbsChannelPin
+import ThetLogos.PairUnityEqualityExchangePin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

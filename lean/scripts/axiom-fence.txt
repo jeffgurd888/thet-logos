@@ -4289,3 +4289,13 @@ ThetLogos.channelApply_id
 ThetLogos.permChannel_isStochastic
 ThetLogos.channelApply_permChannel
 ThetLogos.GibbsChannelCeiling
+# ── PairUnityEqualityExchangePin (integration 2026-12-10) ──
+import ThetLogos.PairUnityEqualityExchangePin
+ThetLogos.pairUnity_iff_balanced
+ThetLogos.pairUnity_ne_pairIdentity
+ThetLogos.pairFaceExchange_involutive
+ThetLogos.pairUnityLocus_fin3
+ThetLogos.pairFin_facesCoincide
+ThetLogos.pairFin_facesCoincide_exchanged
+ThetLogos.pairFin_exchangePreserves
+ThetLogos.pairUnityEqualityExchange_finite_shadow
