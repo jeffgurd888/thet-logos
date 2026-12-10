@@ -4318,3 +4318,9 @@ import ThetLogos.GibbsChannelDataProcessingPin
 ThetLogos.logSum_le
 ThetLogos.relEntropyW_channelApply_le
 ThetLogos.GibbsChannelDataProcessingCeiling
+# ── GibbsChannelSignPin (integration 2026-12-10) ──
+import ThetLogos.GibbsChannelSignPin
+ThetLogos.relEntropyW_channelApply_le_of_invariant
+ThetLogos.relEntropyW_drop_nonneg_of_invariant
+ThetLogos.relEntropyW_channelApply_iterate_succ_le_of_invariant
+ThetLogos.GibbsChannelSignCeiling
