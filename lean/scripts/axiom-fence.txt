@@ -4254,3 +4254,12 @@ import ThetLogos.ComplexCouplingPartitionPin
 ThetLogos.gibbsDenominatorC_ofReal
 ThetLogos.gibbsDenominatorC_ne_zero_ofReal
 ThetLogos.analyticAt_gibbsDenominatorC_all
+# ── ACME-3 GibbsRealizabilityPin (integration 2026-12-09) ──
+import ThetLogos.GibbsRealizabilityPin
+ThetLogos.entropyProduction_eq_zero_of_isolatedPermutation
+ThetLogos.secondLaw_on_isolatedPermutation
+ThetLogos.swapGibbsProcess_isolatedPermutation
+ThetLogos.swapGibbsProcess_nonconstant
+ThetLogos.equilibriumGibbsProcess_isolatedPermutation
+ThetLogos.countermodel_not_isolatedPermutation
+ThetLogos.GibbsRealizabilityCeiling
