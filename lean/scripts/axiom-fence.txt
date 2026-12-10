@@ -4275,3 +4275,9 @@ ThetLogos.multiSource_chargeSum
 ThetLogos.multiSource_solvable_iff_single_constraint
 ThetLogos.multiSource_underdetermined
 ThetLogos.multiSourceWallCeiling
+# ── EV5-1 OGResponseCompositionPin (integration 2026-12-10) ──
+import ThetLogos.OGResponseCompositionPin
+ThetLogos.ogChargedAction_factor
+ThetLogos.ogChargedStationary_ratio_congr
+ThetLogos.ogChargedStationary_eta_witness
+ThetLogos.OGResponseCompositionCeiling
