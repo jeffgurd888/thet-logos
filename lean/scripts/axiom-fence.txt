@@ -4307,3 +4307,9 @@ ThetLogos.ThermalLorentzianMassBridgeCeiling
 # ── ACME_ResponseOffice (integration 2026-12-10) ──
 import ThetLogos.ACME_ResponseOffice
 ThetLogos.ACMEResponseOfficeCeiling
+# ── GibbsChannelFlowPin (integration 2026-12-10) ──
+import ThetLogos.GibbsChannelFlowPin
+ThetLogos.channelFlow_id
+ThetLogos.channelFlow_permChannel_of_invariant
+ThetLogos.channelFlow_nonneg
+ThetLogos.GibbsChannelFlowCeiling
