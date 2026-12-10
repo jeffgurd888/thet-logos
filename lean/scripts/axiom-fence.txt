@@ -4281,3 +4281,11 @@ ThetLogos.ogChargedAction_factor
 ThetLogos.ogChargedStationary_ratio_congr
 ThetLogos.ogChargedStationary_eta_witness
 ThetLogos.OGResponseCompositionCeiling
+# ── S1 GibbsChannelPin (integration 2026-12-10) ──
+import ThetLogos.GibbsChannelPin
+ThetLogos.channelApply_isProbWeight
+ThetLogos.channelId_isStochastic
+ThetLogos.channelApply_id
+ThetLogos.permChannel_isStochastic
+ThetLogos.channelApply_permChannel
+ThetLogos.GibbsChannelCeiling
