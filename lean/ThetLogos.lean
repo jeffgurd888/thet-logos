@@ -282,6 +282,7 @@ import ThetLogos.WormholePairPin
 import ThetLogos.TetLimitSeatPin
 import ThetLogos.ComplexCouplingPartitionPin
 import ThetLogos.GibbsRealizabilityPin
+import ThetLogos.WeightRelativeEntropyPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

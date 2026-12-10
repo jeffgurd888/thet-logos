@@ -4263,3 +4263,9 @@ ThetLogos.swapGibbsProcess_nonconstant
 ThetLogos.equilibriumGibbsProcess_isolatedPermutation
 ThetLogos.countermodel_not_isolatedPermutation
 ThetLogos.GibbsRealizabilityCeiling
+# ── REL-1 WeightRelativeEntropyPin (integration 2026-12-09) ──
+import ThetLogos.WeightRelativeEntropyPin
+ThetLogos.relEntropyW_nonneg
+ThetLogos.relEntropyW_self
+ThetLogos.relEntropyW_gibbs
+ThetLogos.WeightRelativeEntropyCeiling
