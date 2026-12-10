@@ -4313,3 +4313,8 @@ ThetLogos.channelFlow_id
 ThetLogos.channelFlow_permChannel_of_invariant
 ThetLogos.channelFlow_nonneg
 ThetLogos.GibbsChannelFlowCeiling
+# ── GibbsChannelDataProcessingPin (integration 2026-12-10) ──
+import ThetLogos.GibbsChannelDataProcessingPin
+ThetLogos.logSum_le
+ThetLogos.relEntropyW_channelApply_le
+ThetLogos.GibbsChannelDataProcessingCeiling

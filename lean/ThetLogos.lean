@@ -290,6 +290,7 @@ import ThetLogos.PairUnityEqualityExchangePin
 import ThetLogos.ThermalLorentzianMassBridgePin
 import ThetLogos.ACME_ResponseOffice
 import ThetLogos.GibbsChannelFlowPin
+import ThetLogos.GibbsChannelDataProcessingPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin
