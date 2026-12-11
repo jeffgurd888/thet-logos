@@ -296,6 +296,8 @@ import ThetLogos.GibbsChannelRealizabilityPin
 import ThetLogos.PlanckCertificatePin
 import ThetLogos.GibbsReferenceObstructionPin
 import ThetLogos.FiniteFieldPin
+import ThetLogos.FiniteModeFieldDynamicsPin
+import ThetLogos.FiniteModeInteractingTwoPointPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

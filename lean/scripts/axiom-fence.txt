@@ -4357,3 +4357,14 @@ ThetLogos.finiteField_vac_onePoint
 ThetLogos.finiteField_twoPoint
 ThetLogos.finiteField_anticomm
 ThetLogos.FiniteFieldCeiling
+# ── FiniteModeFieldDynamicsPin + FiniteModeInteractingTwoPointPin (integration 2026-12-11) ──
+import ThetLogos.FiniteModeFieldDynamicsPin
+ThetLogos.finiteModeFieldHeisenberg_zero
+ThetLogos.finiteModeFieldHeisenberg_add
+ThetLogos.finiteModeFieldHeisenberg_anticomm
+ThetLogos.FiniteModeFieldDynamicsCeiling
+import ThetLogos.FiniteModeInteractingTwoPointPin
+ThetLogos.finiteModeInteractingTwoPoint_add_swap
+ThetLogos.finiteModeInteractingTwoPoint_zero
+ThetLogos.finiteModeInteractingTwoPoint_g_zero
+ThetLogos.FiniteModeInteractingTwoPointCeiling
