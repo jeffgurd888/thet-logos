@@ -292,6 +292,7 @@ import ThetLogos.ACME_ResponseOffice
 import ThetLogos.GibbsChannelFlowPin
 import ThetLogos.GibbsChannelDataProcessingPin
 import ThetLogos.GibbsChannelSignPin
+import ThetLogos.GibbsChannelRealizabilityPin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

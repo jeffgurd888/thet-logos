@@ -4324,3 +4324,9 @@ ThetLogos.relEntropyW_channelApply_le_of_invariant
 ThetLogos.relEntropyW_drop_nonneg_of_invariant
 ThetLogos.relEntropyW_channelApply_iterate_succ_le_of_invariant
 ThetLogos.GibbsChannelSignCeiling
+# ── GibbsChannelRealizabilityPin (integration 2026-12-10) ──
+import ThetLogos.GibbsChannelRealizabilityPin
+ThetLogos.entropyProduction_eq_drop_of_realized
+ThetLogos.entropyProduction_nonneg_of_realized
+ThetLogos.isChannelRealized_id
+ThetLogos.GibbsChannelRealizabilityCeiling
