@@ -4347,3 +4347,13 @@ ThetLogos.reference_not_forced_gibbs
 ThetLogos.unique_fixed_reference_arbitrary
 ThetLogos.fullSupport_eq_gibbsProb_some
 ThetLogos.GibbsReferenceObstructionCeiling
+# ── FiniteFieldPin (integration 2026-12-11) ──
+import ThetLogos.FiniteFieldPin
+ThetLogos.finiteField_add
+ThetLogos.finiteField_real_smul
+ThetLogos.finiteField_adjoint_inner
+ThetLogos.finiteField_vac
+ThetLogos.finiteField_vac_onePoint
+ThetLogos.finiteField_twoPoint
+ThetLogos.finiteField_anticomm
+ThetLogos.FiniteFieldCeiling
