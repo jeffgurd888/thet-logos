@@ -293,6 +293,7 @@ import ThetLogos.GibbsChannelFlowPin
 import ThetLogos.GibbsChannelDataProcessingPin
 import ThetLogos.GibbsChannelSignPin
 import ThetLogos.GibbsChannelRealizabilityPin
+import ThetLogos.PlanckCertificatePin
 import ThetLogos.TSTCollapseTimePin
 import ThetLogos.TSTCollapseNoTime
 import ThetLogos.TSTDensityRealizationPin

@@ -4330,3 +4330,13 @@ ThetLogos.entropyProduction_eq_drop_of_realized
 ThetLogos.entropyProduction_nonneg_of_realized
 ThetLogos.isChannelRealized_id
 ThetLogos.GibbsChannelRealizabilityCeiling
+# ── PlanckCertificatePin (integration 2026-12-11) ──
+import ThetLogos.PlanckCertificatePin
+ThetLogos.relEntropyW_eq_zero_iff
+ThetLogos.planckCert_nonneg
+ThetLogos.planckCert_eq_zero_iff_fixed
+ThetLogos.planckCert_eq_zero_iff_eq_fixedPoint
+ThetLogos.resetChannel_isStochastic
+ThetLogos.channelApply_resetChannel
+ThetLogos.gibbsResetCert_valid
+ThetLogos.PlanckCertificateCeiling
