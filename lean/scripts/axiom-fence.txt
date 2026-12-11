@@ -4340,3 +4340,10 @@ ThetLogos.resetChannel_isStochastic
 ThetLogos.channelApply_resetChannel
 ThetLogos.gibbsResetCert_valid
 ThetLogos.PlanckCertificateCeiling
+# ── GibbsReferenceObstructionPin (integration 2026-12-11) ──
+import ThetLogos.GibbsReferenceObstructionPin
+ThetLogos.gibbsProb_zero_energy_bool
+ThetLogos.reference_not_forced_gibbs
+ThetLogos.unique_fixed_reference_arbitrary
+ThetLogos.fullSupport_eq_gibbsProb_some
+ThetLogos.GibbsReferenceObstructionCeiling
