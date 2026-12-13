@@ -335,3 +335,7 @@ import ThetLogos.TstStringLengthTensionCloudPin
 import ThetLogos.SlackFieldPin
 import ThetLogos.ResponseLawBandPin
 import ThetLogos.InfiniteModeTwoPointLimitPin
+import ThetLogos.ResponseLawNonPoissonSeatPin
+import ThetLogos.InfiniteModeNormalizedSmearingPin
+import ThetLogos.FiniteWeylConjugateSeatPin
+import ThetLogos.FaradayFluctuationBridgePin
