@@ -327,7 +327,6 @@ import ThetLogos.CarnotClausiusKelvinBridgePin
 import ThetLogos.NewtonThermalChannelBridgePin
 import ThetLogos.DiracGibbsBridgePin
 import ThetLogos.OnsagerFDTBridgePin
-import ThetLogos.FaradayJohnsonNyquistBridgePin
 import ThetLogos.TransportBridgePin
 import ThetLogos.LandauerBridgePin
 import ThetLogos.JarzynskiCrooksBridgePin
@@ -339,3 +338,5 @@ import ThetLogos.ResponseLawNonPoissonSeatPin
 import ThetLogos.InfiniteModeNormalizedSmearingPin
 import ThetLogos.FiniteWeylConjugateSeatPin
 import ThetLogos.FaradayFluctuationBridgePin
+import ThetLogos.ResponseLawDerivedDirectionPin
+import ThetLogos.InfiniteModeUniformControlPin

@@ -4502,35 +4502,6 @@ ThetLogos.fdt_tiltedMean_hasDerivAt
 ThetLogos.heatBath_onsager_decay
 ThetLogos.cyclicShift_reciprocity_counterexample
 ThetLogos.flip_onsager_negative_greenKubo_cited
-import ThetLogos.FaradayJohnsonNyquistBridgePin
-ThetLogos.faradayEmf_const
-ThetLogos.faradayEmf_swap
-ThetLogos.faradayEmf_telescope
-ThetLogos.faradayEmf_nonzero_example
-ThetLogos.johnsonNyquistVar_nonneg
-ThetLogos.johnsonNyquistVar_zero_T
-ThetLogos.johnsonNyquistVar_strictMono_R
-ThetLogos.faraday_seat_inhabited
-import ThetLogos.TransportBridgePin
-ThetLogos.heat_entropy_production_nonneg
-ThetLogos.joulePower_nonneg
-ThetLogos.ohm_power
-ThetLogos.seebeckVoltage_swap
-ThetLogos.heat_production_negative_example
-ThetLogos.transport_seat_inhabited
-import ThetLogos.LandauerBridgePin
-ThetLogos.landauerHeat_nonneg
-ThetLogos.landauerHeat_zero_T
-ThetLogos.landauer_total_entropy_zero
-ThetLogos.landauerHeat_strictMono_T
-ThetLogos.landauerHeat_no_bath
-ThetLogos.landauer_seat_inhabited
-import ThetLogos.JarzynskiCrooksBridgePin
-ThetLogos.jarzynski_of_crooks
-ThetLogos.meanWork_ge_of_jarzynski
-ThetLogos.jarzynski_const
-ThetLogos.jarzynski_counterexample
-ThetLogos.jarzynski_seat_inhabited
 import ThetLogos.TstStringLengthTensionCloudPin
 ThetLogos.tension_eq_and_strictMono
 ThetLogos.meanLength_eq
@@ -4595,3 +4566,52 @@ ThetLogos.heatBath_emf_mean_noise
 ThetLogos.faraday_nyquist_fdt
 ThetLogos.faradayHeatBath_card
 ThetLogos.faraday_noise_not_genericGibbs
+# ── Bridge audit dedupe/strengthen integration ledger 265, 2026-12-12 ──
+# Weak BR-4 FaradayJohnsonNyquistBridgePin superseded by strong BR-4
+# FaradayFluctuationBridgePin (ledger 264) and removed (K-BR4-RENAME);
+# BR-X/BR-L/BR-J replaced with bath/channel-coupled versions (audit vs
+# scope-bridge-lineup-completeness-2026-12-12.md), old entries removed above.
+import ThetLogos.TransportBridgePin
+ThetLogos.edgeProduction_nonneg
+ThetLogos.edgeProduction_seebeck_cross
+ThetLogos.edgeProduction_fourier_ohm
+ThetLogos.edgeProduction_eq_zero_const
+ThetLogos.heatBath_transport_production
+ThetLogos.transport_negative_conductance_counterexample
+ThetLogos.transport_seat_inhabited
+ThetLogos.transport_psd_necessary_counterexample
+import ThetLogos.LandauerBridgePin
+ThetLogos.erasureChannel_card
+ThetLogos.erasure_entropy_drop
+ThetLogos.relEntropy_erasure_cost
+ThetLogos.relEntropy_erasure_cost_degenerate
+ThetLogos.bathChannel_cannot_erase
+ThetLogos.landauer_heat_bound
+ThetLogos.heatBath_no_erasure
+ThetLogos.erasure_no_bath_failed_closure
+import ThetLogos.JarzynskiCrooksBridgePin
+ThetLogos.crooks_ratio_of_detailedBalance
+ThetLogos.jarzynski_of_gibbs_channel
+ThetLogos.meanWork_ge_freeEnergy
+ThetLogos.freeEnergy_const_shift
+ThetLogos.crooks_path_measures_normalized
+ThetLogos.jarzynski_counterexample_no_gibbs
+ThetLogos.crooks_counterexample_no_detailedBalance
+# EV-B2 Brick 5 + MT-CONT uniform control, ledger 265 joint
+import ThetLogos.ResponseLawDerivedDirectionPin
+ThetLogos.affineDerivedDirection_apply
+ThetLogos.affineDerivedDirection_eq_smul
+ThetLogos.not_independent_affineDerivedDirection
+ThetLogos.normalizedBand_affineDerivedDirection
+ThetLogos.exists_chosenDirectionSeat_band_eq
+ThetLogos.exists_affineDerivedSeat_band_seven_not_independent
+ThetLogos.ev5_derivedDirection_kill
+import ThetLogos.InfiniteModeUniformControlPin
+ThetLogos.padVec_unique
+ThetLogos.padVec_trans
+ThetLogos.padVec_self
+ThetLogos.finiteField_twoPoint_self_eq_sum_norm_sq
+ThetLogos.finiteField_twoPoint_norm_le
+ThetLogos.finiteField_twoPoint_uniform_norm_le
+ThetLogos.finiteField_twoPoint_uniform_bound_iff
+ThetLogos.finiteField_twoPoint_uniform_no_uniform_bound
