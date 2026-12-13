@@ -5,49 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Archimedean Antikythera Tourbillion and Global Unity Calendar</title>
-    <meta property="og:title" content="Archimedean Antikythera Tourbillion and Global Unity Calendar">
-    <meta property="og:description" content="A clock that reads the year by the sun's heat — thirteen thermal months fitted to the seasons, the moon and the tides turning with it, the real sky overhead, set to wherever on Earth you stand. Live, and free to everyone, forever.">
-    <meta property="og:image" content="https://jeffgurd888.github.io/thet-logos/thermal-time-watch-cover.gif">
-    <meta property="og:url" content="https://jeffgurd888.github.io/thet-logos/thermal-time-watch.html">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Archimedean Antikythera Tourbillion and Global Unity Calendar">
-    <meta name="twitter:description" content="A clock that reads the year by the sun's heat — thirteen thermal months fitted to the seasons, the moon and the tides turning with it, the real sky overhead, set to wherever on Earth you stand. Live, and free to everyone, forever.">
-    <meta name="twitter:image" content="https://jeffgurd888.github.io/thet-logos/thermal-time-watch-cover.gif">
+    <title>Thermal Time Watch — Global Unified Calendar</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       * { box-sizing: border-box; }
       :root{
         --bg:#eef0ee; --ink:#16181d; --muted:#5a6068; --card:#ffffff; --line:#d8dcd8;
-        --gold:#b07d1e; --seam:#c7432b; --teal:#0d9488; --blue:#1d4ed8;
-        --arm-blue:#2563eb; --arm-red:#dc2626;
+        --gold:#b07d1e; --seam:#c7432b;
         --face-bg:#0d1117;
       }
       @media (prefers-color-scheme: dark){
         :root{ --bg:#0a0c10; --ink:#e8ebef; --muted:#9aa3ad; --card:#14181f; --line:#262c36;
-               --gold:#d9a441; --seam:#ff7a59; --teal:#2dd4bf; --blue:#7fb0ff;
-               --arm-blue:#7fb0ff; --arm-red:#ff8a7a; }
+               --gold:#d9a441; --seam:#ff7a59; }
       }
       html{ -webkit-text-size-adjust:100%; }
-      html, body{ overflow-x:clip; }
-      .sky-stage{
-        position:relative; width:min(96vw, 740px); left:50%; transform:translateX(-50%);
-        aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; margin:6px 0 4px;
-      }
-      #skySvg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-      .sky-stage .face-wrap{ margin:0; width:64%; z-index:1; flex:none; }
-      .sky-stage .face-label .l1{ color:#eef2f8; text-shadow:0 1px 6px #000; }
-      .sky-stage .face-label .l3{ color:#9fb4cc; text-shadow:0 1px 6px #000; }
-      .sky-panel{
-        margin:16px auto 0; max-width:520px; background:var(--card);
-        border:1px solid var(--line); border-radius:12px; padding:12px 14px 11px; text-align:center;
-      }
-      .sky-panel .sky-title{
-        font-size:12.5px; font-weight:800; letter-spacing:.16em; text-indent:.16em; color:var(--ink);
-      }
-      .sky-panel p{ margin:7px 0 0; font-size:13px; color:var(--muted); line-height:1.55; }
-      .sky-panel .sky-live{ color:var(--ink); font-variant-numeric:tabular-nums; }
       body{
         margin:0; background:var(--bg); color:var(--ink);
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -55,25 +26,21 @@
       }
       main{ max-width:600px; margin:0 auto; padding:20px 16px 40px; }
       .face-wrap{
-        position:relative; width:min(94vw, 512px); margin:6px auto 64px; aspect-ratio:1/1;
+        position:relative; width:min(92vw, 452px); margin:6px auto 0; aspect-ratio:1/1;
       }
       .face-wrap svg{ display:block; width:100%; height:100%; }
       .face-label{
-        position:absolute; left:0; right:0; top:calc(100% + 12px); text-align:center; pointer-events:none;
-        color:var(--muted);
+        position:absolute; left:0; right:0; bottom:16.5%; text-align:center; pointer-events:none;
+        color:#aeb9c6; text-shadow:0 1px 6px rgba(0,0,0,.75);
       }
       .face-label .l1{
-        font-size:clamp(9.5px, 2.6vw, 11.5px); letter-spacing:.22em; text-indent:.22em; font-weight:700; color:var(--ink);
+        font-size:clamp(9.5px, 2.6vw, 11.5px); letter-spacing:.22em; text-indent:.22em; font-weight:700; color:#e6ecf3;
       }
       .face-label .l2{
-        margin-top:4px; font-size:clamp(8.5px, 2.3vw, 10.5px); letter-spacing:.20em; text-indent:.20em; font-weight:800; color:var(--gold);
+        margin-top:4px; font-size:clamp(8.5px, 2.3vw, 10.5px); letter-spacing:.20em; text-indent:.20em; font-weight:800; color:#d9a441;
       }
       .face-label .l3{
-        margin-top:3px; font-size:clamp(7px, 1.9vw, 8.5px); letter-spacing:.16em; text-indent:.16em; color:var(--muted);
-      }
-      .face-label .l4{
-        margin:5px auto 0; max-width:520px; font-size:clamp(8px, 2.1vw, 10px); letter-spacing:.05em;
-        font-weight:600; color:var(--gold); line-height:1.45;
+        margin-top:3px; font-size:clamp(7px, 1.9vw, 8.5px); letter-spacing:.16em; text-indent:.16em; color:#8b96a5;
       }
       .guc-label{
         text-align:center; margin:14px auto 0; max-width:452px;
@@ -84,91 +51,41 @@
         text-align:center; margin:3px auto 0; max-width:452px;
         font-size:12px; letter-spacing:.08em; color:var(--muted);
       }
-      .date-line{
-        text-align:center; margin:14px auto 0;
+      .center-readout{
+        position:absolute; left:50%; top:60%; transform:translate(-50%,-50%);
+        text-align:center; pointer-events:none; min-width:62%;
+        background:rgba(8,11,16,.58); border:1px solid rgba(255,255,255,.07);
+        border-radius:14px; padding:8px 14px 9px;
+      }
+      .center-readout .mod{
         font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-        font-size:clamp(20px, 5.6vw, 26px); font-weight:600; color:var(--ink);
+        font-size:clamp(24px, 7.4vw, 34px); line-height:1.05; color:#f4f7fa; font-weight:600;
+        white-space:nowrap;
+      }
+      .center-readout .addr{
+        margin-top:2px; font-size:clamp(14px, 4.2vw, 19px); color:#d9a441; font-weight:700; letter-spacing:.06em;
+        font-variant-numeric: tabular-nums; white-space:nowrap;
+      }
+      .center-readout .tsub{
+        margin-top:2px; font-size:clamp(10.5px, 3vw, 12.5px); color:#aeb9c6; white-space:nowrap;
         font-variant-numeric: tabular-nums;
       }
-      .date-arm-line{
-        text-align:center; margin:5px auto 0;
-        font-size:clamp(19px, 5.2vw, 24px); font-weight:700; color:var(--ink);
-        font-variant-numeric: tabular-nums; letter-spacing:.03em; line-height:1.3;
+      .center-readout .named{
+        margin-top:2px; font-size:clamp(10px, 2.8vw, 12px); color:#ffb4a2; white-space:nowrap;
+        letter-spacing:.02em;
       }
-      .date-arm-line .arm-paren{ color:var(--muted); font-weight:600; }
-      .date-arm-line .arm-blue{ color:var(--arm-blue); }
-      .date-arm-line .arm-red{ color:var(--arm-red); }
-      .date-arm-cap{
-        text-align:center; margin:2px auto 0; max-width:480px;
-        font-size:11.5px; font-weight:600; letter-spacing:.05em; color:var(--muted);
-        font-variant-numeric: tabular-nums;
-      }
-      .date-arm-cap .cap-blue{ color:var(--arm-blue); }
-      .date-arm-cap .cap-red{ color:var(--arm-red); }
-      .equation{
-        text-align:center; margin:12px auto 0; max-width:520px;
-        background:var(--card); border:1px solid var(--gold); border-radius:12px;
-        padding:10px 14px 11px; font-size:14px; line-height:1.55; font-variant-numeric: tabular-nums;
-      }
-      .equation .eq-head{
-        display:block; font-size:10.5px; font-weight:800; letter-spacing:.18em; text-indent:.18em;
-        color:var(--muted); text-transform:uppercase; margin-bottom:2px;
-      }
-      .equation strong{ color:var(--gold); }
-      .zodiac-fence{
-        text-align:center; margin:10px auto 0; max-width:480px;
-        font-size:12px; color:var(--muted); font-style:italic;
-      }
-      .zero-line{
-        text-align:center; margin:8px auto 0; max-width:560px;
-        font-size:clamp(14.5px, 3.9vw, 17px); font-weight:700; color:var(--ink);
-        font-variant-numeric: tabular-nums; letter-spacing:.02em; line-height:1.5;
-      }
-      .zero-line .z00{ color:var(--seam); font-weight:800; }
-      .zero-line .zmod{ color:var(--gold); }
-      .zero-line .zsub{ display:block; margin-top:1px; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.04em; }
+      .center-readout .named[hidden]{ display:none; }
+      .center-readout.boundary .mod{ color:#ff9d85; letter-spacing:.08em; }
+      .center-readout.boundary .addr{ color:#e8ebef; }
       .civil-line{
         text-align:center; margin:10px auto 0;
         font-size:12.5px; color:var(--muted); font-variant-numeric: tabular-nums; letter-spacing:.04em;
       }
-      .digital-readout{
-        text-align:center; margin:14px auto 0; max-width:520px;
-        background:var(--card); border:1px solid var(--line); border-radius:12px;
-        padding:12px 14px 11px;
-      }
-      .digital-readout.is-lag{ border-color:var(--gold); }
-      .digital-label{
-        font-size:11.5px; font-weight:800; letter-spacing:.16em; text-indent:.16em;
-        text-transform:uppercase; color:var(--muted); line-height:1.45;
-      }
-      .digital-readout.is-lag .digital-label{ color:var(--gold); text-transform:none; letter-spacing:.04em; text-indent:0; font-size:13.5px; }
-      .digital-time{
-        margin-top:2px; font-size:clamp(38px, 10.5vw, 52px); font-weight:800; line-height:1.08;
-        color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:.02em;
-      }
-      .digital-time .dt-ampm{ font-size:.42em; font-weight:700; color:var(--muted); margin-left:6px; letter-spacing:.06em; }
-      .digital-readout .civil-line{ margin-top:6px; }
-      .digital-readout .solar-line{ margin-top:3px; }
       .doctrine{
         text-align:center; margin:14px auto 0; max-width:452px;
         font-family: Georgia, "Iowan Old Style", serif; font-style:italic;
         font-size:15px; color:var(--muted);
       }
-      .reset-line{
-        text-align:center; margin:14px auto 0; max-width:480px;
-        padding:11px 14px 12px;
-        border-top:1px solid var(--gold); border-bottom:1px solid var(--gold);
-        font-family: Georgia, "Iowan Old Style", serif;
-        font-size:14px; line-height:1.55; color:var(--ink);
-      }
-      .reset-line .reset-head{
-        display:block; margin-bottom:3px;
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size:11px; font-weight:800; letter-spacing:.18em; text-indent:.18em;
-        color:var(--seam);
-      }
-      .reset-line em{ font-style:italic; }
-      .reset-line .psalm{ white-space:nowrap; }
       .rate-line{
         text-align:center; margin:8px auto 0; max-width:480px; font-size:15.5px;
       }
@@ -215,106 +132,14 @@
         background:transparent; color:var(--ink);
       }
       .lon-home:active{ transform:translateY(1px); }
-      .gps-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:stretch; }
-      .gps-btn-primary{
-        font:inherit; font-size:13.5px; font-weight:800; letter-spacing:.05em; cursor:pointer;
-        padding:8px 14px; border-radius:9px; border:1px solid var(--gold);
-        background:var(--gold); color:#171106;
-      }
-      .gps-btn-primary:active{ transform:translateY(1px); }
-      .gps-actions .lon-home{ margin-top:0; }
-      .gps-privacy{ font-size:12.5px; }
-      /* ---------- Leibniz ring toggle ---------- */
-      .leibniz-switch{
-        display:flex; align-items:center; justify-content:space-between; gap:10px;
-        cursor:pointer; min-height:2.75rem;
-      }
-      .leibniz-switch span{
-        font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;
-      }
-      .leibniz-switch input[type="checkbox"]{
-        width:24px; height:24px; flex:none; accent-color:var(--gold); cursor:pointer;
-      }
-      .leibniz-cap{ margin:2px 0 0; }
-      #leibnizCountRow{
-        display:flex; gap:7px; justify-content:center; align-items:center;
-        margin:10px auto 0; min-height:16px;
-      }
-      #leibnizCountRow[hidden]{ display:none; }
-      #leibnizCountRow .lz-dot{
-        width:15px; height:15px; flex:none; border-radius:50%;
-        border:2px solid var(--ink); background:transparent;
-      }
-      #leibnizCountRow .lz-dot.filled{ background:var(--ink); }
       .solar-line{
         text-align:center; margin:3px auto 0;
         font-size:12.5px; color:var(--gold); font-variant-numeric: tabular-nums; letter-spacing:.04em; font-weight:600;
       }
-      .hands-legend{
-        text-align:center; margin:10px auto 0; max-width:500px;
-        font-size:12.5px; color:var(--muted); line-height:1.55;
-      }
-      .hands-legend .lg-gold{ color:var(--gold); }
-      .hands-legend .swatch{
-        display:inline-block; width:10px; height:10px; border-radius:2px;
-        margin-right:5px; vertical-align:-1px;
-      }
-      .hands-legend .sw-gold{ background:#d9a441; }
-      .hands-legend .sw-teal{ background:#14d8c4; }
-      .hands-legend .lg-teal{ color:var(--teal); }
-      .hands-legend .sw-blue{ background:#2f7bff; }
-      .hands-legend .lg-blue{ color:var(--blue); }
-      .hands-legend .sw-green{ background:#2fd35f; }
-      .hands-legend .lg-green{ color:#1d9e4b; }
-      .hands-legend .sw-white{ background:#f4f7fb; border:1px solid var(--muted); }
       .viewing{
         text-align:center; margin-top:10px; font-size:13.5px; color:var(--muted); min-height:1.3em;
       }
       .viewing .live-dot{ color:#3d9e63; font-weight:700; }
-      .ss-control{
-        margin:18px auto 0; max-width:480px; text-align:center;
-      }
-      .ss-btn{
-        font:inherit; font-size:15px; font-weight:800; letter-spacing:.06em; cursor:pointer;
-        padding:10px 22px; border-radius:10px; border:1px solid var(--gold);
-        background:var(--card); color:var(--gold);
-      }
-      .ss-btn:active{ transform:translateY(1px); }
-      .ss-note{ margin:7px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5; }
-      /* ---------- Screensaver / ambient mode ---------- */
-      #screensaver{
-        position:fixed; inset:0; z-index:999; background:#000;
-        display:flex; align-items:center; justify-content:center;
-        overflow:hidden; cursor:pointer;
-      }
-      #screensaver[hidden]{ display:none; }
-      body.ss-on{ overflow:hidden; }
-      #ssInner{
-        display:flex; flex-direction:column; align-items:center; justify-content:center;
-        width:100%; max-height:100dvh; padding:10px 12px; will-change:transform;
-      }
-      #ssFaceSlot{ display:flex; justify-content:center; width:100%; }
-      #screensaver .face-wrap{
-        width:min(88vw, 54vh, 520px); margin:0 auto 60px; flex:none;
-        filter:brightness(.38) saturate(.9);
-      }
-      .ss-readout{ text-align:center; color:#aeb9c6; pointer-events:none; }
-      .ss-time{
-        font-size:clamp(44px, 13vw, 76px); font-weight:700; line-height:1.05;
-        letter-spacing:.02em; font-variant-numeric:tabular-nums; color:#cdd6e1;
-      }
-      .ss-time .ss-sec{ font-size:.42em; font-weight:600; color:#77828f; margin-left:4px; }
-      .ss-date{
-        margin-top:4px; font-size:clamp(14px, 4vw, 19px); font-weight:600; color:#8d99a8;
-        font-variant-numeric:tabular-nums;
-      }
-      .ss-count{
-        margin:8px auto 0; max-width:560px;
-        font-size:clamp(12.5px, 3.6vw, 15.5px); font-weight:600; line-height:1.5; color:#77828f;
-        font-variant-numeric:tabular-nums;
-      }
-      .ss-count.ss-zero{ color:#c97a63; }
-      .ss-hint{ margin-top:14px; font-size:11px; letter-spacing:.14em; color:#4d5764; }
       section{ margin-top:26px; }
       h2{
         font-family: Georgia, "Iowan Old Style", serif; font-weight:600; font-size:19px; margin:0 0 10px;
@@ -340,30 +165,6 @@
         border:1px solid currentColor; border-radius:20px; padding:1px 7px; margin-left:6px; white-space:nowrap;
       }
       table.modules .tag.seamtag{ color:var(--seam); }
-      @media (max-width:480px){
-        table.modules{ font-size:12px; }
-        table.modules th, table.modules td{ padding:5px 4px; }
-        table.modules .tag{ margin-left:3px; padding:1px 5px; }
-        .sky-stage .face-label{ top:calc(100% + 5px); }
-        .sky-stage .face-label .l1{ font-size:9px; }
-        .sky-stage .face-label .l2{ margin-top:2px; font-size:8px; }
-        .sky-stage .face-label .l3{ margin-top:1px; font-size:6.5px; }
-      }
-      table.tongues td.lang{ width:32%; vertical-align:top; }
-      table.tongues td.lang .lang-en{ font-weight:600; }
-      table.tongues td.lang .lang-native{ display:block; margin-top:1px; font-size:12.5px; color:var(--muted); line-height:1.6; }
-      table.tongues td.tongue{
-        vertical-align:top;
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans",
-          "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari",
-          "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", Roboto, Helvetica, Arial, sans-serif;
-      }
-      table.tongues td.tongue .t1{ display:block; font-size:15.5px; font-weight:600; line-height:1.65; }
-      table.tongues td.tongue .t2{ display:block; font-size:13.5px; color:var(--muted); line-height:1.65; }
-      @media (max-width:480px){
-        table.tongues td.tongue .t1{ font-size:14.5px; }
-        table.tongues td.tongue .t2{ font-size:12.5px; }
-      }
       .how p{ margin:0 0 9px; font-size:14.5px; color:var(--ink); }
       .how p:last-child{ margin-bottom:0; }
       .how .pair{ color:var(--muted); }
@@ -377,68 +178,48 @@
   </head>
   <body>
     <main>
-      <div class="sky-stage">
-        <svg id="skySvg" viewBox="0 0 800 800" role="img" aria-label="Star chart — the sky over the observer, with the watch dial at its centre as the Earth"></svg>
       <div class="face-wrap">
-        <svg id="face" viewBox="0 0 400 400" role="img" aria-label="Archimedean Antikythera Tourbillion and Global Unity Calendar face">
+        <svg id="face" viewBox="0 0 400 400" role="img" aria-label="Thermal time watch face — Global Unified Calendar">
           <defs id="faceDefs"></defs>
-          <circle cx="200" cy="200" r="199" fill="#05070a"/>
-          <circle cx="200" cy="200" r="196" fill="#0d1117"/>
-          <circle cx="200" cy="200" r="135" fill="#11161f"/>
-          <circle cx="200" cy="200" r="135" fill="none" stroke="#2a3242" stroke-width="1"/>
-          <g id="zodiacG"></g>
+          <circle cx="200" cy="200" r="197" fill="#05070a"/>
+          <circle cx="200" cy="200" r="193" fill="#0d1117"/>
+          <circle cx="200" cy="200" r="149" fill="#11161f"/>
+          <circle cx="200" cy="200" r="149" fill="none" stroke="#2a3242" stroke-width="1"/>
           <g id="ringG"></g>
-          <g id="termsG"></g>
-          <g id="weekdayG"></g>
-          <g id="countedG"></g>
-          <g id="thermalG"></g>
-          <g id="lunarG"></g>
-          <g id="phaseG"></g>
           <g id="seamG"></g>
           <g id="handsG">
-            <g id="weekdayDot"><title>Weekday — marker dot on the WEEKDAY ring</title><circle cx="200" cy="78.5" r="4.2" fill="#2fd35f" stroke="#0d1117" stroke-width="1.2"/></g>
-            <g id="yearDot"><title>The sun (λ) — marker dot on the module ring</title><circle cx="200" cy="38" r="4.6" fill="#d9a441" stroke="#0d1117" stroke-width="1.2"/></g>
-            <line id="hourHand" x1="200" y1="200" x2="200" y2="138" stroke="#2f7bff" stroke-width="7" stroke-linecap="round" opacity="1"/>
-            <line id="minHand" x1="200" y1="200" x2="200" y2="104" stroke="#2f7bff" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+            <g id="yearHand">
+              <line x1="200" y1="218" x2="200" y2="58" stroke="#d9a441" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M200 44 L194 62 L206 62 Z" fill="#d9a441"/>
+            </g>
+            <line id="hourHand" x1="200" y1="200" x2="200" y2="126" stroke="#e8edf5" stroke-width="7" stroke-linecap="round"/>
+            <line id="minHand" x1="200" y1="200" x2="200" y2="94" stroke="#e8edf5" stroke-width="4.5" stroke-linecap="round"/>
             <g id="secHand">
-              <line x1="200" y1="220" x2="200" y2="78" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="200" cy="220" r="4" fill="#e5484d"/>
+              <line x1="200" y1="222" x2="200" y2="76" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="200" cy="222" r="4" fill="#e5484d"/>
             </g>
             <circle cx="200" cy="200" r="6.5" fill="#0d1117" stroke="#d9a441" stroke-width="2.5"/>
           </g>
-          <g id="leibnizG"></g>
         </svg>
         <div class="face-label" aria-hidden="true">
-          <div class="l1">ARCHIMEDEAN ANTIKYTHERA TOURBILLION</div>
-          <div class="l2">AND GLOBAL UNITY CALENDAR</div>
-          <div class="l3">THERMAL TIME · WATCH No. 1</div>
-          <div class="l4">Leibniz clock — binary dots after Leibniz's tactile clock (c. 1716): hollow 0, filled 1.</div>
+          <div class="l1">THERMAL TIME — WATCH No. 1</div>
+          <div class="l2">GLOBAL UNIFIED CALENDAR</div>
+          <div class="l3">MODULAR THERMAL EQUILIBRIUM CALENDAR</div>
+        </div>
+        <div class="center-readout" id="centerReadout">
+          <div class="mod" id="crMod">—</div>
+          <div class="addr" id="crAddr">—</div>
+          <div class="named" id="crNamed" hidden>also named: Thermal Equilibrium Day</div>
+          <div class="tsub" id="crSub">—</div>
         </div>
       </div>
-      </div>
-      <p class="date-line" id="dateLine">—</p>
-      <p class="date-arm-line" id="dateArmLine" aria-label="Date arm — blue: month in the March-origin count; red: week and day of the month">—</p>
-      <p class="date-arm-cap" id="dateArmCap">Date arm — <span class="cap-blue">🔵 month, March = 1</span> · <span class="cap-red">🔴 week.–day of the month</span></p>
-      <p class="zero-line" id="zeroLine" aria-label="Week and day count from Zero.zero">—</p>
-      <div id="leibnizCountRow" hidden role="img" aria-label="Counted day in binary dots"></div>
-      <div class="digital-readout" id="digitalReadout" aria-label="Digital time">
-        <div class="digital-label" id="digitalLabel">Digital time</div>
-        <div class="digital-time" id="digitalTime">--:--:--</div>
-        <p class="civil-line" id="civilLine">—</p>
-        <p class="solar-line" id="solarLine">—</p>
-      </div>
-      <p class="hands-legend">The dial’s only hands are the <strong>blue hour and minute hands</strong> and the <strong>red second hand</strong> — thermal time of day. Every ring is read by a marker dot riding the ring itself. The COUNTED, THERMAL and LUNAR rings were taken off the face (Zero, 2026-11-20) to make room for the Leibniz centre — the counted date, the thermal address and the lunar month date read in the text below the dial. <span class="swatch sw-gold"></span><strong class="lg-gold">Gold marker dot</strong> — the sun (λ), riding the module ring · <strong style="color:#ed2817;">Red gate-seal</strong> — April’s opening, the first counted month · <strong>Zodiac ring</strong> — the thirteen signs are seated centred on the calendar months (Aries over April, Taurus over May, Gemini over June, Cancer over Sol, Leo over July, Virgo over August, Libra over September, Scorpio over October, Sagittarius over November, Capricorn over December, Aquarius over January, Pisces over February, and Ophiuchus ⛎ — the Serpent-Bearer, the missing thirteenth sign — over March, the seam month); the sign boundaries fall mid-month at the bisectors between month centres, and both of Ophiuchus’s boundaries fall inside March · Ophiuchus is seated over March <strong>by declaration</strong> of the calendar’s maker, completing 13 signs for 13 modules; in the sky itself the Sun crosses Ophiuchus Nov 30–Dec 17, between Scorpius and Sagittarius · <span class="swatch sw-blue"></span><strong class="lg-blue">Phase ring</strong> — on the medallion’s rim, one whole lunation drawn as a circle (NEW at the top, FIRST QUARTER at 90°, FULL at 180°, LAST QUARTER at 270°, WAXING from new to full, WANING from full back to new); a small blue moon travels it at the day’s lunar age, dark at new, half-lit at the quarters, fully lit at full · <span class="swatch sw-green"></span><strong class="lg-green">Green WEEKDAY marker dot</strong> — the observer’s local weekday, riding the <strong>WEEKDAY</strong> ring in the open annulus inside the solar-terms band (SUNDAY–SATURDAY written out in full, Sunday’s sector opening at the equinox line at the top and the week running clockwise; green is the Z seat — Yield / Ground / Structure; the dot sits at the current day’s sector centre, the current day’s sector is lit brighter, and the dot steps to the next sector at local midnight) · <strong>Date arm</strong> — the colour-corresponded readout under the civil date, (🔵 M. 🔴 W.-D): <span style="color:var(--arm-blue)"><strong>🔵 blue</strong></span> is the Gregorian month counted from March, the solar year’s opening (March 1, April 2, … November 9, … February 12), and <span style="color:var(--arm-red)"><strong>🔴 red</strong></span> is the week.–day of that month in 7-day blocks from the 1st — so Saturday, November 14, 2026 reads (🔵 9. 🔴 2.-7). One day carries no ordinary arm reading: April 1 — Zero.zero, the Boundary Day — reads <strong>0.0 — ZERO.ZERO</strong>, outside the count, on the arm as on every readout. The arm is a readout only: the seat numerals 0–12 and the marker dots’ colours are unchanged.</p>
+      <p class="civil-line" id="civilLine">—</p>
+      <p class="solar-line" id="solarLine">—</p>
 
-      <p class="equation" id="equationLine"><span class="eq-head">Today’s equation</span>—</p>
-
-      <p class="guc-label">Archimedean Antikythera Tourbillion and Global Unity Calendar</p>
-      <p class="guc-sub">Modular Thermal Equilibrium Calendar · Thermal Time — Watch No. 1</p>
-      <p class="zodiac-fence">Zodiac layers: partitions of the sun’s road and the year, shown for correlation — design study, NO CLAIM.</p>
+      <p class="guc-label">Global Unified Calendar</p>
+      <p class="guc-sub">Modular Thermal Equilibrium Calendar · Watch No. 1</p>
 
       <p class="doctrine">“We don’t have time zones — we have solar thermal lag.”</p>
-
-      <p class="reset-line"><span class="reset-head">The Great Reset Day of Equilibrium</span>Auld Lang Syne is sung · forgive, and ask forgiveness · <em>“Create in me a clean heart, O God”</em> — <span class="psalm">Psalm 51:10</span> · a brand new heart, every year.</p>
-
       <p class="rate-line" id="rateLine">—</p>
 
       <div class="lon-control" aria-label="Longitude — carry the thermal track around the planet">
@@ -453,50 +234,6 @@
         <button type="button" class="lon-home" id="btnHomeLon">Home — Schoolcraft · 85.6° W</button>
       </div>
 
-      <div class="lon-control" aria-label="Latitude — the observer's place on the planet">
-        <div class="lon-head">
-          <label for="latRange">Latitude — the observer</label>
-          <span class="lon-val" id="latVal">—</span>
-        </div>
-        <input type="range" id="latRange" min="-65" max="75" step="0.1" value="42"
-               aria-label="Latitude in degrees, minus 65 to plus 75" />
-        <div class="lon-scale"><span>65° S</span><span>Equator · 0°</span><span>75° N</span></div>
-        <p class="lon-lag" id="latLag">—</p>
-        <button type="button" class="lon-home" id="btnHomeLat">Home — Schoolcraft · 42.0° N</button>
-      </div>
-
-      <div class="lon-control gps-control" aria-label="Precise location — GPS fix, local to the observer">
-        <div class="lon-head">
-          <label>Precise location — local to the observer</label>
-          <span class="lon-val" id="gpsVal">Home pinned</span>
-        </div>
-        <div class="gps-actions">
-          <button type="button" class="gps-btn-primary" id="btnGps">USE MY PRECISE LOCATION</button>
-          <button type="button" class="lon-home" id="btnRefix">RE-FIX</button>
-          <button type="button" class="lon-home" id="btnGpsHome">HOME</button>
-        </div>
-        <p class="lon-lag" id="gpsStatus" role="status" aria-live="polite">Home — Schoolcraft, Michigan · 42.0000° N, 85.6000° W (pinned location). Tap USE MY PRECISE LOCATION for a GPS fix — the sky, the Moon and tide axis, and the solar-thermal lag all recompute from where you stand.</p>
-        <p class="lon-lag gps-privacy">Your location is read only when you tap, and never leaves this device.</p>
-      </div>
-
-      <div class="lon-control leibniz-control" aria-label="Leibniz ring">
-        <label class="leibniz-switch" for="leibnizToggle"><span>Leibniz ring</span>
-          <input type="checkbox" id="leibnizToggle" aria-label="Leibniz ring" />
-        </label>
-        <p class="lon-lag leibniz-cap">Leibniz ring — binary dots after Leibniz's tactile clock (c. 1716): hollow 0, filled 1, weights 1·2·4·8 from the centre out.</p>
-      </div>
-
-      <div class="sky-panel" aria-label="The star chart">
-        <div class="sky-title" id="skyTitle">THE SKY OVER SCHOOLCRAFT — STAR CHART</div>
-        <p class="sky-live" id="skyLive">—</p>
-        <p class="sky-live" id="tideLive">—</p>
-        <p>A design-study sky model — bright stars only, naked-eye grade. The disc around the dial is the sky dome projected from the zenith: the centre is overhead, the outer edge is the horizon, and stars below the horizon are not drawn. The dial sits at its centre as the Earth; the chart is local to the observer and turns at the sidereal rate.</p>
-        <p><strong>The Earth ring, the Moon, and the tide line.</strong> The blue/green ring around the outside of the dial frames the watch as the Earth. The Moon rides its orbit band at its modelled geocentric ecliptic longitude — advanced from the pinned anchor new moon of Feb 17, 2026 at the sidereal orbital period 27.321661 days, ecliptic latitude taken as 0° at this grade — placed for this observer, its disc shaded by the same phase the dial’s phase ring shows. The fitted blue curve wrapped around the Earth ring is the <strong>equilibrium tide</strong> — “the water surface the Moon’s pull alone would raise, in theory”: radius r(θ) = R·(1 + a·cos 2(θ − θ_axis)), two bulges on the Earth→Moon axis (sublunar and antipodal), minima at ±90° from it. Its amplitude breathes with the Sun’s tide: <strong>a = 0.038·(1 + 0.46·cos 2E)</strong>, E the Moon–Sun elongation — the 0.46 is the Sun’s tide-raising force relative to the Moon’s, so the line swells at new and full moon (springs) and slackens at the quarters (neaps). Drawn <strong>exaggerated, not to scale</strong>: the true equilibrium bulge is ≈ 0.36 m over the whole Earth. The real ocean answers with basin dynamics and a local lag — this model’s lag parameter is <strong>0° (pure theory)</strong>.</p>
-        <p><strong>The sun-road and the planets.</strong> The fine gold curve is the ecliptic drawn through the real sky; the Sun rides it at the same λ the dial’s gold dot shows, and below the horizon it waits dimmed at the rim — night does not pretend the Sun is up. Mercury, Venus, Mars, Jupiter and Saturn ride the disc from Keplerian orbital elements (JPL approximate-elements grade): a design-study sky model, positions to a fraction of a degree.</p>
-        <p><strong>The quasar frame.</strong> The crosshair markers are the classic fixed frame sources — 3C 273 (the brightest) with 3C 48, 3C 147, 3C 196, 3C 286 and 3C 295 — fixed for all measurable purposes: no proper motion, no parallax; every angle on this chart is ultimately measured against these, the triangulation layer behind the turning sky. Honestly: they are telescope and radio objects, far below naked-eye — frame markers, not visible stars.</p>
-        <p>Precession, shown not hidden: this chart is the <strong>real (sidereal) sky</strong>, standing some <strong>24° drifted</strong> from the dial’s zodiac ring — twenty centuries of the Earth’s slow wobble separate where the signs are reckoned from and where the stars actually stand.</p>
-      </div>
-
       <div class="stepper">
         <button type="button" id="btnPrev" aria-label="Previous day">− day</button>
         <button type="button" id="btnToday" class="today">Today</button>
@@ -507,32 +244,18 @@
       </div>
       <p class="viewing" id="viewingLine"></p>
 
-      <div class="ss-control">
-        <button type="button" class="ss-btn" id="btnScreensaver">Screensaver</button>
-        <p class="ss-note">The live face, dimmed — an ambient clock for a phone propped or docked with this page open. It also starts on its own after 90 seconds without interaction. Any tap, key, or movement brings the full clock back.</p>
-      </div>
-
       <section aria-label="Readings">
         <h2>Readings</h2>
         <div class="grid">
-          <div class="cell"><div class="k" id="dDigitalK">Digital time</div><div class="v" id="dDigital">—</div><div class="s" id="dDigitalSub">—</div></div>
           <div class="cell"><div class="k">Address</div><div class="v" id="dAddr">—</div><div class="s" id="dAddrSub">—</div></div>
           <div class="cell"><div class="k">Rate factor r</div><div class="v" id="dRate">—</div><div class="s" id="dRateSub">—</div></div>
           <div class="cell"><div class="k">T_eq — equilibrium track</div><div class="v" id="dTeq">—</div><div class="s" id="dTeqSub">Schoolcraft, Michigan · pinned monthly table, interpolated</div></div>
           <div class="cell"><div class="k">Longitude — lag field</div><div class="v" id="dLon">—</div><div class="s" id="dLonSub">—</div></div>
-          <div class="cell"><div class="k">Latitude — observer</div><div class="v" id="dLat">—</div><div class="s" id="dLatSub">—</div></div>
-          <div class="cell"><div class="k">Local sidereal time</div><div class="v" id="dLst">—</div><div class="s" id="dLstSub">—</div></div>
           <div class="cell"><div class="k">Thermal phase Θ</div><div class="v" id="dTheta">—</div><div class="s" id="dThetaSub">—</div></div>
           <div class="cell"><div class="k">Solar longitude λ</div><div class="v" id="dLambda">—</div><div class="s" id="dLambdaSub">—</div></div>
-          <div class="cell"><div class="k">The count</div><div class="v" id="dCount">—</div><div class="s">Count states from 0 · April 2 = counted 0 · labels 0–363 · April 1 outside at Zero.zero 0.0</div></div>
-          <div class="cell"><div class="k">Date arm</div><div class="v" id="dDateArm">—</div><div class="s">🔵 month in the March-origin count (March 1 · April 2 · … · February 12) · 🔴 week.–day of the Gregorian month, in 7-day blocks from the 1st · April 1 carries no ordinary reading — it reads 0.0 — ZERO.ZERO, outside the count</div></div>
-          <div class="cell"><div class="k">Weekday — local</div><div class="v" id="dWeekday">—</div><div class="s" id="dWeekdaySub">—</div></div>
-          <div class="cell"><div class="k">Lunar month date</div><div class="v" id="dLunar">—</div><div class="s" id="dLunarSub">—</div></div>
+          <div class="cell"><div class="k">The count</div><div class="v" id="dCount">—</div><div class="s">Counted year opens April 2 · 364 counted days</div></div>
           <div class="cell"><div class="k">Thermal clock drift today</div><div class="v" id="dDrift">—</div><div class="s">thermal elapsed vs solar elapsed at this longitude, since solar midnight there</div></div>
           <div class="cell"><div class="k">This module’s span</div><div class="v" id="dSpan">—</div><div class="s" id="dSpanSub">—</div></div>
-          <div class="cell"><div class="k">Western zodiac — sign of λ</div><div class="v" id="dZodiac">—</div><div class="s" id="dZodiacSub">—</div></div>
-          <div class="cell"><div class="k">Solar term 节气</div><div class="v" id="dTerm">—</div><div class="s" id="dTermSub">—</div></div>
-          <div class="cell"><div class="k">Chinese animal year</div><div class="v" id="dAnimal">—</div><div class="s" id="dAnimalSub">—</div></div>
         </div>
       </section>
 
@@ -544,132 +267,22 @@
         </table>
       </section>
 
-      <section aria-label="The western zodiac">
-        <h2>The zodiac — thirteen signs, centred on the months</h2>
-        <p style="margin:0 0 9px; font-size:14px; color:var(--muted);">The zodiac is seated centred on the calendar months: Aries ♈ over April, Taurus over May, Gemini over June, Cancer over Sol, Leo over July, Virgo over August, Libra over September, Scorpio over October, Sagittarius over November, Capricorn over December, Aquarius over January, Pisces over February and Ophiuchus ⛎ — the Serpent-Bearer — over March, module 12, the seam month. Each sign’s sector is bounded by the bisectors between neighbouring month centres, so the boundaries fall mid-month and sector widths vary slightly with the thermal spans; Ophiuchus’s two boundaries — Pisces/Ophiuchus and Ophiuchus/Aries — both fall inside March. The gold year dot still reads the sun’s true λ off the one angle; the solar terms below remain the λ-true ring.</p>
-        <p style="margin:0 0 9px; font-size:14px; color:var(--muted);">Ophiuchus is seated over March <strong>by declaration</strong> of the calendar’s maker, completing 13 signs for 13 modules — design study, NO CLAIM. In the sky itself the Sun crosses Ophiuchus Nov 30–Dec 17, between Scorpius and Sagittarius.</p>
-        <table class="modules">
-          <thead><tr><th>Sign</th><th>Centred on</th><th>Sector λ from</th><th>Sector λ to</th></tr></thead>
-          <tbody id="zodBody"></tbody>
-        </table>
-      </section>
-
-      <section aria-label="The twenty-four solar terms">
-        <h2>The 24 solar terms 节气 — China’s partition of λ</h2>
-        <p style="margin:0 0 9px; font-size:14px; color:var(--muted);">The Chinese calendar divides the same longitude into twenty-four 15° terms, anchored at the same equinox — 春分 at λ 0°. Each term begins the moment the sun reaches its λ, so the terms track the sun exactly as the modules track the heat.</p>
-        <table class="modules">
-          <thead><tr><th>λ</th><th>Term</th><th>Pinyin</th><th>Meaning</th></tr></thead>
-          <tbody id="termBody"></tbody>
-        </table>
-      </section>
-
-      <section aria-label="The Chinese animal years">
-        <h2>The animal years — counted from Chinese New Year</h2>
-        <p style="margin:0 0 9px; font-size:14px; color:var(--muted);">The animal year is a year-count overlay, not a λ partition: it turns at Chinese New Year (the second new moon after the winter solstice), never at January 1. A date belongs to the animal year of the most recent Chinese New Year on or before it.</p>
-        <table class="modules">
-          <thead><tr><th>Chinese New Year</th><th>Animal year</th><th></th></tr></thead>
-          <tbody id="animalBody"></tbody>
-        </table>
-      </section>
-
-      <section aria-label="Unified translations">
-        <h2>One clock, every tongue — unified translations</h2>
-        <p style="margin:0 0 9px; font-size:14px; color:var(--muted);">The clock’s name, rendered in the world’s scripts — one text, every tongue. The translations are a design element, for a global feel; no claim is attached to them.</p>
-        <table class="modules tongues">
-          <tbody>
-            <tr>
-              <td class="lang"><span class="lang-en">English</span><span class="lang-native">reference</span></td>
-              <td class="tongue" lang="en"><span class="t1">Archimedean Antikythera Tourbillion and Global Unity Calendar</span><span class="t2">Zero.zero — April 1</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Arabic</span><span class="lang-native" lang="ar" dir="rtl">العربية</span></td>
-              <td class="tongue" lang="ar" dir="rtl"><span class="t1">أرخميدي أنتيكيثيرا توربيون وتقويم الوحدة العالمية</span><span class="t2">Zero.zero — 1 أبريل</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Hebrew</span><span class="lang-native" lang="he" dir="rtl">עברית</span></td>
-              <td class="tongue" lang="he" dir="rtl"><span class="t1">ארכימדס אנטיקיתרה טורביון ולוח האחדות העולמי</span><span class="t2">Zero.zero — 1 באפריל</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Greek</span><span class="lang-native" lang="el">Ελληνικά</span></td>
-              <td class="tongue" lang="el"><span class="t1">Αρχιμήδειο Αντικύθηρα Τουρμπιγιόν και Παγκόσμιο Ημερολόγιο Ενότητας</span><span class="t2">Zero.zero — 1 Απριλίου</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Chinese</span><span class="lang-native" lang="zh-Hans">简体中文</span></td>
-              <td class="tongue" lang="zh-Hans"><span class="t1">阿基米德安提基特拉陀飞轮与全球统一日历</span><span class="t2">Zero.zero — 4月1日</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Japanese</span><span class="lang-native" lang="ja">日本語</span></td>
-              <td class="tongue" lang="ja"><span class="t1">アルキメデス・アンティキティラ・トゥールビヨンと世界統一暦</span><span class="t2">Zero.zero — 4月1日</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Hindi</span><span class="lang-native" lang="hi">हिन्दी</span></td>
-              <td class="tongue" lang="hi"><span class="t1">आर्किमिडीयन एंटीकाइथेरा टूरबिलियन और वैश्विक एकता कैलेंडर</span><span class="t2">Zero.zero — 1 अप्रैल</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Russian</span><span class="lang-native" lang="ru">Русский</span></td>
-              <td class="tongue" lang="ru"><span class="t1">Архимедов Антикитерский Турбийон и Всемирный Календарь Единства</span><span class="t2">Zero.zero — 1 апреля</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Korean</span><span class="lang-native" lang="ko">한국어</span></td>
-              <td class="tongue" lang="ko"><span class="t1">아르키메데스 안티키테라 투르비용 및 세계 통일 달력</span><span class="t2">Zero.zero — 4월 1일</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Spanish</span><span class="lang-native" lang="es">Español</span></td>
-              <td class="tongue" lang="es"><span class="t1">Arquimediano Anticitera Tourbillion y Calendario de la Unidad Global</span><span class="t2">Zero.zero — 1 de abril</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">French</span><span class="lang-native" lang="fr">Français</span></td>
-              <td class="tongue" lang="fr"><span class="t1">Archimédien Anticythère Tourbillion et Calendrier de l’unité mondiale</span><span class="t2">Zero.zero — 1er avril</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">German</span><span class="lang-native" lang="de">Deutsch</span></td>
-              <td class="tongue" lang="de"><span class="t1">Archimedischer Antikythera Tourbillion und Globaler Einheitskalender</span><span class="t2">Zero.zero — 1. April</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Portuguese</span><span class="lang-native" lang="pt">Português</span></td>
-              <td class="tongue" lang="pt"><span class="t1">Arquimediano Anticitera Tourbillion e Calendário da Unidade Global</span><span class="t2">Zero.zero — 1 de abril</span></td>
-            </tr>
-            <tr>
-              <td class="lang"><span class="lang-en">Swahili</span><span class="lang-native" lang="sw">Kiswahili</span></td>
-              <td class="tongue" lang="sw"><span class="t1">Archimedean Antikythera Tourbillion na Kalenda ya Umoja wa Dunia</span><span class="t2">Zero.zero — Aprili 1</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
       <section class="how" aria-label="How thermal time works">
-        <h2>How this clock keeps time</h2>
+        <h2>How this watch keeps time</h2>
         <p>The dial is arc: solar longitude λ runs 0° at the March equinox to 360° around the year. Riding on the arc is the equilibrium track T_eq(λ) — the temperature the Sun’s geometry is asking of Schoolcraft, Michigan. Thermal phase Θ accumulates at a rate proportional to that temperature, dΘ/dt = T_eq / T̄, and the thirteen modules are equal steps of Θ — so winter modules stretch over more days and more arc, and summer modules compress.</p>
-        <p>The thin red hand is the thermal seconds hand. It sweeps at today’s rate r = T_eq / T̄: one thermal minute takes 60/r civil seconds. Deep January runs about 5% slow; July runs about 4.7% fast. The gold dot is the year marker — it rides the module ring at today’s place on it. The blue hands read thermal time of day.</p>
-        <p>April 1 is <strong>ZERO.ZERO</strong> — the Clean Residual Day, the calendar’s New Year Day: standing outside the 364 counted days at address 0.0 — it is not counted 0. The count states from 0: the counted year opens April 2 as counted 0, and the labels run 0–363, inside March (module 12), the seam span that holds Zero.zero. Counted module 0 spans counted 0–27. The counted ring’s “0.0” engraving at the origin marks Zero.zero the address; counted 0 is the first counted day, April 2 — the two zeros are neighbours, never the same day. Its solar address is March, week 12.2, day 6 — the seam is in the count, not in the Sun. April 1 — Zero.zero, the Clean Residual Day, New Year Day — is named Thermal Equilibrium Day by its author's declaration; the name is a designation, not a thermal claim. It is the great reset day of equilibrium: Auld Lang Syne is sung, the Lord's Prayer is prayed — forgive, and ask forgiveness — and Psalm 51:10 is read, “Create in me a clean heart, O God”: a brand new heart, every year.</p>
+        <p>The thin red hand is the thermal seconds hand. It sweeps at today’s rate r = T_eq / T̄: one thermal minute takes 60/r civil seconds. Deep January runs about 5% slow; July runs about 4.7% fast. The gold hand is the year hand — it points at today’s place on the module ring. The white hands read thermal time of day.</p>
+        <p>April 1 is <strong>ZERO.ZERO</strong> — the Clean Residual Day, the calendar’s New Year Day: the origin of the count, standing outside the 364 counted days. The counted year opens April 2. Its solar address is unchanged — March, week 1.2, day 6 — the seam is in the count, not in the Sun. April 1 — Zero.zero, the Clean Residual Day, New Year Day — is named Thermal Equilibrium Day by its author's declaration; the name is a designation, not a thermal claim.</p>
         <p><strong>Longitude carries the track around the planet.</strong> Slide the longitude and the same day is re-read from a new arc position: solar time there shifts continuously — four minutes per degree, no zones and no steps. The day’s equilibrium track is the pinned Schoolcraft table carried around unchanged; what longitude changes is where that place sits in its day. Its temperature swing peaks three hours after its solar noon — the surface-inertia lag — so at any one instant, different longitudes carry different instantaneous temperatures, and the thermal hand runs at each longitude’s own rate r. One planet, one track, a continuous lag field.</p>
-        <p><strong>Two more partitions ride the same road.</strong> The outer ring is the zodiac, seated centred on the calendar months — Aries ♈ over April, then Taurus over May, Gemini over June, Cancer over Sol, Leo over July, Virgo over August, Libra over September, Scorpio over October, Sagittarius over November, Capricorn over December, Aquarius over January, Pisces over February and Ophiuchus ⛎, the Serpent-Bearer, over March — its sectors bounded by the bisectors between neighbouring month centres, so the boundaries fall mid-month, sector widths vary slightly with the thermal spans, and both of Ophiuchus’s boundaries fall inside March, the seam month: Pisces–Ophiuchus on one side, Ophiuchus–Aries on the other. Ophiuchus is seated over March by declaration of the calendar’s maker, completing 13 signs for 13 modules; in the sky itself the Sun crosses Ophiuchus Nov 30–Dec 17, between Scorpius and Sagittarius. The inner green band is the Chinese calendar’s own partition: the 24 solar terms 节气, fifteen degrees each, anchored at the same equinox and still λ-true — so the solstice instant (λ 90°) falls in June’s last days, and Sol is the high-summer span that opens on the solstice’s far side — the sun’s long reign at the top of the year. The two boundary sets interleave against the thirteen thermal modules, and the sliding between the geometric partitions and the heat-equal modules is the year’s thermal lag drawn as rings. The animal year rides above them all as a year-count: it turns at Chinese New Year, not at January 1 and not by λ. Zodiac layers: partitions of the sun’s road and the year, shown for correlation — design study, NO CLAIM; no astrological meaning is claimed for them.</p>
-        <p><strong>The moon keeps two more counts.</strong> The slim blue LUNAR ring just inside the THERMAL ring carries the year’s lunations: 12.368266 per tropical year, drawn as twelve full sectors and a closing partial sector (0.368266 of a sector), numbered 1–13 from the same equinox origin, engraved LUNAR · 12.368. Lunations count from the March equinox — lunation 1 is the lunation already running at the equinox (in 2026 it opened with the new moon of Mar 19) — and the blue LUNAR dot’s angle is the fractional lunations elapsed since the equinox, mapped over the ring’s 12.368266: that is, the days since the equinox plus the age the containing lunation had already reached at the equinox, all divided by the synodic month. Inside the LUNAR ring, the phase ring draws a single lunation as one full circle — NEW at the top on the shared origin line, FIRST QUARTER at 90°, FULL at 180°, LAST QUARTER at 270°, the arc from new through full labelled WAXING and the arc from full back to new labelled WANING — and a small blue moon travels it at the day’s lunar age, its lit part growing through waxing and shrinking through waning. Lunar age is the days since the last new moon, 0 at new moon; the phase words are centred on their stations — New at the new moon, Waxing about the first quarter, Full at the full moon, Waning about the last quarter. New moons here are a design-study model, stated as such: counted from one pinned anchor new moon — Feb 17, 2026, Chinese New Year, the CNY table’s own date — at a pinned synodic month of 29.530589 days.</p>
-        <p><strong>The sky around the watch.</strong> The disc surrounding the dial is a planisphere-style star chart — the first brick of the Archimedes Universal Clock: digital, and local to the observer. The dial sits at its centre as the Earth. The chart projects the sky dome from the zenith (stereographic, so shapes hold their form): the centre is directly overhead, the radius grows as altitude falls, and the outer edge is the horizon, marked N · E · S · W. It carries a naked-eye bright-star set — the brightest stars, with the standard stick figures of the major constellations, each labelled at its figure — computed for the observer's latitude and longitude above, and it turns live at the sidereal rate as local sidereal time advances, so the sky wheels around the pole through the night. Stars below the horizon are not drawn. And the drift is shown, not hidden: the chart is the real, sidereal sky, standing some 24° of precession away from the dial's zodiac ring.</p>
-        <p><strong>The Earth, the Moon, and the tide — and the rest of the tourbillon.</strong> Brick two frames the dial with a blue/green Earth ring; the Moon rides an orbit band around it at its modelled longitude, and a fitted blue equilibrium-tide curve wraps the ring with its axis locked to the Moon — two bulges on the Earth→Moon line, breathing between springs and neaps by the stated solar factor, exaggerated and labelled as theory, its lag 0°. Brick three completes the surround: the gold ecliptic crosses the chart with the Sun riding it (dimmed at the rim below the horizon), the five naked-eye planets stand at their Keplerian places, and the quasar frame — 3C 273 and its five companions — rides as crosshair markers: the fixed frame every turning angle on the chart is ultimately measured against.</p>
-        <p><strong>Screensaver and the lock screen.</strong> The Screensaver button puts this clock into an in-app screensaver mode: the live face, dimmed, with the time and the 0.0 count, drifting slowly against burn-in and holding the screen awake while it runs — the clock’s ambient face for a phone propped or docked with the app open. Android does not let a web app replace the system lock screen or the system Daydream screensaver service, so this page cannot take those over; a true lock-screen or Daydream version would be a small native companion app.</p>
         <p class="pair">Every hand is a relation between a pair: arc ↔ thermal, forcing ↔ lagged response, equilibrium ↔ gradient. A place is not a time zone; it is an arc position plus its own solar thermal lag.</p>
       </section>
 
       <footer>
-        <p>364 counted days divide clean — 13 × 4 × 7, counted 0–363 from April 2 (counted 0). The residual day stands outside the count at Zero.zero (0.0) — it is not counted 0.</p>
+        <p>364 counted days divide clean — 13 × 4 × 7. The residual day stands outside the count at 0.0.</p>
         <p class="fence">DESIGN STUDY — NO CLAIM · T5</p>
         <p>Civil time does not slow; Θ accumulates slower in winter by construction (rate ∝ T).</p>
         <p>13 thermal modules are not 13 moons: a year holds 12.368 lunations.</p>
       </footer>
     </main>
-
-    <div id="screensaver" hidden role="dialog" aria-label="Screensaver — ambient clock">
-      <div id="ssInner">
-        <div id="ssFaceSlot"></div>
-        <div class="ss-readout">
-          <div class="ss-time"><span id="ssTimeMain">--:--</span><span class="ss-sec" id="ssTimeSec"></span></div>
-          <div class="ss-date" id="ssDate">—</div>
-          <div class="ss-count" id="ssCount">—</div>
-          <div class="ss-hint">TAP TO RETURN</div>
-        </div>
-      </div>
-    </div>
 
     <script>
     (function(){
@@ -679,9 +292,6 @@
       var TK = MC.map(function(c){ return c + 273.15; });
       var TBAR = TK.reduce(function(a,b){ return a+b; }, 0) / 12; // ≈ 281.47 K
       var NAMES = ["March","April","May","June","Sol","July","August","September","October","November","December","January","February"];
-      // Display numbers (Zero's ruling 2026-11-12, updated 2026-11-13; seats renumbered April = 0, Zero's ruling 2026-11-14): seam span March = 12, then April = 0 … February = 11; solstice span Sol = 3, January span = 10.
-      // Array order stays solar order from the equinox (index 0 = seam span).
-      function moduleNumber(idx){ return idx === 0 ? 12 : idx - 1; }
       var DAYMS = 86400000;
 
       function pad2(n){ return (n<10?"0":"")+n; }
@@ -740,11 +350,7 @@
         });
         days.forEach(function(r, idx){ r.module = modOfDay[idx]; });
         var lambda0 = solarLon(new Date(cy, 2, 20, 12, 0, 0));
-        // ONE ORIGIN (realignment, Zero.zero anchor): the dial angle of every ring is
-        // absolute solar longitude λ itself — 0° is the March equinox line for the module
-        // ring, the zodiac ring, the 24-terms band and the counted ring alike. Nothing is
-        // rotated by lambda0 (the Mar 20 noon λ, ≈359.9°); lambda0 is kept only as a record.
-        function relAngle(dateNoon){ return ((solarLon(dateNoon)) % 360 + 360) % 360; }
+        function relAngle(dateNoon){ return ((solarLon(dateNoon) - lambda0) % 360 + 360) % 360; }
         for(k=0;k<13;k++){
           var idxs = [];
           days.forEach(function(r, idx){ if(modOfDay[idx]===k) idxs.push(idx); });
@@ -772,7 +378,7 @@
         var rec = cyc.byKey[keyOf(date.getFullYear(), date.getMonth(), date.getDate())];
         var frac = (date.getHours()*3600 + date.getMinutes()*60 + date.getSeconds() + date.getMilliseconds()/1000) / 86400;
         // thetaAddr: Θ at the date's midday — the address is a property of the civil date, read at its
-        // canonical midday instant, so it is stable all day.
+        // canonical midday instant, so it is stable all day (2026-11-12 → October 9.3 day 4 at any hour).
         return { theta:(rec.cumBefore + rec.tk * frac) / cyc.total, thetaAddr:(rec.cumBefore + rec.tk * 0.5) / cyc.total, cycle:cyc, rec:rec, frac:frac };
       }
       function addressFromTheta(theta){
@@ -781,234 +387,18 @@
         var p = pos - m;
         var td = Math.min(27, Math.floor(p * 28)); // 28 thermal days per module: 4 weeks × 7
         return { module:m, name:NAMES[m], week:Math.floor(td/7)+1, day:(td % 7)+1,
-                 mw:moduleNumber(m)+"."+(Math.floor(td/7)+1), theta:theta, moduleFrac:p };
+                 mw:(m+1)+"."+(Math.floor(td/7)+1), theta:theta, moduleFrac:p };
       }
       function isBoundaryDay(date){ return date.getMonth()===3 && date.getDate()===1; }
-      // Counted label, stated from 0 (April 2 = counted 0; labels run 0–363 across
-      // the 364 counted days; April 1 returns null — outside the count at Zero.zero).
+      // Day number in the count (April 2 = day 1; April 1 returns null — outside the count).
       function countDay(date){
         if(isBoundaryDay(date)) return null;
         var originYear = (date >= new Date(date.getFullYear(), 3, 2)) ? date.getFullYear() : date.getFullYear()-1;
         var origin = Date.UTC(originYear, 3, 2);
         var cur = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-        return Math.round((cur - origin) / DAYMS);
+        return Math.round((cur - origin) / DAYMS) + 1;
       }
       function rateAt(date){ return (tempC(date) + 273.15) / TBAR; }
-      // ---------- Date arm: colour-corresponded Gregorian readout ----------
-      // Renders as (🔵 M. 🔴 W.-D), beside the civil date line. This is a
-      // SEPARATE register from the seat ring: the seats on the rings stay
-      // April = 0 (Logiclock) and no hand changes colour or meaning.
-      //   🔵 M — the Gregorian month counted from MARCH, the solar year's
-      //     opening at the equinox: March 1, April 2, May 3, June 4, July 5,
-      //     August 6, September 7, October 8, November 9, December 10,
-      //     January 11, February 12.
-      //   🔴 W.-D — Zero's M.W-D week/day figures for the Gregorian month:
-      //     W is the 7-day block of the month holding the date (days 1–7 =
-      //     block 1, 8–14 = block 2, …) and D is the position in that block
-      //     (1–7). Anchor: Nov 14, 2026 → M 9, W 2, D 7 → (🔵 9. 🔴 2.-7).
-      function marchOriginMonth(date){
-        return ((date.getMonth() - 2 + 12) % 12) + 1;
-      }
-      function gregWeekDay(date){
-        var dom = date.getDate();
-        return { week: Math.floor((dom - 1) / 7) + 1, day: ((dom - 1) % 7) + 1 };
-      }
-      function dateArmFor(date){
-        // ZERO.ZERO FENCE (Logiclock, Zero's ruling): April 1 — Zero.zero,
-        // the Boundary Day — stands outside the count at 0.0 on EVERY
-        // readout, the date arm included. It carries NO ordinary
-        // (🔵 M. 🔴 W.-D) reading in any year; the arm renders the
-        // Zero.zero form instead. The civil date line may still say
-        // April 1 — that is the civil side. April 2 resumes the ordinary
-        // figures at counted 0.
-        if(isBoundaryDay(date)){
-          var zText = "0.0 \u2014 ZERO.ZERO \u00B7 Zero Day, outside the count";
-          var zHtml = '<span style="color:var(--seam); font-weight:800">0.0</span> \u2014 ZERO.ZERO \u00B7 Zero Day, outside the count';
-          return { boundary: true, month: null, week: null, day: null, text: zText, html: zHtml };
-        }
-        var m = marchOriginMonth(date), wd = gregWeekDay(date);
-        var text = "(\uD83D\uDD35 " + m + ". \uD83D\uDD34 " + wd.week + ".-" + wd.day + ")";
-        var html = '<span class="arm-paren">(</span><span class="arm-blue">\uD83D\uDD35 ' + m + '.</span> ' +
-                   '<span class="arm-red">\uD83D\uDD34 ' + wd.week + '.-' + wd.day + '</span><span class="arm-paren">)</span>';
-        return { boundary: false, month: m, week: wd.week, day: wd.day, text: text, html: html };
-      }
-
-      // ---------- Lunar layer: the lunar month date + the phase of the day ----------
-      // Design-study model (stated as such on the face): new moons are counted from
-      // ONE pinned anchor new moon — Feb 17, 2026, 12:00 UTC, Chinese New Year (the
-      // CNY table's own date) — at a pinned synodic month of 29.530589 days. Lunar
-      // age = days since the most recent model new moon (0 at new moon).
-      // Lunations of the year count from the March equinox (the shared origin: the
-      // cycle's first day, Mar 20, at its canonical noon): lunation 1 is the lunation
-      // already running at the equinox, so the fractional lunations elapsed at an
-      // instant = (days since the equinox + the containing lunation's age at the
-      // equinox) / synodic month. The LUNAR dot maps that count over the ring's
-      // 12.368266 lunations per tropical year (12.368266 × 29.530589 ≈ 365.2422 d).
-      var SYNODIC = 29.530589;
-      var LUN_PER_YEAR = 12.368266;
-      var NM_ANCHOR = Date.UTC(2026, 1, 17, 12, 0, 0);
-      function equinoxInstant(date){
-        var cyc = buildCycle(cycleYearOf(date));
-        var f = cyc.days[0].date; // Mar 20 of the cycle year
-        return new Date(f.getFullYear(), f.getMonth(), f.getDate(), 12, 0, 0);
-      }
-      function lunarFor(date){
-        var age = (((date.getTime() - NM_ANCHOR) / DAYMS) % SYNODIC + SYNODIC) % SYNODIC;
-        var eq = equinoxInstant(date);
-        var eqAge = (((eq.getTime() - NM_ANCHOR) / DAYMS) % SYNODIC + SYNODIC) % SYNODIC;
-        var lunElapsed = ((date.getTime() - eq.getTime()) / DAYMS + eqAge) / SYNODIC;
-        var lunFrac = ((lunElapsed % LUN_PER_YEAR) + LUN_PER_YEAR) % LUN_PER_YEAR;
-        var q = age / SYNODIC;
-        // Phase words centred on their stations (each spans ±1/8 of the cycle):
-        // New at the new moon, Waxing about the first quarter, Full at the full
-        // moon, Waning about the last quarter.
-        var phase = (q < 0.125 || q >= 0.875) ? "New" : q < 0.375 ? "Waxing" : q < 0.625 ? "Full" : "Waning";
-        return { ageDays:age, eqAge:eqAge, lunElapsed:lunElapsed, lunFrac:lunFrac,
-                 angle:lunFrac / LUN_PER_YEAR * 360, number:Math.floor(lunFrac) + 1,
-                 phase:phase, phaseFrac:q };
-      }
-
-      // ---------- Zodiac layers: partitions of λ and of the year (design layer, T5) ----------
-      // Layer 1 — Western zodiac, REALIGNED (Zero's ruling, 2026-11-13): each sign is
-      // CENTRED over its calendar month — April↔Aries, May↔Taurus, June↔Gemini,
-      // Sol↔Cancer, July↔Leo, August↔Virgo, September↔Libra, October↔Scorpio,
-      // November↔Sagittarius, December↔Capricorn, January↔Aquarius, February↔Pisces.
-      // THE MISSING SIGN (Zero's ruling, 2026-11-13): OPHIUCHUS ⛎, the
-      // Serpent-Bearer — the 13th constellation on the Sun's road — is seated over
-      // MARCH (module 12, the seam month), completing the ring at 13 signs for
-      // 13 modules. Each sign's centre is the exact centre of its month module's
-      // span, taken from the cycle's own span data (the same spans that draw the
-      // module ring). Sector boundaries fall at the angular bisectors between
-      // adjacent month centres, all the way around — including across March,
-      // where the Pisces/Ophiuchus boundary falls at the bisector of February's
-      // and March's centres and the Ophiuchus/Aries boundary at the bisector of
-      // March's and April's centres. The other twelve signs, their centres, and
-      // all other boundaries are unchanged. Boundaries therefore fall mid-month,
-      // and sector widths vary slightly with the thermal spans. The gold dot
-      // and the solar terms stay λ-true; this ring alone is seated on the months.
-      // HONESTY FENCE: Ophiuchus is seated over March BY DECLARATION of the
-      // calendar's maker; in the sky itself the Sun crosses Ophiuchus
-      // Nov 30–Dec 17, between Scorpius and Sagittarius.
-      var ZODIAC = [
-        { name:"Aries", glyph:"♈" }, { name:"Taurus", glyph:"♉" }, { name:"Gemini", glyph:"♊" },
-        { name:"Cancer", glyph:"♋" }, { name:"Leo", glyph:"♌" }, { name:"Virgo", glyph:"♍" },
-        { name:"Libra", glyph:"♎" }, { name:"Scorpio", glyph:"♏" }, { name:"Sagittarius", glyph:"♐" },
-        { name:"Capricorn", glyph:"♑" }, { name:"Aquarius", glyph:"♒" }, { name:"Pisces", glyph:"♓" },
-        { name:"Ophiuchus", glyph:"⛎" }
-      ];
-      // Zodiac index → NAMES (module span) index: Aries→April(1) … Pisces→February(12), Ophiuchus→March(0).
-      var ZODIAC_MONTH = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0];
-      var _zodPartCache = {};
-      function zodiacPartition(cyc){
-        if(!cyc) cyc = buildCycle(cycleYearOf(new Date()));
-        if(_zodPartCache[cyc.year]) return _zodPartCache[cyc.year];
-        var centres = ZODIAC_MONTH.map(function(mi){
-          var sp = cyc.spans[mi];
-          return (((sp.a0 + sp.a1) / 2) % 360 + 360) % 360;
-        });
-        // Unwrap the centres into one increasing run, April first; Ophiuchus
-        // (March's centre, last in the list) unwraps one turn up, past Pisces.
-        var unw = [], i, v;
-        for(i = 0; i < 13; i++){
-          v = centres[i];
-          if(i > 0){ while(v <= unw[i - 1]) v += 360; }
-          unw.push(v);
-        }
-        // Boundaries: the bisector between each pair of adjacent month centres.
-        // Sign 0 (Aries) opens at the bisector of Ophiuchus's centre (March,
-        // one turn back) and April's centre — inside March; the last sign
-        // (Ophiuchus) opens at the bisector of February's and March's centres.
-        var bounds = [];
-        for(i = 0; i < 13; i++){
-          bounds.push(i === 0 ? (unw[12] - 360 + unw[0]) / 2 : (unw[i - 1] + unw[i]) / 2);
-        }
-        var endLast = (unw[12] + unw[0] + 360) / 2;
-        var part = ZODIAC.map(function(z, i){
-          var start = bounds[i], end = (i < 12) ? bounds[i + 1] : endLast;
-          return { idx:i, name:z.name, glyph:z.glyph, month:NAMES[ZODIAC_MONTH[i]],
-                   centre:unw[i], centreMod:((unw[i] % 360) + 360) % 360,
-                   start:start, end:end,
-                   startMod:((start % 360) + 360) % 360, endMod:((end % 360) + 360) % 360,
-                   width:end - start };
-        });
-        _zodPartCache[cyc.year] = part;
-        return part;
-      }
-      function zodiacFor(lam, cyc){
-        var part = zodiacPartition(cyc);
-        var base = part[0].start;
-        var Lu = ((lam % 360) + 360) % 360;
-        while(Lu < base) Lu += 360;
-        while(Lu >= base + 360) Lu -= 360;
-        var idx = 12, i;
-        for(i = 0; i < 13; i++){
-          if(Lu >= part[i].start && Lu < part[i].end){ idx = i; break; }
-        }
-        var e = part[idx];
-        return { idx:idx, name:e.name, glyph:e.glyph, month:e.month,
-                 start:e.startMod, end:e.endMod, centre:e.centreMod, width:e.width,
-                 degIn:Lu - e.start };
-      }
-      // Layer 2 — The 24 solar terms: 15° sectors of the same λ, same equinox anchor.
-      var TERMS = [
-        { lam:0,   hanzi:"春分", pinyin:"Chūnfēn",    en:"Spring Equinox" },
-        { lam:15,  hanzi:"清明", pinyin:"Qīngmíng",   en:"Pure Brightness" },
-        { lam:30,  hanzi:"谷雨", pinyin:"Gǔyǔ",       en:"Grain Rain" },
-        { lam:45,  hanzi:"立夏", pinyin:"Lìxià",      en:"Start of Summer" },
-        { lam:60,  hanzi:"小满", pinyin:"Xiǎomǎn",    en:"Grain Buds" },
-        { lam:75,  hanzi:"芒种", pinyin:"Mángzhòng",  en:"Grain in Ear" },
-        { lam:90,  hanzi:"夏至", pinyin:"Xiàzhì",     en:"Summer Solstice" },
-        { lam:105, hanzi:"小暑", pinyin:"Xiǎoshǔ",    en:"Minor Heat" },
-        { lam:120, hanzi:"大暑", pinyin:"Dàshǔ",      en:"Major Heat" },
-        { lam:135, hanzi:"立秋", pinyin:"Lìqiū",      en:"Start of Autumn" },
-        { lam:150, hanzi:"处暑", pinyin:"Chǔshǔ",     en:"End of Heat" },
-        { lam:165, hanzi:"白露", pinyin:"Báilù",      en:"White Dew" },
-        { lam:180, hanzi:"秋分", pinyin:"Qiūfēn",     en:"Autumn Equinox" },
-        { lam:195, hanzi:"寒露", pinyin:"Hánlù",      en:"Cold Dew" },
-        { lam:210, hanzi:"霜降", pinyin:"Shuāngjiàng", en:"Frost’s Descent" },
-        { lam:225, hanzi:"立冬", pinyin:"Lìdōng",     en:"Start of Winter" },
-        { lam:240, hanzi:"小雪", pinyin:"Xiǎoxuě",    en:"Minor Snow" },
-        { lam:255, hanzi:"大雪", pinyin:"Dàxuě",      en:"Major Snow" },
-        { lam:270, hanzi:"冬至", pinyin:"Dōngzhì",    en:"Winter Solstice" },
-        { lam:285, hanzi:"小寒", pinyin:"Xiǎohán",    en:"Minor Cold" },
-        { lam:300, hanzi:"大寒", pinyin:"Dàhán",      en:"Major Cold" },
-        { lam:315, hanzi:"立春", pinyin:"Lìchūn",     en:"Start of Spring" },
-        { lam:330, hanzi:"雨水", pinyin:"Yǔshuǐ",     en:"Rain Water" },
-        { lam:345, hanzi:"惊蛰", pinyin:"Jīngzhé",    en:"Awakening of Insects" }
-      ];
-      function termFor(lam){
-        var L = ((lam % 360) + 360) % 360;
-        var idx = Math.min(23, Math.floor(L / 15));
-        var t = TERMS[idx];
-        return { idx:idx, hanzi:t.hanzi, pinyin:t.pinyin, en:t.en, start:t.lam, degIn:L - t.lam };
-      }
-      // Layer 3 — The animal year: a year-count overlay turning at Chinese New Year.
-      var ANIMAL_HANZI = { Rat:"鼠", Ox:"牛", Tiger:"虎", Rabbit:"兔", Dragon:"龙", Snake:"蛇",
-                           Horse:"马", Goat:"羊", Monkey:"猴", Rooster:"鸡", Dog:"狗", Pig:"猪" };
-      var ELEMENT_HANZI = { Wood:"木", Fire:"火", Earth:"土", Metal:"金", Water:"水" };
-      // CNY table: [date key, animal, element] — the year begins on that date.
-      var CNY = [
-        ["2024-02-10","Dragon","Wood"], ["2025-01-29","Snake","Wood"],
-        ["2026-02-17","Horse","Fire"],  ["2027-02-06","Goat","Fire"],
-        ["2028-01-26","Monkey","Earth"],["2029-02-13","Rooster","Earth"],
-        ["2030-02-03","Dog","Metal"],   ["2031-01-23","Pig","Metal"]
-      ];
-      function animalFor(date){
-        var k = keyOf(date.getFullYear(), date.getMonth(), date.getDate());
-        var cur = { animal:"Rabbit", element:"Water", since:null, sinceLabel:"before Feb 10, 2024", next:CNY[0] };
-        for(var i=0;i<CNY.length;i++){
-          if(k >= CNY[i][0]){ cur = { animal:CNY[i][1], element:CNY[i][2], since:CNY[i][0], sinceLabel:CNY[i][0], next:(CNY[i+1] || null) }; }
-          else break;
-        }
-        cur.hanzi = ELEMENT_HANZI[cur.element] + ANIMAL_HANZI[cur.animal];
-        cur.label = "Year of the " + cur.element + " " + cur.animal;
-        return cur;
-      }
-      function fmtCnyDate(key){
-        var p = key.split("-");
-        var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        return M[+p[1]-1] + " " + (+p[2]) + ", " + p[0];
-      }
 
       // ---------- Longitude: the track carried around the planet ----------
       // Doctrine: no time zones — a continuous solar thermal lag field.
@@ -1060,403 +450,6 @@
                "</strong> vs the year’s average — one thermal minute takes " + minCivil.toFixed(1) + " civil seconds.";
       }
 
-      // ---------- The star chart: the sky around the watch (Archimedes Universal Clock, brick one) ----------
-      // Design-study sky model, naked-eye grade: a bright-star catalog (name, RA in
-      // hours, Dec in degrees, visual magnitude — J2000) and the standard stick
-      // figures. Positions are computed for the observer (latitude + the longitude
-      // above) at the live instant: local sidereal time from date/time + longitude,
-      // equatorial → horizontal, then a stereographic projection from the zenith —
-      // chart radius grows as altitude falls, and the outer edge is the horizon.
-      // Stars below the horizon are not drawn.
-      var HOME_LAT = 42.0; // Schoolcraft, Michigan ≈ 42.0° N
-      var currentLat = HOME_LAT;
-      var STARS = [
-        ["Dubhe",11.0621,61.751,1.79],["Merak",11.0307,56.382,1.95],["Phecda",11.8972,53.695,2.44],["Megrez",12.2571,57.033,3.31],["Alioth",12.9005,55.960,1.77],["Mizar",13.3988,54.925,2.27],["Alkaid",13.7923,49.313,1.86],
-        ["Polaris",2.5303,89.264,1.98],["Yildun",17.5369,86.586,4.36],["Epsilon UMi",17.6659,82.037,4.21],["Zeta UMi",15.7348,77.794,4.29],["Kochab",14.8451,74.156,2.08],["Pherkad",15.3455,71.834,3.05],
-        ["Caph",0.1530,59.149,2.27],["Schedar",0.6751,56.537,2.24],["Gamma Cassiopeiae",0.9451,60.717,2.47],["Ruchbah",1.4303,60.235,2.68],["Segin",1.9066,63.670,3.35],
-        ["Alderamin",21.3096,62.586,2.44],["Alfirk",21.4778,70.560,3.23],["Errai",23.6609,77.632,3.21],["Zeta Cephei",22.1824,58.201,3.35],["Delta Cephei",22.4869,58.415,3.75],
-        ["Eltanin",17.9434,51.489,2.23],["Rastaban",17.5072,52.301,2.79],["Aldhibah",17.1403,65.713,3.17],["Altais",19.2077,67.665,3.07],["Eta Draconis",16.3978,61.514,2.73],["Edasich",15.4154,58.966,3.29],["Thuban",14.0732,64.376,3.65],
-        ["Mirfak",3.4053,49.861,1.79],["Algol",3.1361,40.956,2.09],["Gamma Persei",3.0797,53.506,2.93],["Delta Persei",3.7152,47.788,3.01],["Epsilon Persei",3.9647,40.010,2.89],
-        ["Alpheratz",0.1398,29.091,2.06],["Delta Andromedae",0.6573,30.861,3.27],["Mirach",1.1622,35.620,2.05],["Almach",2.0654,42.330,2.26],
-        ["Markab",23.0793,15.205,2.48],["Scheat",23.0629,28.083,2.42],["Algenib",0.2203,15.183,2.83],["Matar",22.7164,30.224,2.94],["Baham",22.1772,6.197,2.94],["Homam",22.6898,10.830,3.41],["Enif",21.7364,9.875,2.38],
-        ["Capella",5.2782,45.998,0.08],["Menkalinan",5.9921,44.948,1.90],["Theta Aurigae",5.9954,37.213,2.65],["Hassaleh",4.9500,33.166,2.69],["Almaaz",5.0324,43.823,3.03],["Elnath",5.4382,28.608,1.65],
-        ["Aldebaran",4.5987,16.509,0.85],["Hyadum I",4.3298,15.628,3.65],["Ain",4.4860,19.181,3.53],["Lambda Tauri",4.0105,12.490,3.47],["Alcyone",3.7914,24.105,2.85],
-        ["Castor",7.5766,31.888,1.58],["Pollux",7.7553,28.026,1.14],["Mebsuta",6.7322,25.131,2.86],["Tejat",6.3827,22.514,2.86],["Wasat",7.3354,21.982,3.53],["Alhena",6.6285,16.394,1.92],
-        ["Meissa",5.5856,9.934,3.33],["Betelgeuse",5.9194,7.407,0.42],["Bellatrix",5.4189,6.350,1.64],["Alnitak",5.6793,-1.943,1.88],["Alnilam",5.6036,-1.202,1.69],["Mintaka",5.5334,-0.299,2.23],["Rigel",5.2423,-8.202,0.13],["Saiph",5.7959,-9.670,2.09],
-        ["Sirius",6.7522,-16.716,-1.46],["Mirzam",6.3783,-17.956,1.98],["Wezen",7.1399,-26.393,1.84],["Adhara",6.9771,-28.972,1.50],["Aludra",7.4016,-29.303,2.45],
-        ["Rasalas",9.8796,26.006,3.20],["Ras Elased",9.7613,23.774,2.98],["Algieba",10.3329,19.842,1.98],["Eta Leonis",10.1229,16.762,3.48],["Regulus",10.1395,11.967,1.35],["Zosma",11.2351,20.524,2.56],["Chertan",11.2370,15.430,3.32],["Denebola",11.8177,14.572,2.11],
-        ["Zavijava",11.8470,1.764,3.61],["Zaniah",12.3316,-0.666,3.89],["Porrima",12.6943,-1.450,2.74],["Auva",12.9266,-0.672,3.38],["Spica",13.4199,-11.161,0.97],["Vindemiatrix",13.0362,10.959,2.85],
-        ["Muphrid",13.9119,18.397,2.68],["Arcturus",14.2610,-19.182,-0.05],["Izar",14.7498,27.074,2.35],["Delta Bootis",15.2585,33.314,3.47],["Nekkar",15.0324,40.390,3.49],["Seginus",14.5385,38.303,2.90],
-        ["Theta CrB",15.5419,31.359,4.14],["Nusakan",15.4636,29.104,3.68],["Alphecca",15.5781,26.715,2.22],["Epsilon CrB",15.9571,26.877,4.15],["Delta CrB",15.8279,26.068,4.59],
-        ["Pi Scorpii",15.9802,-26.114,2.89],["Dschubba",16.0056,-22.621,2.29],["Acrab",16.0903,-19.805,2.62],["Sigma Scorpii",16.3532,-25.592,2.89],["Antares",16.4901,-26.432,0.96],["Wei",16.8361,-34.293,2.29],["Eta Scorpii",17.2025,-43.239,3.33],["Sargas",17.6219,-42.998,1.87],["Iota Scorpii",17.7939,-40.127,2.99],["Kappa Scorpii",17.7082,-39.022,2.39],["Shaula",17.5601,-37.104,1.63],["Lesath",17.5130,-37.296,2.69],
-        ["Alnasl",18.0931,-30.424,2.98],["Kaus Media",18.3492,-29.828,2.72],["Kaus Australis",18.4029,-34.384,1.85],["Kaus Borealis",18.4702,-25.421,2.82],["Nunki",18.9211,-26.297,2.02],["Ascella",19.0397,-29.880,2.60],["Albaldah",19.1572,-21.021,2.89],
-        ["Deneb",20.6905,45.280,1.25],["Sadr",20.3705,40.257,2.20],["Delta Cygni",19.7495,45.131,2.86],["Gienah Cygni",20.7702,33.971,2.48],["Albireo",19.5120,27.960,3.18],
-        ["Vega",18.6156,38.784,0.03],["Epsilon Lyrae",18.7438,39.605,3.24],["Zeta Lyrae",18.6107,37.605,4.34],["Sheliak",18.8347,33.363,3.52],["Sulafat",18.9824,32.689,3.25],["Delta Lyrae",19.5385,36.898,4.30],
-        ["Tarazed",19.7706,10.613,2.72],["Altair",19.8464,8.868,0.76],["Alshain",19.9219,6.407,3.71],["Zeta Aquilae",19.0904,13.864,2.99],["Delta Aquilae",19.4246,3.115,3.36],["Theta Aquilae",20.1881,-0.821,3.24],
-        ["Beta Piscium",23.0652,3.818,4.48],["Gamma Piscium",23.2839,3.284,3.70],["Iota Piscium",23.6668,5.625,4.13],["Omega Piscium",23.9926,6.864,3.92],["Alrescha",2.0340,2.761,3.82],["Eta Piscium",1.5253,15.345,3.62],
-        ["Hamal",2.1196,23.462,2.00],["Sheratan",1.9107,20.808,2.64],["Mesarthim",1.8929,19.294,3.86],
-        ["Iota Cancri",8.7767,28.761,4.03],["Asellus Borealis",8.7206,21.468,4.66],["Asellus Australis",8.7449,18.154,3.94],["Acubens",8.9769,11.857,4.26],["Al Tarf",8.3746,9.183,3.53],
-        ["Zubenelgenubi",14.8479,-16.041,2.75],["Sigma Librae",15.0682,-25.282,3.29],["Zubeneschamali",15.2834,-9.383,2.61],["Zubenelhakrabi",15.5872,-14.783,4.54],
-        ["Albali",20.8029,-9.492,3.78],["Sadalsuud",21.5263,-5.571,2.87],["Sadalmelik",22.0964,-0.319,2.95],["Sadachbia",22.3620,-1.387,3.84],["Eta Aquarii",22.4754,-0.117,4.04],["Skat",22.9064,-15.822,3.27],
-        ["Algedi",20.3029,-12.544,3.57],["Dabih",20.3517,-14.781,3.05],["Nashira",21.6721,-16.662,3.69],["Deneb Algedi",21.7837,-16.127,2.85],
-        ["Canopus",6.3992,-52.696,-0.74],["Rigel Kent",14.6599,-60.835,-0.27],["Hadar",14.0637,-60.373,0.61],["Acrux",12.4433,-63.099,0.76],["Mimosa",12.7953,-59.689,1.25],["Gacrux",12.5194,-57.113,1.63],
-        ["Procyon",7.6550,5.225,0.34],["Fomalhaut",22.9608,-29.622,1.16],["Diphda",0.7265,-17.987,2.04],["Miaplacidus",9.2200,-69.717,1.69],["Avior",8.3752,-59.509,1.86]
-      ];
-      var STAR_BY_NAME = {};
-      STARS.forEach(function(s){ if(!STAR_BY_NAME[s[0]]) STAR_BY_NAME[s[0]] = { name:s[0], raH:s[1], dec:s[2], mag:s[3] }; });
-      var FIGURES = [
-        { n:"Ursa Major", a:"Alioth", l:[["Dubhe","Merak"],["Merak","Phecda"],["Phecda","Megrez"],["Megrez","Dubhe"],["Megrez","Alioth"],["Alioth","Mizar"],["Mizar","Alkaid"]] },
-        { n:"Ursa Minor", a:"Kochab", l:[["Polaris","Yildun"],["Yildun","Epsilon UMi"],["Epsilon UMi","Zeta UMi"],["Zeta UMi","Pherkad"],["Pherkad","Kochab"],["Kochab","Zeta UMi"]] },
-        { n:"Cassiopeia", a:"Gamma Cassiopeiae", l:[["Caph","Schedar"],["Schedar","Gamma Cassiopeiae"],["Gamma Cassiopeiae","Ruchbah"],["Ruchbah","Segin"]] },
-        { n:"Cepheus", a:"Alderamin", l:[["Alderamin","Zeta Cephei"],["Zeta Cephei","Alfirk"],["Alfirk","Errai"],["Errai","Zeta Cephei"],["Zeta Cephei","Delta Cephei"]] },
-        { n:"Draco", a:"Edasich", l:[["Eltanin","Rastaban"],["Rastaban","Aldhibah"],["Aldhibah","Altais"],["Altais","Eta Draconis"],["Eta Draconis","Edasich"],["Edasich","Thuban"]] },
-        { n:"Perseus", a:"Mirfak", l:[["Gamma Persei","Mirfak"],["Mirfak","Delta Persei"],["Delta Persei","Epsilon Persei"],["Gamma Persei","Algol"]] },
-        { n:"Andromeda", a:"Mirach", l:[["Alpheratz","Delta Andromedae"],["Delta Andromedae","Mirach"],["Mirach","Almach"]] },
-        { n:"Pegasus", a:"Markab", l:[["Markab","Scheat"],["Scheat","Alpheratz"],["Alpheratz","Algenib"],["Algenib","Markab"],["Scheat","Matar"],["Markab","Baham"],["Baham","Homam"],["Homam","Enif"]] },
-        { n:"Auriga", a:"Capella", l:[["Capella","Menkalinan"],["Menkalinan","Theta Aurigae"],["Theta Aurigae","Elnath"],["Elnath","Hassaleh"],["Hassaleh","Almaaz"],["Almaaz","Capella"]] },
-        { n:"Taurus", a:"Aldebaran", l:[["Lambda Tauri","Aldebaran"],["Aldebaran","Hyadum I"],["Hyadum I","Ain"],["Ain","Alcyone"],["Aldebaran","Elnath"]] },
-        { n:"Gemini", a:"Pollux", l:[["Castor","Mebsuta"],["Mebsuta","Tejat"],["Pollux","Wasat"],["Wasat","Alhena"]] },
-        { n:"Orion", a:"Alnilam", l:[["Betelgeuse","Meissa"],["Meissa","Bellatrix"],["Betelgeuse","Alnitak"],["Bellatrix","Mintaka"],["Alnitak","Alnilam"],["Alnilam","Mintaka"],["Alnitak","Saiph"],["Mintaka","Rigel"],["Saiph","Rigel"]] },
-        { n:"Canis Major", a:"Sirius", l:[["Sirius","Mirzam"],["Sirius","Wezen"],["Wezen","Adhara"],["Wezen","Aludra"]] },
-        { n:"Leo", a:"Regulus", l:[["Rasalas","Ras Elased"],["Ras Elased","Algieba"],["Algieba","Eta Leonis"],["Eta Leonis","Regulus"],["Algieba","Zosma"],["Zosma","Denebola"],["Denebola","Chertan"],["Chertan","Zosma"]] },
-        { n:"Virgo", a:"Spica", l:[["Zavijava","Zaniah"],["Zaniah","Porrima"],["Porrima","Spica"],["Porrima","Auva"],["Auva","Vindemiatrix"]] },
-        { n:"Boötes", a:"Arcturus", l:[["Arcturus","Muphrid"],["Arcturus","Izar"],["Izar","Delta Bootis"],["Delta Bootis","Nekkar"],["Nekkar","Seginus"],["Seginus","Izar"]] },
-        { n:"Corona Borealis", a:"Alphecca", l:[["Theta CrB","Nusakan"],["Nusakan","Alphecca"],["Alphecca","Epsilon CrB"],["Epsilon CrB","Delta CrB"]] },
-        { n:"Scorpius", a:"Antares", l:[["Acrab","Dschubba"],["Dschubba","Pi Scorpii"],["Pi Scorpii","Sigma Scorpii"],["Sigma Scorpii","Antares"],["Antares","Wei"],["Wei","Eta Scorpii"],["Eta Scorpii","Sargas"],["Sargas","Iota Scorpii"],["Iota Scorpii","Kappa Scorpii"],["Kappa Scorpii","Shaula"],["Shaula","Lesath"]] },
-        { n:"Sagittarius", a:"Kaus Media", l:[["Kaus Australis","Kaus Media"],["Kaus Media","Kaus Borealis"],["Kaus Borealis","Albaldah"],["Albaldah","Ascella"],["Ascella","Kaus Australis"],["Kaus Borealis","Nunki"],["Nunki","Ascella"],["Kaus Media","Alnasl"]] },
-        { n:"Cygnus", a:"Sadr", l:[["Deneb","Sadr"],["Sadr","Albireo"],["Sadr","Gienah Cygni"],["Sadr","Delta Cygni"]] },
-        { n:"Lyra", a:"Vega", l:[["Vega","Epsilon Lyrae"],["Vega","Zeta Lyrae"],["Zeta Lyrae","Sheliak"],["Sheliak","Sulafat"],["Sulafat","Delta Lyrae"],["Delta Lyrae","Zeta Lyrae"]] },
-        { n:"Aquila", a:"Altair", l:[["Tarazed","Altair"],["Altair","Alshain"],["Altair","Zeta Aquilae"],["Zeta Aquilae","Delta Aquilae"],["Delta Aquilae","Theta Aquilae"]] },
-        { n:"Pisces", a:"Gamma Piscium", l:[["Beta Piscium","Gamma Piscium"],["Gamma Piscium","Iota Piscium"],["Iota Piscium","Omega Piscium"],["Omega Piscium","Alrescha"],["Alrescha","Eta Piscium"]] },
-        { n:"Aries", a:"Hamal", l:[["Mesarthim","Sheratan"],["Sheratan","Hamal"]] },
-        { n:"Cancer", a:"Asellus Australis", l:[["Asellus Australis","Asellus Borealis"],["Asellus Borealis","Iota Cancri"],["Asellus Australis","Acubens"],["Asellus Australis","Al Tarf"]] },
-        { n:"Libra", a:"Zubeneschamali", l:[["Zubeneschamali","Zubenelgenubi"],["Zubenelgenubi","Sigma Librae"],["Zubeneschamali","Zubenelhakrabi"]] },
-        { n:"Aquarius", a:"Sadalmelik", l:[["Albali","Sadalsuud"],["Sadalsuud","Sadalmelik"],["Sadalmelik","Sadachbia"],["Sadachbia","Eta Aquarii"],["Sadalmelik","Skat"]] },
-        { n:"Capricornus", a:"Dabih", l:[["Algedi","Dabih"],["Dabih","Nashira"],["Nashira","Deneb Algedi"]] }
-      ];
-      function fmtLat(lat){
-        if(Math.abs(lat) < 0.05) return "0.0° — the equator";
-        return Math.abs(lat).toFixed(1) + "° " + (lat < 0 ? "S" : "N");
-      }
-      // Local sidereal time (degrees) from the instant and longitude.
-      function lstDeg(date, lon){
-        var jd = date.getTime() / 86400000 + 2440587.5;
-        var gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0);
-        return ((gmst + lon) % 360 + 360) % 360;
-      }
-      // Equatorial → horizontal for one catalog star at an instant.
-      function starAltAz(star, date, lat, lon){
-        var lst = lstDeg(date, lon);
-        var ha = ((lst - star.raH * 15 + 540) % 360) - 180;
-        var decR = star.dec * Math.PI/180, latR = lat * Math.PI/180, haR = ha * Math.PI/180;
-        var altR = Math.asin(Math.sin(decR) * Math.sin(latR) + Math.cos(decR) * Math.cos(latR) * Math.cos(haR));
-        var azR = Math.atan2(Math.sin(haR), Math.cos(haR) * Math.sin(latR) - Math.tan(decR) * Math.cos(latR)) + Math.PI;
-        return { alt: altR * 180/Math.PI, az: ((azR * 180/Math.PI) % 360 + 360) % 360, ha: ha, lst: lst };
-      }
-      function catalogSep(n1, n2){
-        var a = STAR_BY_NAME[n1], b = STAR_BY_NAME[n2];
-        var d1 = a.dec * Math.PI/180, d2 = b.dec * Math.PI/180, dra = (a.raH - b.raH) * 15 * Math.PI/180;
-        return Math.acos(Math.min(1, Math.max(-1, Math.sin(d1) * Math.sin(d2) + Math.cos(d1) * Math.cos(d2) * Math.cos(dra)))) * 180/Math.PI;
-      }
-
-      // ---------- Brick two & three: Moon orbit, tide line, ecliptic, Sun, planets, quasar frame ----------
-      // All positions are computed for the page's observer (currentLat / currentLon)
-      // at the live instant — the Archimedes axiom: local to the observer, at
-      // stated design-study sky-model grade.
-      var OBL_RAD = 23.439 * Math.PI/180; // obliquity of the ecliptic
-      function altAzEq(raH, dec, date, lat, lon){
-        var lst = lstDeg(date, lon);
-        var ha = ((lst - raH * 15 + 540) % 360) - 180;
-        var decR = dec * Math.PI/180, latR = lat * Math.PI/180, haR = ha * Math.PI/180;
-        var altR = Math.asin(Math.sin(decR) * Math.sin(latR) + Math.cos(decR) * Math.cos(latR) * Math.cos(haR));
-        var azR = Math.atan2(Math.sin(haR), Math.cos(haR) * Math.sin(latR) - Math.tan(decR) * Math.cos(latR)) + Math.PI;
-        return { alt: altR * 180/Math.PI, az: ((azR * 180/Math.PI) % 360 + 360) % 360, ha: ha, lst: lst };
-      }
-      function eclToEq(lamDeg, betaDeg){
-        var lam = lamDeg * Math.PI/180, bet = (betaDeg || 0) * Math.PI/180;
-        var ra = Math.atan2(Math.cos(OBL_RAD) * Math.sin(lam) * Math.cos(bet) - Math.sin(OBL_RAD) * Math.sin(bet), Math.cos(lam) * Math.cos(bet));
-        var dec = Math.asin(Math.sin(bet) * Math.cos(OBL_RAD) + Math.cos(bet) * Math.sin(OBL_RAD) * Math.sin(lam));
-        return { raH: ((ra * 180/Math.PI / 15) % 24 + 24) % 24, dec: dec * 180/Math.PI };
-      }
-      // The Moon: geocentric ecliptic longitude advanced from the pinned anchor
-      // new moon (Feb 17, 2026, 12:00 UTC — at the anchor the Moon stands at the
-      // Sun's longitude) at the sidereal orbital period 27.321661 days.
-      // Ecliptic latitude taken as 0° at this grade.
-      var MOON_SIDEREAL = 27.321661;
-      function moonLonDeg(date){
-        var anchorLam = solarLon(new Date(NM_ANCHOR));
-        var days = (date.getTime() - NM_ANCHOR) / DAYMS;
-        return ((anchorLam + days * 360 / MOON_SIDEREAL) % 360 + 360) % 360;
-      }
-      function moonState(date, lat, lon){
-        if(lat === undefined) lat = currentLat;
-        if(lon === undefined) lon = currentLon;
-        var lam = moonLonDeg(date), eq = eclToEq(lam, 0), aa = altAzEq(eq.raH, eq.dec, date, lat, lon);
-        var sunLam = solarLon(date);
-        return { lam: lam, sunLam: sunLam, elong: ((lam - sunLam) % 360 + 360) % 360,
-                 raH: eq.raH, dec: eq.dec, alt: aa.alt, az: aa.az, pageAngle: aa.az };
-      }
-      function sunState(date, lat, lon){
-        if(lat === undefined) lat = currentLat;
-        if(lon === undefined) lon = currentLon;
-        var lam = solarLon(date), eq = eclToEq(lam, 0), aa = altAzEq(eq.raH, eq.dec, date, lat, lon);
-        return { lam: lam, raH: eq.raH, dec: eq.dec, alt: aa.alt, az: aa.az };
-      }
-      // The equilibrium tide: r(θ) = R·(1 + a·cos 2(θ − θ_axis)) in sky-disc
-      // coordinates (R = TIDE_R about the dial centre). Amplitude carries the
-      // solar tide: a = A0·(1 + 0.46·cos 2E), E = Moon–Sun elongation — maxima
-      // at new and full (springs, factor 1.46), minima at the quarters (neaps,
-      // factor 0.54). Lag parameter 0° — pure theory.
-      var TIDE_R = 282, TIDE_A0 = 0.038, SOLAR_TIDE = 0.46;
-      function tideAmp(elongDeg){ return TIDE_A0 * (1 + SOLAR_TIDE * Math.cos(2 * elongDeg * Math.PI/180)); }
-      function tideRadius(thetaDeg, axisDeg, amp){ return TIDE_R * (1 + amp * Math.cos(2 * (thetaDeg - axisDeg) * Math.PI/180)); }
-      // The quasar frame: classic fixed frame sources (J2000 catalog positions).
-      var QUASARS = [
-        { name:"3C 273", raH:12.4852, dec:2.052 },
-        { name:"3C 48",  raH:1.6281,  dec:33.159 },
-        { name:"3C 147", raH:5.7100,  dec:49.846 },
-        { name:"3C 196", raH:8.2267,  dec:48.217 },
-        { name:"3C 286", raH:13.5189, dec:30.509 },
-        { name:"3C 295", raH:14.1890, dec:52.202 }
-      ];
-      // The five naked-eye planets: JPL approximate Keplerian elements (Table 1,
-      // valid 1800–2050) — a, e, I, L, ϖ, Ω and their rates per Julian century.
-      var PLANETS = [
-        { name:"Mercury", glyph:"☿", color:"#cfd6dd", el:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593], rt:[0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081] },
-        { name:"Venus",   glyph:"♀", color:"#ffe9a8", el:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255], rt:[0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418] },
-        { name:"Mars",    glyph:"♂", color:"#ff9a6a", el:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891], rt:[0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343] },
-        { name:"Jupiter", glyph:"♃", color:"#f0d0a0", el:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909], rt:[-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106] },
-        { name:"Saturn",  glyph:"♄", color:"#e8d9a0", el:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448], rt:[-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794] }
-      ];
-      var EARTH_EL = { el:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0], rt:[0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0] };
-      function keplerHelio(el, rt, T){
-        var a = el[0] + rt[0] * T, e = el[1] + rt[1] * T, I = (el[2] + rt[2] * T) * Math.PI/180,
-            L = el[3] + rt[3] * T, p = el[4] + rt[4] * T, Om = (el[5] + rt[5] * T) * Math.PI/180;
-        var M = ((L - p) % 360 + 360) % 360 * Math.PI/180, w = (p * Math.PI/180) - Om;
-        var E = M, i;
-        for(i = 0; i < 8; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-        var xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
-        var cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(Om), sO = Math.sin(Om), cI = Math.cos(I), sI = Math.sin(I);
-        return {
-          x: (cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
-          y: (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp,
-          z: (sw * sI) * xp + (cw * sI) * yp
-        };
-      }
-      function planetState(name, date, lat, lon){
-        if(lat === undefined) lat = currentLat;
-        if(lon === undefined) lon = currentLon;
-        var pl = null, i;
-        for(i = 0; i < PLANETS.length; i++) if(PLANETS[i].name === name) pl = PLANETS[i];
-        if(!pl) return null;
-        var jd = date.getTime() / 86400000 + 2440587.5;
-        var T = (jd - 2451545.0) / 36525;
-        var hp = keplerHelio(pl.el, pl.rt, T), he = keplerHelio(EARTH_EL.el, EARTH_EL.rt, T);
-        var x = hp.x - he.x, y = hp.y - he.y, z = hp.z - he.z;
-        var yq = y * Math.cos(OBL_RAD) - z * Math.sin(OBL_RAD), zq = y * Math.sin(OBL_RAD) + z * Math.cos(OBL_RAD);
-        var raH = ((Math.atan2(yq, x) * 180/Math.PI / 15) % 24 + 24) % 24;
-        var dec = Math.atan2(zq, Math.sqrt(x * x + yq * yq)) * 180/Math.PI;
-        var aa = altAzEq(raH, dec, date, lat, lon);
-        return { name: pl.name, glyph: pl.glyph, raH: raH, dec: dec, alt: aa.alt, az: aa.az,
-                 distAU: Math.sqrt(x * x + y * y + z * z), visible: aa.alt >= 0 };
-      }
-      var lastSkyKey = "";
-      function renderSky(eff){
-        var svg = document.getElementById("skySvg");
-        if(!svg) return;
-        var C = 400, RH = 392, DIALR = 256; // sky coords: horizon radius, dial radius (dial is 64% of the stage)
-        var pos = {}, visible = 0, i, st, aa;
-        for(i = 0; i < STARS.length; i++){
-          st = STAR_BY_NAME[STARS[i][0]];
-          aa = starAltAz(st, eff, currentLat, currentLon);
-          if(aa.alt < 0){ pos[st.name] = null; continue; }
-          var rr = RH * Math.tan((90 - aa.alt) * Math.PI/360);
-          var aR = aa.az * Math.PI/180;
-          pos[st.name] = { x: C + rr * Math.sin(aR), y: C - rr * Math.cos(aR), r: rr, alt: aa.alt, az: aa.az, mag: st.mag };
-          visible++;
-        }
-        var s = "";
-        s += '<circle cx="400" cy="400" r="398" fill="#070b14"/>';
-        s += '<circle cx="400" cy="400" r="'+RH+'" fill="#0a1120" stroke="#3d5a86" stroke-width="1.6"/>';
-        [60, 30].forEach(function(alt){
-          var cr = RH * Math.tan((90 - alt) * Math.PI/360);
-          s += '<circle cx="400" cy="400" r="'+cr.toFixed(1)+'" fill="none" stroke="#2a3c5c" stroke-width="0.8" stroke-dasharray="3 5"/>';
-          s += '<text x="'+(C + 4)+'" y="'+(C - cr - 3).toFixed(1)+'" font-size="10" fill="#5f7ba6">'+alt+'°</text>';
-        });
-        s += '<text x="400" y="24" font-size="17" font-weight="800" fill="#cfe0f5" text-anchor="middle">N</text>';
-        s += '<text x="400" y="788" font-size="17" font-weight="800" fill="#cfe0f5" text-anchor="middle">S</text>';
-        s += '<text x="782" y="406" font-size="17" font-weight="800" fill="#cfe0f5" text-anchor="middle">E</text>';
-        s += '<text x="18" y="406" font-size="17" font-weight="800" fill="#cfe0f5" text-anchor="middle">W</text>';
-        s += '<text x="400" y="52" font-size="9.5" letter-spacing="2" fill="#5f7ba6" text-anchor="middle">HORIZON</text>';
-        // stick figures first (under the stars)
-        FIGURES.forEach(function(f){
-          f.l.forEach(function(pair){
-            var p1 = pos[pair[0]], p2 = pos[pair[1]];
-            if(p1 && p2) s += '<line x1="'+p1.x.toFixed(1)+'" y1="'+p1.y.toFixed(1)+'" x2="'+p2.x.toFixed(1)+'" y2="'+p2.y.toFixed(1)+'" stroke="#4d6ea3" stroke-width="1" opacity="0.55"/>';
-          });
-        });
-        // stars — dot size and brightness by magnitude
-        for(i = 0; i < STARS.length; i++){
-          var p = pos[STARS[i][0]];
-          if(!p) continue;
-          var rad = Math.max(0.9, Math.min(4.4, 3.6 - 0.72 * p.mag));
-          var op = Math.max(0.35, Math.min(1, 1.12 - 0.16 * p.mag));
-          s += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="#eaf2ff" opacity="'+op.toFixed(2)+'"/>';
-          if(p.mag < 1.15 && p.r > DIALR + 16)
-            s += '<text x="'+(p.x + 6).toFixed(1)+'" y="'+(p.y - 5).toFixed(1)+'" font-size="10.5" fill="#b9cfe9">'+STARS[i][0]+'</text>';
-        }
-        // constellation labels at each figure's visible centroid, clear of the dial
-        FIGURES.forEach(function(f){
-          var names = {}, cx = 0, cy = 0, n = 0;
-          f.l.forEach(function(pair){ names[pair[0]] = 1; names[pair[1]] = 1; });
-          Object.keys(names).forEach(function(nm){ var p = pos[nm]; if(p){ cx += p.x; cy += p.y; n++; } });
-          if(n < 3) return;
-          cx /= n; cy /= n;
-          var dc = Math.sqrt((cx - C) * (cx - C) + (cy - C) * (cy - C));
-          if(dc < DIALR + 20 || dc > RH - 16) return;
-          s += '<text x="'+cx.toFixed(1)+'" y="'+cy.toFixed(1)+'" font-size="11" font-weight="600" letter-spacing="1.2" fill="#8fb0dd" text-anchor="middle">'+f.n.toUpperCase()+'</text>';
-        });
-        // ---- Bricks two & three, drawn in the sky disc's own transform ----
-        function projAA(alt, az){
-          var rr = RH * Math.tan((90 - alt) * Math.PI/360), aR = az * Math.PI/180;
-          return { x: C + rr * Math.sin(aR), y: C - rr * Math.cos(aR), r: rr };
-        }
-        function rimAA(az){
-          var aR = az * Math.PI/180;
-          return { x: C + (RH - 5) * Math.sin(aR), y: C - (RH - 5) * Math.cos(aR) };
-        }
-        // The ecliptic — a fine gold curve, the sun-road through the real sky.
-        var ecS = "", prevEc = null, li2, lamE, eqE, aaE, ppE;
-        for(li2 = 0; li2 <= 360; li2 += 3){
-          eqE = eclToEq(li2, 0);
-          aaE = altAzEq(eqE.raH, eqE.dec, eff, currentLat, currentLon);
-          if(aaE.alt > 0){ ppE = projAA(aaE.alt, aaE.az); if(prevEc) ecS += '<line x1="'+prevEc.x.toFixed(1)+'" y1="'+prevEc.y.toFixed(1)+'" x2="'+ppE.x.toFixed(1)+'" y2="'+ppE.y.toFixed(1)+'" stroke="#d9a441" stroke-width="1.3" opacity="0.75"/>'; prevEc = ppE; }
-          else prevEc = null;
-        }
-        s += ecS;
-        s += '<text x="'+(C + 6)+'" y="'+(C - RH * Math.tan(45 * Math.PI/360) - 6).toFixed(1)+'" font-size="9" letter-spacing="1.6" fill="#c9a24d">ECLIPTIC</text>';
-        // The quasar frame — crosshair markers riding the celestial sphere.
-        QUASARS.forEach(function(q){
-          var aa = altAzEq(q.raH, q.dec, eff, currentLat, currentLon);
-          if(aa.alt < 0) return;
-          var p = projAA(aa.alt, aa.az);
-          if(p.r < DIALR + 10) return;
-          var anch = p.x > 620 ? "end" : "start", xo = p.x > 620 ? -11 : 11;
-          s += '<g stroke="#e879c6" stroke-width="1.2" opacity="0.9"><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5.5" fill="none"/>'+
-               '<line x1="'+(p.x - 10).toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+(p.x - 7.5).toFixed(1)+'" y2="'+p.y.toFixed(1)+'"/><line x1="'+(p.x + 7.5).toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+(p.x + 10).toFixed(1)+'" y2="'+p.y.toFixed(1)+'"/>'+
-               '<line x1="'+p.x.toFixed(1)+'" y1="'+(p.y - 10).toFixed(1)+'" x2="'+p.x.toFixed(1)+'" y2="'+(p.y - 7.5).toFixed(1)+'"/><line x1="'+p.x.toFixed(1)+'" y1="'+(p.y + 7.5).toFixed(1)+'" x2="'+p.x.toFixed(1)+'" y2="'+(p.y + 10).toFixed(1)+'"/></g>';
-          s += '<text x="'+(p.x + xo).toFixed(1)+'" y="'+(p.y - 7).toFixed(1)+'" font-size="'+(q.name === "3C 273" ? "10.5" : "9")+'" font-weight="'+(q.name === "3C 273" ? "700" : "500")+'" fill="#f0a8dd" text-anchor="'+anch+'">'+q.name+'</text>';
-        });
-        // The five naked-eye planets — dimmed at the rim when below the horizon.
-        PLANETS.forEach(function(pl){
-          var ps = planetState(pl.name, eff, currentLat, currentLon);
-          if(ps.alt >= 0){
-            var p = projAA(ps.alt, ps.az);
-            if(p.r < DIALR + 12) return;
-            var anch = p.x > 610 ? "end" : "start", xo = p.x > 610 ? -9 : 9;
-            s += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5.2" fill="'+pl.color+'" stroke="#0a1120" stroke-width="1"/>';
-            s += '<text x="'+(p.x + xo).toFixed(1)+'" y="'+(p.y + 3.5).toFixed(1)+'" font-size="10.5" fill="#e8eef7" text-anchor="'+anch+'">'+pl.glyph + " " + pl.name+'</text>';
-          } else {
-            var rp = rimAA(ps.az);
-            s += '<text x="'+rp.x.toFixed(1)+'" y="'+(rp.y + 4).toFixed(1)+'" font-size="12" fill="'+pl.color+'" opacity="0.45" text-anchor="middle">'+pl.glyph+'</text>';
-          }
-        });
-        // The Sun — on the ecliptic at the dial's own λ; dimmed at the rim at night.
-        var sun = sunState(eff, currentLat, currentLon);
-        if(sun.alt >= 0){
-          var sp2 = projAA(sun.alt, sun.az);
-          if(sp2.r > DIALR + 14){
-            var anchS = sp2.x > 600 ? "end" : "start", xoS = sp2.x > 600 ? -17 : 17;
-            var rays = "", rk;
-            for(rk = 0; rk < 8; rk++){
-              var ra2 = rk * Math.PI/4;
-              rays += '<line x1="'+(sp2.x + 15 * Math.sin(ra2)).toFixed(1)+'" y1="'+(sp2.y - 15 * Math.cos(ra2)).toFixed(1)+'" x2="'+(sp2.x + 19 * Math.sin(ra2)).toFixed(1)+'" y2="'+(sp2.y - 19 * Math.cos(ra2)).toFixed(1)+'"/>';
-            }
-            s += '<g stroke="#d9a441" stroke-width="1.6">'+rays+'</g><circle cx="'+sp2.x.toFixed(1)+'" cy="'+sp2.y.toFixed(1)+'" r="11" fill="#ffd76a" stroke="#d9a441" stroke-width="1.4"/>';
-            s += '<text x="'+(sp2.x + xoS).toFixed(1)+'" y="'+(sp2.y + 3.5).toFixed(1)+'" font-size="10.5" font-weight="700" fill="#ffd76a" text-anchor="'+anchS+'">SUN</text>';
-          }
-        } else {
-          var srp = rimAA(sun.az), sazR = sun.az * Math.PI/180;
-          s += '<circle cx="'+srp.x.toFixed(1)+'" cy="'+srp.y.toFixed(1)+'" r="8" fill="#ffd76a" opacity="0.4"/>';
-          s += '<text x="'+(srp.x - 20 * Math.sin(sazR)).toFixed(1)+'" y="'+(srp.y + 20 * Math.cos(sazR) + 3).toFixed(1)+'" font-size="9.5" font-weight="700" fill="#ffd76a" opacity="0.55" text-anchor="middle">SUN ↓</text>';
-        }
-        // The Earth ring — blue/green, framing the dial as the Earth.
-        s += '<circle cx="400" cy="400" r="268" fill="none" stroke="#1e88d8" stroke-width="6" opacity="0.95"/>';
-        s += '<circle cx="400" cy="400" r="259" fill="none" stroke="#12a37c" stroke-width="10" opacity="0.95"/>';
-        // The Moon on its orbit, and the tide line locked to it.
-        var moon = moonState(eff, currentLat, currentLon);
-        var lunNow = lunarFor(eff);
-        var amp = tideAmp(moon.elong);
-        var axisA = moon.az; // the tide axis IS the Moon marker's page angle
-        var aRad = axisA * Math.PI/180;
-        var mx = C + 330 * Math.sin(aRad), my = C - 330 * Math.cos(aRad);
-        s += '<circle cx="400" cy="400" r="330" fill="none" stroke="#546a8a" stroke-width="9" opacity="0.30"/>';
-        s += '<circle cx="400" cy="400" r="330" fill="none" stroke="#7d94b5" stroke-width="0.8" opacity="0.5"/>';
-        // pull axis: from the Moon marker, through the Earth, to the antipodal bulge
-        s += '<line x1="'+mx.toFixed(1)+'" y1="'+my.toFixed(1)+'" x2="'+(C - 296 * Math.sin(aRad)).toFixed(1)+'" y2="'+(C + 296 * Math.cos(aRad)).toFixed(1)+'" stroke="#7cc4ff" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.55"/>';
-        // the fitted tide curve, sampled from the same tideRadius the engine reports
-        var tideD = "", th2;
-        for(th2 = 0; th2 <= 360; th2 += 4){
-          var rr2 = tideRadius(th2, axisA, amp), tr2 = th2 * Math.PI/180;
-          tideD += (th2 === 0 ? "M" : "L") + (C + rr2 * Math.sin(tr2)).toFixed(1) + " " + (C - rr2 * Math.cos(tr2)).toFixed(1) + " ";
-        }
-        s += '<path d="'+tideD+'Z" fill="#2f7bff" fill-opacity="0.10" stroke="#3b9dff" stroke-width="2.6"/>';
-        // the Moon marker — disc shading follows the phase, as on the dial
-        var phaseDegNow = lunNow.phaseFrac * 360;
-        var moonOp = moon.alt < 0 ? ' opacity="0.45"' : '';
-        s += '<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+')"'+moonOp+'>'+
-             '<circle r="14.5" fill="#0b1220" stroke="#9db8dd" stroke-width="1.1"/>'+
-             '<circle r="11" fill="#141c2a"/>'+
-             '<path d="'+moonLitPath(0, 0, 11, phaseDegNow)+'" fill="#f2f6ff"/></g>';
-        var anchM = mx > 600 ? "end" : "start", xoM = mx > 600 ? -19 : 19;
-        s += '<text x="'+(mx + xoM).toFixed(1)+'" y="'+(my + 3.5).toFixed(1)+'" font-size="10.5" font-weight="700" fill="#cfe2ff" text-anchor="'+anchM+'"'+moonOp+'>MOON</text>';
-        svg.innerHTML = s;
-        // panel + readings
-        var lst = lstDeg(eff, currentLon);
-        var lstH = lst / 15, lh = Math.floor(lstH), lm = Math.floor((lstH - lh) * 60), ls = Math.floor((((lstH - lh) * 60) - lm) * 60);
-        var lstStr = pad2(lh) + ":" + pad2(lm) + ":" + pad2(ls);
-        var home = Math.abs(currentLat - HOME_LAT) < 0.05 && Math.abs(currentLon - HOME_LON) < 0.05;
-        var place = home ? "SCHOOLCRAFT" : (fmtLat(currentLat) + ", " + fmtLon(currentLon)).toUpperCase();
-        var tEl = document.getElementById("skyTitle");
-        if(tEl) tEl.textContent = "THE SKY OVER " + place + " — STAR CHART";
-        var pol = starAltAz(STAR_BY_NAME["Polaris"], eff, currentLat, currentLon);
-        var lvEl = document.getElementById("skyLive");
-        if(lvEl) lvEl.textContent = "Local sidereal time " + lstStr + " · " + visible + " of " + STARS.length + " catalog stars above the horizon · Polaris at altitude " + pol.alt.toFixed(1) + "°, azimuth " + pol.az.toFixed(1) + "°";
-        var tdEl = document.getElementById("tideLive");
-        if(tdEl){
-          var ms2 = moonState(eff, currentLat, currentLon), sn2 = sunState(eff, currentLat, currentLon), am2 = tideAmp(ms2.elong);
-          var regime = (am2 / TIDE_A0) > 1.23 ? "springs — near the swell" : (am2 / TIDE_A0) < 0.77 ? "neaps — near the slack" : "between springs and neaps";
-          tdEl.textContent = "Moon at altitude " + ms2.alt.toFixed(1) + "°, azimuth " + ms2.az.toFixed(1) + "° · Moon–Sun elongation " + ms2.elong.toFixed(1) + "° · tide amplitude a = " + am2.toFixed(3) + " (" + regime + ") · Sun at altitude " + sn2.alt.toFixed(1) + "°" + (sn2.alt < 0 ? " — below the horizon" : "");
-        }
-        var dLat = document.getElementById("dLat"), dLatSub = document.getElementById("dLatSub"),
-            dLst = document.getElementById("dLst"), dLstSub = document.getElementById("dLstSub");
-        if(dLat){ dLat.textContent = fmtLat(currentLat); dLatSub.textContent = home ? "home — Schoolcraft, Michigan" : "the observer the star chart is drawn for"; }
-        if(dLst){ dLst.textContent = lstStr; dLstSub.textContent = "the sky turns at the sidereal rate — 360.9856° per day · Polaris alt " + pol.alt.toFixed(1) + "° ≈ latitude"; }
-      }
-
-      // ---------- THERMAL ring rotation (Zero's ruling, 2026-11-13) ----------
-      // Rotate ONLY the THERMAL (month) ring — and with it the teal MONTH dot,
-      // which reads on it — so April 1's own graduation lands exactly on the
-      // April 1 seam line. The signed offset
-      // is the seam angle minus the ring's April-1 angle at day-start:
-      //   seam angle = λ at April 1's canonical noon (current cycle) = 11.7755°
-      //   April-1 (March 12.2) day-start angle on the unrotated ring = 11.8681°
-      //   THERMAL_ROT = 11.7755 − 11.8681 = −0.0927°
-      // It is derived from the engine itself, for the cycle in view at load, so
-      // it is exactly seamFor().seamAngle − monthFor(April 1).angleStart.
-      // Readings are untouched: the dot turns with its ring, so every
-      // module.week.day address reads exactly as renumbered (April 1 = March 12.2;
-      // Nov 13 = October 7.3, day 5). No other ring, hand, marker or text
-      // moves.
-      var THERMAL_ROT = (function(){
-        var cyR = cycleYearOf(new Date());
-        var cycR = buildCycle(cyR);
-        var thR = thetaAt(new Date(cyR, 3, 1, 12, 0, 0));
-        var aR = addressFromTheta(thR.thetaAddr);
-        var startR = ((aR.module + ((aR.week - 1) + (aR.day - 1) / 7) / 4) / 13) * 360;
-        return cycR.seamAngle - startR;
-      })();
-
       // ---------- Face rendering ----------
       var SVGNS = "http://www.w3.org/2000/svg";
       var ringG = document.getElementById("ringG");
@@ -1479,173 +472,48 @@
         var laf = (a1 - a0) > 180 ? 1 : 0;
         return "M"+p1[0].toFixed(2)+" "+p1[1].toFixed(2)+" A"+r+" "+r+" 0 "+laf+" 1 "+p2[0].toFixed(2)+" "+p2[1].toFixed(2);
       }
-      var renderedCycle = null, renderedSeamHot = null;
+      var renderedCycle = null, renderedModule = -1, renderedSeamHot = null;
       function renderRing(cyc, curModule, seamHot){
-        if(renderedCycle === cyc.year && renderedSeamHot === seamHot) return;
-        renderedCycle = cyc.year; renderedSeamHot = seamHot;
+        if(renderedCycle === cyc.year && renderedModule === curModule && renderedSeamHot === seamHot) return;
+        renderedCycle = cyc.year; renderedModule = curModule; renderedSeamHot = seamHot;
         var s = "", d = "", i, sp;
         for(i=0;i<13;i++){
           sp = cyc.spans[i];
-          var fill = (i % 2 ? "#1c2431" : "#232d3f");
-          s += '<path d="'+sectorPath(sp.a0+0.35, sp.a1-0.35, 154, 174)+'" fill="'+fill+'" stroke="#39445a" stroke-width="0.8"/>';
-          d += '<path id="arc'+i+'" d="'+arcPath(sp.a0+1.2, sp.a1-1.2, 164)+'" fill="none" stroke="none"/>';
+          var fill = (i === curModule) ? "#7a5a17" : (i % 2 ? "#1c2431" : "#232d3f");
+          var stroke = (i === curModule) ? "#d9a441" : "#39445a";
+          s += '<path d="'+sectorPath(sp.a0+0.35, sp.a1-0.35, 152, 190)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(i===curModule?1.6:0.8)+'"/>';
+          d += '<path id="arc'+i+'" d="'+arcPath(sp.a0+1.2, sp.a1-1.2, 171)+'" fill="none" stroke="none"/>';
           // boundary tick
-          var t1 = pt(200,200,150,sp.a0), t2 = pt(200,200,154,sp.a0);
+          var t1 = pt(200,200,148,sp.a0), t2 = pt(200,200,152,sp.a0);
           s += '<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="#4a566b" stroke-width="1.4"/>';
         }
         for(i=0;i<13;i++){
           sp = cyc.spans[i];
-          s += '<text font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#c3cedd">'+
+          var cur = (i === curModule);
+          s += '<text font-size="12" font-weight="'+(cur?700:600)+'" letter-spacing="1" fill="'+(cur?"#ffd97a":"#c3cedd")+'">'+
                '<textPath href="#arc'+i+'" startOffset="50%" text-anchor="middle">'+sp.name.toUpperCase()+'</textPath></text>';
         }
-        // quarter gates (absolute λ = 90 / 180 / 270 — dial angle is λ itself)
+        // quarter gates (absolute λ = 90 / 180 / 270)
         [90,180,270].forEach(function(gate){
-          var a = gate;
-          var t1 = pt(200,200,134,a), t2 = pt(200,200,154,a);
+          var a = ((gate - cyc.lambda0) % 360 + 360) % 360;
+          var t1 = pt(200,200,143,a), t2 = pt(200,200,152,a);
           s += '<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="#6b7a90" stroke-width="2"/>';
         });
         ringG.innerHTML = s;
         defs.innerHTML = d;
-        // Origin line at λ = 0 — the March equinox line, the one origin every ring
-        // shares. Solid pale line, drawn in two runs so it never crosses the ZERO DAY
-        // block (r 71–122) and stops clear of the counted ring's 0.0 label (r < 52).
-        // It runs along the February|March and 惊蛰|春分 boundaries and
-        // along the counted ring's zero (counted module 12 closes, then 0.0 — Zero.zero
-        // the address — then counted 0 opening counted module 0). The inner run
-        // starts at r 81, just outside the Leibniz medallion at the dial's heart
-        // (r 78), with a stub inside the medallion (r 21–30) pointing at its heart,
-        // so the origin stays continuous across the medallion, the phase ring on
-        // its rim and the LUNAR ring too — the phase ring's NEW station sits on
-        // this line at the medallion's rim.
-        var og1 = pt(200,200,81,0), og2 = pt(200,200,107,0), og3 = pt(200,200,140,0), og4 = pt(200,200,198,0);
-        var og5 = pt(200,200,21,0), og6 = pt(200,200,30,0);
-        var sg = '<line x1="'+og1[0].toFixed(1)+'" y1="'+og1[1].toFixed(1)+'" x2="'+og2[0].toFixed(1)+'" y2="'+og2[1].toFixed(1)+'" stroke="#cfd8e3" stroke-width="1.3" opacity="0.85"/>';
-        sg += '<line x1="'+og5[0].toFixed(1)+'" y1="'+og5[1].toFixed(1)+'" x2="'+og6[0].toFixed(1)+'" y2="'+og6[1].toFixed(1)+'" stroke="#cfd8e3" stroke-width="1.3" opacity="0.85"/>';
-        sg += '<line x1="'+og3[0].toFixed(1)+'" y1="'+og3[1].toFixed(1)+'" x2="'+og4[0].toFixed(1)+'" y2="'+og4[1].toFixed(1)+'" stroke="#cfd8e3" stroke-width="1.3" opacity="0.85"/>';
-        // Seam marker at April 1 — Zero.zero at its true solar position (λ ≈ 12°,
-        // inside March), NOT on the origin line. Dashed seam line in segments that
-        // gap the label bands (terms hanzi r 122–142, MARCH lettering r 150–162,
-        // zodiac lettering r 176+).
-        // RENDER COINCIDENCE (Zero's correction, 2026-11-13): the marker is drawn
-        // EXACTLY as the gold dot is placed — its geometry sits on the upward axis
-        // inside a rotate(angle 200 200) group, the marker's own transform form — not
-        // through pt() coordinates, the separate path it used before. The angle is
-        // the gold dot's λ evaluated at April 1's canonical noon (cyc.seamAngle);
-        // while April 1 itself is being viewed, tick() re-seats this group at the
-        // gold dot's own live angle (lamRel, the identical value), so on Zero Day
-        // the gold dot lies along the seam line, exactly.
+        // Seam marker at April 1
         var sa = cyc.seamAngle;
+        var dp = pt(200,200,140,sa);
+        var g1 = pt(200,200,138,sa), g2 = pt(200,200,192,sa);
         var hot = seamHot ? ' stroke-width="2.6"' : ' stroke-width="1.6"';
-        sg += '<g id="seamMark" transform="rotate('+sa.toFixed(2)+' 200 200)">';
-        [[126,134],[152,158],[168,178]].forEach(function(seg){
-          sg += '<line x1="200" y1="'+(200-seg[1])+'" x2="200" y2="'+(200-seg[0])+'" stroke="#ff7a59"'+hot+' stroke-dasharray="3 2.4"/>';
-        });
-        sg += '</g>';
-        // Red gate-seal — April's opening (Zero's hand-drawn mark, made permanent):
-        // a small peaked, house-shaped pentagon outline in true red
-        // (#ed2817) with a cross marked inside it, seated exactly on the April
-        // segment's opening divider line at the module ring — the March→April
-        // boundary (spans[1].a0, beside 清明 Qīngmíng at λ 15–30°) — centred at
-        // r 159, the module ring's own band (r 150–174). Drawn in the seam
-        // marker's own form (upward axis inside a rotate(angle 200 200) group)
-        // but as its own group: it does NOT re-seat with the seam marker on
-        // Zero Day, and it touches neither the APRIL label (centred a module
-        // half away) nor the 清明 glyph (on the terms band at r 138).
-        var gateAngle = ((cyc.spans[1].a0 % 360) + 360) % 360;
-        sg += '<g id="aprilGateSeal" transform="rotate('+gateAngle.toFixed(2)+' 200 200)">';
-        sg += '<title>Red gate-seal — April\u2019s opening, the first counted month</title>';
-        sg += '<polygon points="200,27 209,34 209,45 191,45 191,34" fill="#0d1117" fill-opacity="0.88" stroke="#ed2817" stroke-width="1.9" stroke-linejoin="round"/>';
-        sg += '<line x1="200" y1="34.5" x2="200" y2="42" stroke="#ed2817" stroke-width="1.3" stroke-linecap="round"/>';
-        sg += '<line x1="196.6" y1="37.8" x2="203.4" y2="37.8" stroke="#ed2817" stroke-width="1.3" stroke-linecap="round"/>';
-        sg += '</g>';
+        var sg = '<line x1="'+g1[0].toFixed(1)+'" y1="'+g1[1].toFixed(1)+'" x2="'+g2[0].toFixed(1)+'" y2="'+g2[1].toFixed(1)+'" stroke="#ff7a59"'+hot+' stroke-dasharray="3 2.4"/>';
+        sg += '<g transform="translate('+dp[0].toFixed(1)+' '+dp[1].toFixed(1)+') rotate('+sa.toFixed(1)+')">'+
+              '<rect x="-6.4" y="-6.4" width="12.8" height="12.8" fill="#0d1117" stroke="#ff7a59" stroke-width="'+(seamHot?2.6:2)+'"/></g>';
         // seam label: ZERO DAY in the dial's open top, clear of the marker
-        sg += '<text x="205" y="70" font-size="11" font-weight="800" letter-spacing="1.6" fill="#ff9d85" text-anchor="middle">ZERO DAY</text>';
-        sg += '<text x="205" y="77" font-size="7" font-weight="600" letter-spacing="0.5" fill="#e0705c" text-anchor="middle">REFLECTION · REASSESSMENT · REALIGNMENT</text>';
-        sg += '<text x="205" y="83.5" font-size="7" font-weight="600" letter-spacing="0.9" fill="#c9573f" text-anchor="middle">0.0 · APRIL 1</text>';
-        sg += '<text x="205" y="89.5" font-size="6.5" font-weight="700" letter-spacing="0.7" fill="#d9a441" text-anchor="middle">THE GREAT RESET DAY OF EQUILIBRIUM</text>';
+        sg += '<text x="205" y="90" font-size="11" font-weight="800" letter-spacing="1.6" fill="#ff9d85" text-anchor="middle">ZERO DAY</text>';
+        sg += '<text x="205" y="103" font-size="7" font-weight="600" letter-spacing="0.5" fill="#e0705c" text-anchor="middle">REFLECTION · REASSESSMENT · REALIGNMENT</text>';
+        sg += '<text x="205" y="115" font-size="7" font-weight="600" letter-spacing="0.9" fill="#c9573f" text-anchor="middle">ZERO.ZERO · APRIL 1 · AT 0.0</text>';
         seamG.innerHTML = sg;
-      }
-
-      // ---------- Zodiac & solar-term rings (partitions of absolute λ, drawn in dial coords) ----------
-      var zodiacG = document.getElementById("zodiacG");
-      var termsG = document.getElementById("termsG");
-      var renderedZodiacKey = "";
-      function relA(cyc, absLam){ return ((absLam % 360) + 360) % 360; } // dial angle = absolute λ (one origin)
-      function renderZodiacRings(cyc, curSign, curTerm){
-        var key = String(cyc.year);
-        if(key === renderedZodiacKey) return;
-        renderedZodiacKey = key;
-        var s = "", d = "", i, a0, a1;
-        // Western zodiac: outer ring, r 176–196 — REALIGNED (Zero's ruling,
-        // 2026-11-13): sectors bounded by the bisectors between adjacent month
-        // centres, and each sign's glyph + name centred at its month module's
-        // own span centre, so sign and month labels are concentric on the dial.
-        // Ophiuchus ⛎ is centred over March: the Pisces/Ophiuchus and
-        // Ophiuchus/Aries boundaries fall inside March, on either side of it.
-        var part = zodiacPartition(cyc);
-        for(i=0;i<13;i++){
-          a0 = part[i].start; a1 = part[i].end;
-          var zfill = (i % 2 ? "#1c2431" : "#232d3f");
-          s += '<path d="'+sectorPath(a0+0.3, a1-0.3, 176, 196)+'" fill="'+zfill+'" stroke="#39445a" stroke-width="0.8"/>';
-          var halfW = Math.min(15, part[i].width/2 - 1.5);
-          d += '<path id="zarc'+i+'" d="'+arcPath(part[i].centre-halfW, part[i].centre+halfW, 186)+'" fill="none" stroke="none"/>';
-          var b1 = pt(200,200,174,a0), b2 = pt(200,200,176,a0);
-          s += '<line x1="'+b1[0].toFixed(1)+'" y1="'+b1[1].toFixed(1)+'" x2="'+b2[0].toFixed(1)+'" y2="'+b2[1].toFixed(1)+'" stroke="#4a566b" stroke-width="1.2"/>';
-        }
-        for(i=0;i<13;i++){
-          s += '<text font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#d5dde8">'+
-               '<textPath href="#zarc'+i+'" startOffset="50%" text-anchor="middle">'+ZODIAC[i].glyph+" "+ZODIAC[i].name.toUpperCase()+'</textPath></text>';
-        }
-        zodiacG.innerHTML = s + "<defs>" + d + "</defs>";
-        // Solar terms: inner band, r 122–142, hanzi along the arc
-        var ts = "", td = "";
-        for(i=0;i<24;i++){
-          a0 = relA(cyc, i*15); a1 = a0 + 15;
-          var tfill = (i % 2 ? "#182620" : "#1d2f27");
-          ts += '<path d="'+sectorPath(a0+0.25, a1-0.25, 136, 150)+'" fill="'+tfill+'" stroke="#33503f" stroke-width="0.7"/>';
-          td += '<path id="tarc'+i+'" d="'+arcPath(a0+0.8, a1-0.8, 143)+'" fill="none" stroke="none"/>';
-        }
-        for(i=0;i<24;i++){
-          ts += '<text font-size="10" font-weight="500" fill="#a9c8b8">'+
-                '<textPath href="#tarc'+i+'" startOffset="50%" text-anchor="middle">'+TERMS[i].hanzi+'</textPath></text>';
-        }
-        termsG.innerHTML = ts + "<defs>" + td + "</defs>";
-      }
-
-      // ---------- Zodiac / terms / animal tables ----------
-      var zodBody = document.getElementById("zodBody");
-      var termBody = document.getElementById("termBody");
-      var animalBody = document.getElementById("animalBody");
-      var zodTableKey = "", termTableKey = "", animalTableKey = "";
-      function renderZodiacTables(curSign, curTerm, animal, cyc){
-        var zodKey = String(curSign) + "|" + (cyc ? cyc.year : "");
-        if(zodTableKey !== zodKey){
-          zodTableKey = zodKey;
-          var part = zodiacPartition(cyc);
-          var zh = "";
-          part.forEach(function(e, i){
-            zh += '<tr'+(i===curSign?' class="cur"':'')+'><td>'+e.glyph+" "+e.name+'</td><td>'+e.month+'</td><td>'+e.startMod.toFixed(1)+'°</td><td>'+e.endMod.toFixed(1)+'°</td></tr>';
-          });
-          zodBody.innerHTML = zh;
-        }
-        if(termTableKey !== String(curTerm)){
-          termTableKey = String(curTerm);
-          var th = "";
-          TERMS.forEach(function(t, i){
-            th += '<tr'+(i===curTerm?' class="cur"':'')+'><td>'+t.lam+'°</td><td>'+t.hanzi+'</td><td>'+t.pinyin+'</td><td>'+t.en+'</td></tr>';
-          });
-          termBody.innerHTML = th;
-        }
-        var akey = animal.animal + "|" + animal.element;
-        if(animalTableKey !== akey){
-          animalTableKey = akey;
-          var ah = '<tr'+(animal.since===null?' class="cur"':'')+'><td>before Feb 10, 2024</td><td>Year of the Water Rabbit</td><td>水兔</td></tr>';
-          CNY.forEach(function(row){
-            var isCur = (animal.since === row[0]);
-            ah += '<tr'+(isCur?' class="cur"':'')+'><td>'+fmtCnyDate(row[0])+'</td><td>Year of the '+row[2]+" "+row[1]+'</td><td>'+ELEMENT_HANZI[row[2]]+ANIMAL_HANZI[row[1]]+'</td></tr>';
-          });
-          animalBody.innerHTML = ah;
-        }
       }
 
       // ---------- Modules table ----------
@@ -1661,169 +529,19 @@
           var tag = "";
           if(Math.abs(sp.arc - maxArc) < 0.001) tag = '<span class="tag">widest</span>';
           else if(Math.abs(sp.arc - minArc) < 0.001) tag = '<span class="tag">narrowest</span>';
-          html += '<tr'+(i===curModule?' class="cur"':'')+'><td class="num">'+moduleNumber(i)+'</td><td>'+sp.name+tag+'</td>'+
+          html += '<tr'+(i===curModule?' class="cur"':'')+'><td class="num">'+(i+1)+'</td><td>'+sp.name+tag+'</td>'+
                   '<td>'+fmtDateShort(sp.first)+' – '+fmtDateShort(sp.after)+'</td><td>'+sp.days+'</td><td>'+sp.arc.toFixed(1)+'°</td></tr>';
         });
         // seam row
-        html += '<tr><td class="num">0.0</td><td>ZERO.ZERO<span class="tag seamtag">Clean Residual Day</span></td><td>Apr 1</td><td>—</td><td>λ '+solarLon(new Date(cyc.year,3,1,12)).toFixed(1)+'°</td></tr>';
+        html += '<tr><td class="num">0.0</td><td>ZERO.ZERO<span class="tag seamtag">Clean Residual Day</span></td><td>Apr 1</td><td>—</td><td>λ '+(((solarLon(new Date(cyc.year,3,1,12))-cyc.lambda0)%360+360)%360).toFixed(1)+'°</td></tr>';
         modBody.innerHTML = html;
-      }
-
-      // ---------- Counted ring: the counted date's own scale (13 × 28 = 364, uniform) ----------
-      // Slim chapter ring inside the existing rings, on the same angular origin as
-      // every other ring: 0° at the March equinox line (λ = 0), increasing clockwise.
-      // Counted module 12's block closes at that line, then 0.0, then counted 0.
-      // Counted module k spans counted k*28 … k*28+27 (module 0 spans counted
-      // 0–27); the counted year opens April 2 = counted 0, labels run 0–363.
-      // This ring is NOT the thermal Θ ring outside it.
-      var countedG = document.getElementById("countedG");
-      function renderCountedRing(){
-        // RING REMOVED (Zero, 2026-11-20): the counted ring left the face to make
-        // room for the Leibniz centre; the counted date reads in the text
-        // readouts below the dial. The engine's count is untouched.
-        countedG.innerHTML = "";
-      }
-      renderCountedRing();
-
-      // ---------- Thermal ring: the thermal month date's own scale (13 equal modules × 4 weeks) ----------
-      // Slim ring just inside the COUNTED ring, on the same angular origin as every
-      // other ring: 0° at the March equinox line (λ = 0), increasing clockwise —
-      // then turned as one piece by THERMAL_ROT (−0.0927°, see its derivation
-      // above) so April 1's graduation registers exactly on the seam line.
-      // Unlike the irregular Θ spans of the outer module ring, these 13 modules are
-      // EQUAL — each is exactly 1/13 of the Θ year (4 weeks × 7 days) — so this ring
-      // reads the module.week.day address directly: solar-order module index m sits
-      // at m × 360/13. Numbers are the calendar's module numbers in solar order:
-      // March = 12 (opening at the origin), then April = 0 … February = 11.
-      var thermalG = document.getElementById("thermalG");
-      function renderThermalRing(){
-        // RING REMOVED (Zero, 2026-11-20): the thermal ring left the face with
-        // the counted ring, to make room for the Leibniz centre; the thermal
-        // address (module.week.day) reads in the text readouts below the dial.
-        // THERMAL_ROT and the engine are untouched.
-        thermalG.innerHTML = "";
-      }
-      renderThermalRing();
-
-      // ---------- Lunar ring: the year's lunations (12.368266 per tropical year) ----------
-      // The dial's centre ring (r 81–108 since the second centre expansion of
-      // 2026-11-20 — the COUNTED and THERMAL rings came off the face on Zero's
-      // word to make room for the Leibniz centre, and the whole centre cluster,
-      // medallion + phase ring + this ring, scaled ×1.588 into the freed
-      // annulus; the WEEKDAY ring at r 112 is now the next structure out),
-      // on the same origin: sector
-      // k opens at (k−1) × 360/12.368266 degrees from the equinox line. Twelve full
-      // equal sectors plus the closing partial sector (0.368266 of a sector, filled
-      // distinctly and stroked brighter), numbered 1–13. Its engraving sits just
-      // inside the ring at the south, in the gap the THERMAL engraving vacated.
-      var lunarG = document.getElementById("lunarG");
-      var LUN_SECTOR = 360 / LUN_PER_YEAR;
-      function renderLunarRing(){
-        // RING REMOVED (Zero, 2026-11-20): the lunar ring — the last ring with
-        // numbers on it — left the face; the lunar month date reads in the
-        // text readouts below the dial. The phase ring on the medallion's rim
-        // and the engine's lunar count are untouched.
-        lunarG.innerHTML = "";
-      }
-      renderLunarRing();
-
-      // ---------- Phase ring: one whole lunation as a circle ----------
-      // The phase ring rides the rim of the Leibniz clock medallion at the
-      // dial's centre (stations at r 68.9, on the medallion's gold rim), inside
-      // the LUNAR ring, its zero — NEW — on the shared origin line at the top,
-      // so every zero on the dial points the same way. One synodic cycle
-      // (29.530589 d) runs the full 360°: NEW 0°, FIRST QUARTER 90°, FULL
-      // 180°, LAST QUARTER 270°; WAXING labels the arc from new through full,
-      // WANING the arc from full back to new. Station discs show the lit part
-      // at their phase; a small blue-ringed moon travels the ring at the
-      // day's lunar age, its own shading following the phase. The medallion
-      // the ring rides on carries the Leibniz clock's circular dot ring at the dial's
-      // heart (renderMedallion, in the Leibniz section below), and the LUNAR
-      // ring wraps the pair — moon rings around the central Leibniz dots.
-      var phaseG = document.getElementById("phaseG");
-      // Lit region of a moon disc at phase angle phi (0 = new, 180 = full):
-      // the lit limb (right side while waxing, left while waning) plus the
-      // elliptical terminator — the standard two-arc phase disc.
-      function moonLitPath(cx, cy, r, phiDeg){
-        var phi = ((phiDeg % 360) + 360) % 360;
-        var c = Math.cos(phi * Math.PI/180);
-        var rx = Math.max(0.01, Math.abs(c) * r);
-        var waxing = phi < 180;
-        var limbSweep = waxing ? 1 : 0;
-        var termSweep = ((c > 0) === waxing) ? 0 : 1;
-        return "M"+cx+" "+(cy-r)+
-               " A"+r+" "+r+" 0 0 "+limbSweep+" "+cx+" "+(cy+r)+
-               " A"+rx.toFixed(2)+" "+r+" 0 0 "+termSweep+" "+cx+" "+(cy-r)+" Z";
-      }
-      function renderPhaseRing(){
-        var s = "";
-        // The Leibniz clock medallion's body: a gold-rimmed disc at the dial's
-        // heart (r 78), its inner field (r 58.4) carrying the clock's circular dot ring
-        // — drawn by renderMedallion into #medallionDots — and the phase ring
-        // riding the medallion's rim as its bezel: station discs at r 68.9.
-        s += '<title>The Leibniz clock medallion at the dial\u2019s centre, the phase ring on its rim</title>';
-        s += '<circle cx="200" cy="200" r="78" fill="#131c2c" stroke="#d9a441" stroke-width="4.8"/>';
-        s += '<circle cx="200" cy="200" r="58.4" fill="#11161f" stroke="#33507e" stroke-width="2.1"/>';
-        [0, 90, 180, 270].forEach(function(ang){
-          var p = pt(200,200,68.9,ang);
-          s += '<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')">'+
-               '<circle r="6.7" fill="#0a0e14" stroke="#8fb4e8" stroke-width="1.4"/>'+
-               '<path d="'+moonLitPath(0,0,6.7,ang)+'" fill="#eaf2ff"/></g>';
-        });
-        s += '<defs><path id="waxArc" d="'+arcPath(22,68,68.9)+'" fill="none" stroke="none"/>'+
-             '<path id="waneArc" d="'+arcPath(292,338,68.9)+'" fill="none" stroke="none"/></defs>';
-        s += '<text font-size="15.6" font-weight="700" letter-spacing="0.3" fill="#9db8dd"><textPath href="#waxArc" startOffset="50%" text-anchor="middle">WAXING</textPath></text>';
-        s += '<text font-size="15.6" font-weight="700" letter-spacing="0.3" fill="#9db8dd"><textPath href="#waneArc" startOffset="50%" text-anchor="middle">WANING</textPath></text>';
-        s += '<g id="phaseMoon"><circle r="8.4" fill="none" stroke="#2f7bff" stroke-width="3.3"/>'+
-             '<circle r="7.1" fill="#0a0e14"/><path id="phaseMoonLit" d="" fill="#eaf2ff"/></g>';
-        s += '<g id="medallionDots"></g>';
-        phaseG.innerHTML = s;
-      }
-      renderPhaseRing();
-      renderMedallion();
-
-      // ---------- Weekday ring: SUNDAY–SATURDAY in full, with the green marker dot ----------
-      // Seven equal sectors in the open annulus inside the solar-terms band
-      // (r 88–120, between the COUNTED ring's outer edge at r 82 and the terms
-      // band's inner edge at r 128), on the dial's own convention: angles run
-      // clockwise from the top. Sunday's sector opens at the top (angle 0) and
-      // the week runs clockwise — Sunday, Monday, …, Saturday. The weekday is
-      // the observer's LOCAL weekday (Date.getDay() of the effective instant):
-      // the green dot sits at the current day's sector centre all day and
-      // steps to the next sector at local midnight — local to the observer,
-      // like every other layer of the clock. Green is the Z seat of the house
-      // colour law (Yield / Ground / Structure). The ring group sits under the
-      // counted / thermal / lunar / seam groups in the SVG, so every existing
-      // inscription keeps its seat exactly as before.
-      var WEEKDAYS = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
-      var WD_SECTOR = 360 / 7;
-      var weekdayG = document.getElementById("weekdayG");
-      var renderedWeekday = -1;
-      function renderWeekdayRing(curWd){
-        if(renderedWeekday === curWd) return;
-        renderedWeekday = curWd;
-        var s = "", d = "", i, a0, a1, mid;
-        for(i = 0; i < 7; i++){
-          a0 = i * WD_SECTOR; a1 = a0 + WD_SECTOR;
-          var fill = (i === curWd) ? "#1e7a3c" : (i % 2 ? "#132618" : "#1a3320");
-          s += '<path d="'+sectorPath(a0+0.4, a1-0.4, 112, 131)+'" fill="'+fill+'" stroke="#2f6a3a" stroke-width="0.7"/>';
-          mid = a0 + WD_SECTOR / 2;
-          d += '<path id="warc'+i+'" d="'+arcPath(mid-22, mid+22, 121.5)+'" fill="none" stroke="none"/>';
-          var t1 = pt(200,200,131, a0), t2 = pt(200,200,134, a0);
-          s += '<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="#3f8a4e" stroke-width="1.2"/>';
-        }
-        for(i = 0; i < 7; i++){
-          var cur = (i === curWd);
-          s += '<text font-size="'+(cur ? "10" : "9")+'" font-weight="'+(cur ? "800" : "700")+'" letter-spacing="0.5" fill="'+(cur ? "#ffffff" : "#cdeeda")+'">'+
-               '<textPath href="#warc'+i+'" startOffset="50%" text-anchor="middle">'+WEEKDAYS[i]+'</textPath></text>';
-        }
-        weekdayG.innerHTML = s + "<defs>" + d + "</defs>";
       }
 
       // ---------- State & main loop ----------
       var viewDate = null; // null = live
       var el = function(id){ return document.getElementById(id); };
-      var dateLine = el("dateLine"), dateArmLine = el("dateArmLine"), zeroLine = el("zeroLine"), civilLine = el("civilLine"),
+      var crMod = el("crMod"), crAddr = el("crAddr"), crSub = el("crSub"), crNamed = el("crNamed"),
+          centerBox = el("centerReadout"), civilLine = el("civilLine"),
           rateLine = el("rateLine"), viewingLine = el("viewingLine"),
           faceSvg = el("face");
       var lastSecond = -1, lastAddrKey = "";
@@ -1839,15 +557,6 @@
         var h = Math.floor(totalSec/3600), m = Math.floor(totalSec%3600/60), s = totalSec%60;
         return pad2(h)+":"+pad2(m)+":"+pad2(s);
       }
-      function fmtClock12(totalSec){
-        totalSec = ((Math.floor(totalSec) % 86400) + 86400) % 86400;
-        var h = Math.floor(totalSec/3600), m = Math.floor(totalSec%3600/60), s = totalSec%60;
-        var ampm = h >= 12 ? "PM" : "AM", h12 = h % 12 || 12;
-        return { h12:h12, m:m, s:s, ampm:ampm, text:h12+":"+pad2(m)+":"+pad2(s)+" "+ampm };
-      }
-      // The label the digital readout carries once a precise (GPS) location
-      // is enabled — Zero's wording, verbatim.
-      var LAG_LABEL = '"Time zone" \u2212 solar thermal lag adjusted';
       function fmtDur(sec){
         var sign = sec < 0 ? "−" : "+"; sec = Math.abs(Math.round(sec));
         var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
@@ -1864,11 +573,7 @@
         var lr = lonReading(eff, currentLon);
         var r = lr.rInst;
         var lam = solarLon(eff);
-        var lamRel = lam; // gold dot angle = live λ from the shared origin (the equinox line)
-        var zod = zodiacFor(lam, cyc);
-        var term = termFor(lam);
-        var animal = animalFor(eff);
-        var lun = lunarFor(eff);
+        var lamRel = ((lam - cyc.lambda0) % 360 + 360) % 360;
 
         // Hands — thermal time of day at the chosen longitude:
         // solar elapsed there, accumulated at that longitude's own rate.
@@ -1878,50 +583,25 @@
         el("secHand").setAttribute("transform", "rotate("+(tSec*6).toFixed(2)+" 200 200)");
         el("minHand").setAttribute("transform", "rotate("+(tMin*6).toFixed(2)+" 200 200)");
         el("hourHand").setAttribute("transform", "rotate("+(tHour*30).toFixed(2)+" 200 200)");
-        el("yearDot").setAttribute("transform", "rotate("+lamRel.toFixed(2)+" 200 200)");
-        // TODAY and MONTH dots went with their rings (removed 2026-11-20):
-        // the counted date and the thermal address read in the text below the dial.
-        // LUNAR dot went with its ring (removed 2026-11-20): the lunar month
-        // date reads in the text below the dial.
-        // Green WEEKDAY dot — the observer's local weekday on the WEEKDAY
-        // ring: angle = (weekday + ½) × 360/7, the current sector's centre.
-        // It holds that centre all day and steps at local midnight, when
-        // eff.getDay() rolls over (for a viewed date, that date's weekday).
-        var wdIndex = eff.getDay();
-        var wdAngle = (wdIndex + 0.5) * WD_SECTOR;
-        el("weekdayDot").setAttribute("transform", "rotate("+wdAngle.toFixed(2)+" 200 200)");
-        renderWeekdayRing(wdIndex);
-        // Phase moon — travels the phase ring at the day's lunar age:
-        // angle = age / synodic month × 360°, its lit part following the phase.
-        var phaseDeg = lun.phaseFrac * 360;
-        var phaseMoonEl = el("phaseMoon");
-        if(phaseMoonEl){
-          var pp = pt(200,200,68.9,phaseDeg);
-          phaseMoonEl.setAttribute("transform", "translate("+pp[0].toFixed(1)+" "+pp[1].toFixed(1)+")");
-          el("phaseMoonLit").setAttribute("d", moonLitPath(0,0,7.1,phaseDeg));
-        }
-        // Star chart — recomputed on the same tick, at most once per second:
-        // the sky wheels around the pole at the sidereal rate.
-        var skyKey = Math.floor(eff.getTime() / 1000) + "|" + currentLat.toFixed(1) + "|" + currentLon.toFixed(1);
-        if(skyKey !== lastSkyKey){ lastSkyKey = skyKey; renderSky(eff); }
+        el("yearHand").setAttribute("transform", "rotate("+lamRel.toFixed(2)+" 200 200)");
 
         renderRing(cyc, addr.module, boundary);
         renderTable(cyc, addr.module);
-        renderZodiacRings(cyc, zod.idx, term.idx);
-        renderZodiacTables(zod.idx, term.idx, animal, cyc);
-        // Seam coincidence: while April 1 itself is in view, the seam marker takes
-        // the gold dot's own live angle — lamRel, the identical value in the
-        // identical rotate() form — so the rendered gold dot lies exactly along
-        // the dashed seam line. On all other days the
-        // marker stands at April 1's canonical noon λ (renderRing's seat).
-        if(boundary){
-          var seamMarkEl = document.getElementById("seamMark");
-          if(seamMarkEl) seamMarkEl.setAttribute("transform", "rotate("+lamRel.toFixed(2)+" 200 200)");
-        }
 
-        var addrKey = cyc.year+"|"+addr.mw+"|"+addr.day+"|"+boundary+"|"+(viewDate?1:0)+"|"+eff.getDate()+"|"+currentLon.toFixed(1)+"|"+zod.idx+"|"+term.idx+"|"+animal.animal+"|"+lun.number+"|"+Math.floor(lun.ageDays*10);
+        var addrKey = cyc.year+"|"+addr.mw+"|"+addr.day+"|"+boundary+"|"+(viewDate?1:0)+"|"+eff.getDate()+"|"+currentLon.toFixed(1);
         if(addrKey !== lastAddrKey){
           lastAddrKey = addrKey;
+          if(boundary){
+            centerBox.classList.add("boundary");
+            crMod.textContent = "ZERO DAY";
+            crAddr.textContent = "Clean Residual Day · New Year Day";
+            crNamed.hidden = false;
+          } else {
+            centerBox.classList.remove("boundary");
+            crMod.textContent = addr.name;
+            crAddr.textContent = addr.mw + " · day " + addr.day;
+            crNamed.hidden = true;
+          }
           rateLine.innerHTML = rateSentence(r);
           // Details
           var solarAddr = addr.name + " · " + addr.mw + " · day " + addr.day;
@@ -1941,67 +621,16 @@
             (Math.abs(dHome) < 0.05 ? " — this is home: the track at its own meridian."
                                     : ", <strong>" + fmtLagMins(dHome * 4) + " vs home</strong>. The lag moves 4 minutes per degree — no zones, no steps.");
           el("dTheta").textContent = "Θ " + th.thetaAddr.toFixed(4);
-          el("dThetaSub").textContent = "at midday · module " + moduleNumber(addr.module) + " of 13 · " + (addr.moduleFrac*100).toFixed(0) + "% through " + addr.name;
+          el("dThetaSub").textContent = "at midday · module " + (addr.module+1) + " of 13 · " + (addr.moduleFrac*100).toFixed(0) + "% through " + addr.name;
           el("dLambda").textContent = "λ " + lam.toFixed(1) + "°";
           var gate = lam < 90 ? "spring quarter" : lam < 180 ? "summer quarter" : lam < 270 ? "autumn quarter" : "winter quarter";
           el("dLambdaSub").textContent = gate + " · 0° = March equinox";
           var cd = countDay(eff);
-          el("dCount").textContent = boundary ? "Outside the count — Zero.zero 0.0" : "Counted " + cd + " · of 0–363";
-          var arm = dateArmFor(eff);
-          if(dateArmLine) dateArmLine.innerHTML = arm.html;
-          var dArmEl = el("dDateArm");
-          if(dArmEl){
-            if(arm.boundary){ dArmEl.textContent = arm.text; }
-            else dArmEl.innerHTML = '<span style="color:var(--arm-blue)">\uD83D\uDD35 ' + arm.month + '.</span> <span style="color:var(--arm-red)">\uD83D\uDD34 ' + arm.week + '.-' + arm.day + '</span>';
-          }
-          var capEl = el("dateArmCap");
-          if(capEl){
-            if(arm.boundary){
-              capEl.innerHTML = 'Date arm \u2014 April 1 stands at <span style="color:var(--seam); font-weight:700">0.0 \u00B7 ZERO.ZERO</span>, outside the count \u2014 the ordinary month / week-day reading resumes April 2';
-            } else {
-              capEl.innerHTML = 'Date arm \u2014 <span class="cap-blue">\uD83D\uDD35 month, March = 1</span> \u00B7 <span class="cap-red">\uD83D\uDD34 week.\u2013day of the month</span>';
-            }
-          }
-          // Restored face readout — the 0.0 week and day count, alongside the
-          // regular date above it: weeks and days reckoned from Zero.zero
-          // (April 1 = 0.0, outside the count; April 2 = counted 0, so
-          // counted 0–6 is week 1, counted 7–13 week 2, … 52 weeks in all).
-          if(boundary || cd === null){
-            zeroLine.innerHTML = '<span class="z00">0.0</span> — ZERO.ZERO · Zero Day, outside the count' +
-              '<span class="zsub">solar address ' + addr.name + ' ' + addr.mw + ', day ' + addr.day + ' · the count opens tomorrow at counted 0</span>';
-          } else {
-            var zw = Math.floor(cd / 7) + 1, zd = (cd % 7) + 1;
-            zeroLine.innerHTML = '<span class="z00">0.0</span> + Week ' + zw + ' · Day ' + zd +
-              ' — Counted ' + cd + ' of 0–363' +
-              '<span class="zsub">counted from Zero.zero (April 1) · thermal address <span class="zmod">' + addr.name + ' ' + addr.mw + ', day ' + addr.day + '</span></span>';
-          }
-          renderLeibnizCount();
-          renderMedallion();
-          el("dWeekday").textContent = DOW[wdIndex];
-          el("dWeekdaySub").textContent = "green dot at " + wdAngle.toFixed(1) + "° on the WEEKDAY ring · local weekday, steps at local midnight";
-          el("dLunar").textContent = "Lunation " + lun.number + " · day " + lun.ageDays.toFixed(1);
-          el("dLunarSub").textContent = lun.phase + " · lunar age " + lun.ageDays.toFixed(1) + " d of 29.530589 · LUNAR dot " + lun.angle.toFixed(1) + "° on the LUNAR ring · phase moon " + phaseDeg.toFixed(0) + "° around its ring";
+          el("dCount").textContent = boundary ? "Outside the count" : "Day " + cd + " of the count";
           var sp = cyc.spans[addr.module];
           el("dSpan").textContent = fmtDateShort(sp.first) + " – " + fmtDateShort(sp.after);
           el("dSpanSub").textContent = sp.days + " civil days · " + sp.arc.toFixed(1) + "° of arc for 1/13 of Θ";
-          // Zodiac layers
-          el("dZodiac").textContent = zod.name + " " + zod.glyph;
-          el("dZodiacSub").textContent = "λ " + lam.toFixed(1) + "° · " + zod.degIn.toFixed(1) + "° into " + zod.name + " · sector " + zod.start.toFixed(1) + "°–" + zod.end.toFixed(1) + "° · " + zod.name + " centred on " + zod.month;
-          el("dTerm").textContent = term.hanzi + " " + term.pinyin;
-          el("dTermSub").textContent = term.en + " · term begins at λ " + term.start + "° · " + term.degIn.toFixed(1) + "° into the term";
-          el("dAnimal").textContent = animal.label + " " + animal.hanzi;
-          el("dAnimalSub").textContent = (animal.since ? "since Chinese New Year, " + fmtCnyDate(animal.since) : "the year running before Feb 10, 2024") +
-            (animal.next ? " · turns " + animal.next[2] + " " + animal.next[1] + " " + ELEMENT_HANZI[animal.next[2]] + ANIMAL_HANZI[animal.next[1]] + " on " + fmtCnyDate(animal.next[0]) : " · last year in the pinned CNY table");
-          // The full equation: the Gregorian day, equated across every layer at once.
-          var greg = DOW[eff.getDay()] + ", " + MON[eff.getMonth()] + " " + eff.getDate() + ", " + eff.getFullYear();
-          var thermalPart = boundary
-            ? "ZERO.ZERO — Zero Day, the Clean Residual Day, outside the count (solar address " + addr.name + " " + addr.mw + ", day " + addr.day + ")"
-            : "<strong>" + addr.name + " " + addr.mw + "</strong>, day " + addr.day + " (counted " + cd + ")";
-          el("equationLine").innerHTML = '<span class="eq-head">The equation — one day, every count</span>' +
-            greg + " = " + thermalPart + " · <strong>" + zod.name + " " + zod.glyph + "</strong> (λ " + lam.toFixed(1) + "°) · " +
-            "<strong>" + term.hanzi + " " + term.pinyin + "</strong> (" + term.en + ") · <strong>" + animal.label + " " + animal.hanzi + "</strong>" +
-            " · <strong><span style='color:#4da3ff'>Lunation " + lun.number + " · lunar day " + lun.ageDays.toFixed(1) + " · " + lun.phase + "</span></strong>";
-          faceSvg.setAttribute("aria-label", "Archimedean Antikythera Tourbillion and Global Unity Calendar. " + (boundary ? "ZERO DAY — ZERO.ZERO, Clean Residual Day, New Year Day, the day of reflection, reassessment, realignment, also named Thermal Equilibrium Day by declaration. Solar address " + solarAddr + "." : "Address " + solarAddr + ".") + " Read at longitude " + fmtLon(currentLon) + ". Rate factor " + r.toFixed(3) + ".");
+          faceSvg.setAttribute("aria-label", "Thermal time watch — Global Unified Calendar. " + (boundary ? "ZERO DAY — ZERO.ZERO, Clean Residual Day, New Year Day, the day of reflection, reassessment, realignment, also named Thermal Equilibrium Day by declaration. Solar address " + solarAddr + "." : "Address " + solarAddr + ".") + " Read at longitude " + fmtLon(currentLon) + ". Rate factor " + r.toFixed(3) + ".");
           viewingLine.innerHTML = viewDate
             ? "Viewing <strong>" + DOW[eff.getDay()] + ", " + fmtDate(eff) + "</strong> — hands run at that day’s rate."
             : '<span class="live-dot">● LIVE</span> — your local time, on the thermal dial.';
@@ -2009,53 +638,11 @@
         }
         if(eff.getSeconds() !== lastSecond || viewDate){
           lastSecond = eff.getSeconds();
-          dateLine.textContent = DOW[eff.getDay()] + ", " + MON[eff.getMonth()] + " " + eff.getDate() + ", " + eff.getFullYear();
-          if(dateArmLine) dateArmLine.innerHTML = dateArmFor(eff).html;
+          crSub.textContent = fmtClock(thermalElapsed) + " thermal";
           var civH = eff.getHours(), civAmpm = civH >= 12 ? "PM" : "AM", civH12 = civH % 12 || 12;
-          var civilText = civH12 + ":" + pad2(eff.getMinutes()) + ":" + pad2(eff.getSeconds()) + " " + civAmpm;
-          // Digital time readout — restored as a large, always-visible readout
-          // under the date (it had shrunk to a small muted caption line).
-          // Location off (no GPS fix): plain civil (time-zone) time, as before.
-          // Location enabled (GPS fix applied): the readout takes the label
-          // "Time zone" − solar thermal lag adjusted and its big time is the
-          // lag-adjusted time from the engine's own lag field — lonReading's
-          // thermalElapsed at the fix longitude (solar elapsed there,
-          // accumulated at that longitude's thermal rate), NOT raw zone time.
-          // The solar time at the longitude and the raw civil time stay on
-          // the sub-lines for comparison.
-          var locEnabled = (typeof gpsFix !== "undefined" && !!gpsFix);
-          var digBox = el("digitalReadout"), digLabel = el("digitalLabel"), digTime = el("digitalTime");
-          var lag12 = fmtClock12(thermalElapsed), solar12 = fmtClock12(lr.solarElapsed);
-          if(digBox && digLabel && digTime){
-            if(locEnabled){
-              digBox.classList.add("is-lag");
-              digBox.setAttribute("data-mode", "lag-adjusted");
-              digLabel.textContent = LAG_LABEL;
-              digTime.innerHTML = lag12.h12 + ":" + pad2(lag12.m) + ":" + pad2(lag12.s) + '<span class="dt-ampm">' + lag12.ampm + '</span>';
-              digTime.setAttribute("aria-label", LAG_LABEL + ": " + lag12.text);
-            } else {
-              digBox.classList.remove("is-lag");
-              digBox.setAttribute("data-mode", "civil");
-              digLabel.textContent = "Digital time";
-              digTime.innerHTML = civH12 + ":" + pad2(eff.getMinutes()) + ":" + pad2(eff.getSeconds()) + '<span class="dt-ampm">' + civAmpm + '</span>';
-              digTime.setAttribute("aria-label", "Digital time: " + civilText + " civil");
-            }
-          }
-          var dDig = el("dDigital"), dDigSub = el("dDigitalSub"), dDigK = el("dDigitalK");
-          if(dDig){
-            dDig.textContent = locEnabled ? lag12.text : (civilText + " civil");
-            if(dDigK) dDigK.textContent = locEnabled ? LAG_LABEL : "Digital time";
-            if(dDigSub) dDigSub.textContent = locEnabled
-              ? "lag-adjusted thermal time at " + fmtLon(currentLon) + " · solar " + fmtClock(lr.solarElapsed) + " there · civil " + civilText + " for comparison"
-              : "civil (time-zone) time · " + fmtClock(thermalElapsed) + " thermal · enable Precise Location for the lag-adjusted readout";
-          }
-          if(locEnabled){
-            civilLine.textContent = fmtClock(thermalElapsed) + " thermal — " + LAG_LABEL + " · " + fmtClock(lr.solarElapsed) + " solar at " + fmtLon(currentLon) + " · " + civilText + " civil";
-            el("solarLine").textContent = "Solar lag " + fmtLagMins(currentLon * 4) + " vs Greenwich at " + fmtLon(currentLon) + " · thermal lag peaks 3h after solar noon";
-          } else {
-            civilLine.textContent = civilText + " civil · " + fmtClock(thermalElapsed) + " thermal";
-            el("solarLine").textContent = fmtClock(lr.solarElapsed) + " solar at " + fmtLon(currentLon) + " · thermal lag peaks 3h after solar noon";
-          }
+          civilLine.textContent = DOW[eff.getDay()].slice(0,3) + " " + MON[eff.getMonth()].slice(0,3) + " " + eff.getDate() + ", " + eff.getFullYear() +
+            " · " + civH12 + ":" + pad2(eff.getMinutes()) + ":" + pad2(eff.getSeconds()) + " " + civAmpm + " civil";
+          el("solarLine").textContent = fmtClock(lr.solarElapsed) + " solar at " + fmtLon(currentLon) + " · thermal lag peaks 3h after solar noon";
           // The instantaneous rate follows the longitude through the day — refresh it per second.
           rateLine.innerHTML = rateSentence(r);
           el("dRate").textContent = "× " + r.toFixed(4);
@@ -2065,141 +652,6 @@
         }
         requestAnimationFrame(tick);
       }
-
-      // ---------- Leibniz ring: binary dots after Leibniz's tactile clock (c. 1716) ----------
-      // Design layer only, toggleable, default OFF — when off, nothing is
-      // drawn and the face is exactly as before. When on:
-      //  · each of the 13 module seats (seats 0–12, April = 0, the counted
-      //    ring's own numerals) carries a radial row of 4 dots between its
-      //    numeral and the centre, on a radial line inside its counted
-      //    sector: hollow dot = 0, filled dot = 1, bit weights 1, 2, 4, 8
-      //    read from the centre outward, encoding the seat number in binary
-      //    (seat 12 = weights 4 and 8 filled; seat 0 = all hollow).
-      //  · a 9-dot row beside the count readout encodes the counted day
-      //    (0–363) the same way, weights 1…256 left to right.
-      // ZERO.ZERO FENCE: on April 1 (Zero.zero, outside the count) the
-      // counted-day row is NOT rendered — no figures — while the seat
-      // dot-rows still render normally.
-      var leibnizOn = false;
-      var leibnizG = document.getElementById("leibnizG");
-      var LEIBNIZ_RADII = [84.5, 91.5, 98.5, 105.5]; // weights 1, 2, 4, 8 — centre outward; since the 2026-11-20 centre expansions these ride the band (r 81-108) that wrapped the medallion — the LUNAR ring's old seat; the ring itself was removed 2026-11-20
-      var LEIBNIZ_OFFSET = 9.5; // degrees clockwise from the seat numeral's own radius, inside its equal sector
-      function leibnizBits(value, n){
-        var b = [], i;
-        for(i = 0; i < n; i++) b.push((value >> i) & 1);
-        return b;
-      }
-      function renderLeibnizRing(){
-        if(!leibnizOn){ leibnizG.innerHTML = ""; renderLeibnizCount(); return; }
-        var s = "", seat, k, bits, p, filled;
-        for(seat = 0; seat < 13; seat++){
-          bits = leibnizBits(seat, 4);
-          var ang = (seat + 0.5) * 360 / 13 + LEIBNIZ_OFFSET;
-          s += '<g data-leibniz-seat="' + seat + '"><title>Seat ' + seat + ' — binary dots: weights 1, 2, 4, 8 from the centre out</title>';
-          for(k = 0; k < 4; k++){
-            filled = bits[k] === 1;
-            p = pt(200, 200, LEIBNIZ_RADII[k], ang);
-            s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" ' +
-                 'data-weight="' + (1 << k) + '" data-bit="' + bits[k] + '" ' +
-                 (filled ? 'fill="#f6ecd7" stroke="#f6ecd7" stroke-width="3.0"'
-                         : 'fill="#0d1117" stroke="#f6ecd7" stroke-width="3.3"') + '/>';
-          }
-          s += '</g>';
-        }
-        leibnizG.innerHTML = s;
-        renderLeibnizCount();
-      }
-      function renderLeibnizCount(){
-        var row = document.getElementById("leibnizCountRow");
-        if(!row) return;
-        if(!leibnizOn){ row.hidden = true; row.innerHTML = ""; return; }
-        var eff = effectiveNow();
-        var cd = countDay(eff);
-        if(isBoundaryDay(eff) || cd === null){ row.hidden = true; row.innerHTML = ""; return; }
-        var bits = leibnizBits(cd, 9), html = "", k;
-        for(k = 0; k < 9; k++){
-          html += '<span class="lz-dot' + (bits[k] ? " filled" : "") + '" data-weight="' + (1 << k) + '" data-bit="' + bits[k] + '"></span>';
-        }
-        row.innerHTML = html;
-        row.setAttribute("aria-label", "Counted day " + cd + " in binary dots — hollow 0, filled 1, weights 1 to 256");
-        row.hidden = false;
-      }
-
-      // ---------- Leibniz clock medallion: the dial's centre ----------
-      // Always on (unlike the toggleable Leibniz ring above): the Leibniz
-      // clock sits at the centre of the Tourbillion, in a gold-rimmed
-      // medallion whose body is drawn with the phase ring (renderPhaseRing —
-      // the phase ring rides the medallion's rim: moon rings around the
-      // central Leibniz dots).
-      // THE CIRCULAR DOT CLOCK (Zero, 2026-11-20 — the Leibniz Calendar
-      // poster's form, commissioned as "alignment for the center of the
-      // LogiClock" once the COUNTED and THERMAL rings came off the face):
-      // thirteen seats around the medallion, ALIGNED TO THE SEAM — seat 0
-      // (April) opens on the origin line, the seats run clockwise in counted
-      // order through the equal sectors ((seat + 0.5) x 360/13, the counted
-      // ring's own anchor), and seat 12 (March) closes back to the seam.
-      // Every seat spells its own number in four dots, weights 1, 2, 4, 8
-      // from the centre out (bands r 31, 39.5, 48, 56.5), in the Leibniz dot
-      // style (hollow 0, filled 1, cream). The LIVE seat — the THERMAL-MODULE
-      // seat of the day's theta address (Zero's ruling, 2026-11-20: Nov 20
-      // sits in the October module, seat 7; April 1 inside March, seat 12)
-      // — is ringed in seam red-orange. The straight seat/counted rows the
-      // medallion carried before are gone; the counted day reads in the
-      // text readouts and the counted-day dot row beside them.
-      // A slim ring at the medallion's heart circles the hands' hub: gold on
-      // ordinary days. ZERO.ZERO FENCE: on April 1 (Zero.zero, the Clean
-      // Residual Day, outside the count) the heart ring turns seam-red —
-      // the ZERO.ZERO seam marker at the medallion's heart — and the label
-      // 0.0 stands inside the heart (Zero's label ruling, 2026-11-20: the
-      // zero.zero is labeled 0.0). The seat ring still renders on April 1,
-      // live seat 12, as the poster's ring does.
-      function renderMedallion(){
-        var g = document.getElementById("medallionDots");
-        if(!g) return;
-        var eff = effectiveNow();
-        var boundary = isBoundaryDay(eff);
-        var cd = countDay(eff);
-        // Zero's ruling (2026-11-20): the medallion's live seat reads the
-        // THERMAL-MODULE seat — moduleNumber of the day's Θ-address module
-        // (Nov 20: the October module, seat 7; on April 1 the address sits
-        // inside March, seat 12) — not the Gregorian month-name seat.
-        var seat = moduleNumber(addressFromTheta(thetaAt(eff).thetaAddr).module);
-        var s = '<title>Leibniz clock \u2014 seat ' + seat +
-                (boundary ? ' \u00B7 ZERO.ZERO, outside the count' : ' \u00B7 counted ' + cd) +
-                ': hollow 0, filled 1</title>';
-        s += '<circle cx="200" cy="200" r="24.6" fill="none" stroke="' + (boundary ? '#ff7a59' : '#d9a441') +
-             '" stroke-width="' + (boundary ? '5.4' : '3.3') + '"' + (boundary ? '' : ' opacity="0.55"') +
-             ' data-medallion-heart="' + (boundary ? 'zero' : 'hub') + '"/>';
-        var CBANDS = [31, 39.5, 48, 56.5], cs, ck, cbits, cang, cp, cfilled;
-        for(cs = 0; cs < 13; cs++){
-          cbits = leibnizBits(cs, 4);
-          cang = (cs + 0.5) * 360 / 13;
-          s += '<g data-centre-seat="' + cs + '"><title>Seat ' + cs + ' \u2014 binary dots: weights 1, 2, 4, 8 from the centre out</title>';
-          for(ck = 0; ck < 4; ck++){
-            cfilled = cbits[ck] === 1;
-            cp = pt(200, 200, CBANDS[ck], cang);
-            s += '<circle cx="' + cp[0].toFixed(1) + '" cy="' + cp[1].toFixed(1) + '" r="4.4" ' +
-                 'data-weight="' + (1 << ck) + '" data-bit="' + cbits[ck] + '" ' +
-                 (cfilled ? 'fill="#f6ecd7" stroke="#f6ecd7" stroke-width="3.0"'
-                          : 'fill="#11161f" stroke="#f6ecd7" stroke-width="3.3"') + '/>';
-          }
-          s += '</g>';
-        }
-        var hp = pt(200, 200, 43.75, (seat + 0.5) * 360 / 13);
-        s += '<circle cx="' + hp[0].toFixed(1) + '" cy="' + hp[1].toFixed(1) + '" r="17.5" fill="none" stroke="#e0705c" stroke-width="2.4" data-centre-live-seat="' + seat + '"><title>Live seat ' + seat + '</title></circle>';
-        if(boundary || cd === null){
-          s += '<text x="200" y="213" font-size="13.5" font-weight="800" letter-spacing="1" fill="#ff7a59" text-anchor="middle" dominant-baseline="central" data-medallion-zero="1">0.0</text>';
-        }
-        g.innerHTML = s;
-      }
-      function setLeibnizRing(on){
-        leibnizOn = !!on;
-        var tgl = document.getElementById("leibnizToggle");
-        if(tgl) tgl.checked = leibnizOn;
-        renderLeibnizRing();
-        return leibnizOn;
-      }
-      document.getElementById("leibnizToggle").addEventListener("change", function(){ setLeibnizRing(this.checked); });
 
       // ---------- Stepper ----------
       function setView(d){
@@ -2231,85 +683,6 @@
       lonRange.addEventListener("input", function(){ setLon(parseFloat(this.value)); });
       el("btnHomeLon").addEventListener("click", function(){ lonRange.value = HOME_LON; setLon(HOME_LON); });
 
-      // ---------- Latitude control (the observer, for the star chart) ----------
-      var latRange = el("latRange");
-      function setLat(lat){
-        currentLat = Math.max(-65, Math.min(75, +lat || 0));
-        if(document.activeElement !== latRange) latRange.value = currentLat;
-        el("latVal").textContent = fmtLat(currentLat) + (Math.abs(currentLat - HOME_LAT) < 0.05 ? " — Schoolcraft, Michigan (home)" : "");
-        el("latLag").innerHTML = "Polaris stands at altitude ≈ latitude here — <strong>" + fmtLat(currentLat) + "</strong>" +
-          (Math.abs(currentLat - HOME_LAT) < 0.05 ? " — this is home: the chart drawn for Schoolcraft's sky." : " — the star chart is re-drawn for this observer.");
-        lastSkyKey = ""; lastAddrKey = "";
-      }
-      latRange.addEventListener("input", function(){ setLat(parseFloat(this.value)); });
-      el("btnHomeLat").addEventListener("click", function(){ latRange.value = HOME_LAT; setLat(HOME_LAT); });
-      setLat(HOME_LAT);
-
-      // ---------- Precise location: the Archimedes axiom made real ----------
-      // The observer's own position, read ONLY when the user taps — no
-      // watchPosition, no background tracking, and the fix never leaves the
-      // device (it is applied to currentLat / currentLon in this page only).
-      // A successful fix goes through applyPreciseLocation — the one code path
-      // that sets the watch's location from a position — so the star chart's
-      // sky, the Moon and tide axis, the solar-thermal lag field and every
-      // location readout recompute from the fix on the next tick. A denied or
-      // unavailable fix is stated plainly and the previous location is kept;
-      // no position is ever faked. The hand-set sliders above stay untouched
-      // as the fallback, and HOME returns to the pinned Schoolcraft location.
-      var gpsFix = null; // { lat, lon, accuracy } of the last applied fix, or null
-      var gpsStatusEl = el("gpsStatus"), gpsValEl = el("gpsVal");
-      function fmtLat4(lat){ return Math.abs(lat).toFixed(4) + "° " + (lat < 0 ? "S" : "N"); }
-      function fmtLon4(lon){ return Math.abs(lon).toFixed(4) + "° " + (lon < 0 ? "W" : "E"); }
-      function fmtFixCoords(lat, lon){ return fmtLat4(lat) + ", " + fmtLon4(lon); }
-      function applyPreciseLocation(lat, lon, accuracy){
-        lat = +lat; lon = +lon;
-        if(!isFinite(lat) || !isFinite(lon)) return null;
-        setLat(lat);
-        setLon(lon);
-        var acc = (accuracy === undefined || accuracy === null || !isFinite(+accuracy)) ? null : Math.max(0, +accuracy);
-        gpsFix = { lat: currentLat, lon: currentLon, accuracy: acc };
-        if(gpsValEl) gpsValEl.textContent = "GPS fix" + (acc !== null ? " · ±" + Math.round(acc) + " m" : "");
-        if(gpsStatusEl) gpsStatusEl.textContent = "GPS fix: " + fmtFixCoords(currentLat, currentLon) +
-          (acc !== null ? " · ±" + Math.round(acc) + " m" : "") +
-          " — the sky, the Moon and tide axis, and the solar-thermal lag are now drawn for this place.";
-        lastSkyKey = ""; lastAddrKey = ""; lastSecond = -1; // force every location-driven layer + the digital readout to recompute
-        return { lat: currentLat, lon: currentLon, accuracy: acc };
-      }
-      function gpsFail(message){
-        if(gpsValEl) gpsValEl.textContent = gpsFix ? "GPS fix" + (gpsFix.accuracy !== null ? " · ±" + Math.round(gpsFix.accuracy) + " m" : "") : "Home pinned";
-        if(gpsStatusEl) gpsStatusEl.textContent = message + " Keeping previous location: " + fmtFixCoords(currentLat, currentLon) + ".";
-      }
-      function requestPreciseLocation(){
-        if(!("geolocation" in navigator) || !navigator.geolocation){
-          gpsFail("Location unavailable — this device or browser offers no geolocation.");
-          return;
-        }
-        if(gpsStatusEl) gpsStatusEl.textContent = "Requesting a precise location fix…";
-        try {
-          navigator.geolocation.getCurrentPosition(function(pos){
-            applyPreciseLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
-          }, function(err){
-            if(err && err.code === 1) gpsFail("Location denied — permission was refused, so no fix was taken.");
-            else if(err && err.code === 3) gpsFail("No fix available — the location request timed out.");
-            else gpsFail("No fix available — the device could not determine a position.");
-          }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-        } catch(e) {
-          gpsFail("Location unavailable — the location request could not start.");
-        }
-      }
-      function goHomePrecise(){
-        gpsFix = null;
-        latRange.value = HOME_LAT; lonRange.value = HOME_LON;
-        setLat(HOME_LAT); setLon(HOME_LON);
-        if(gpsValEl) gpsValEl.textContent = "Home pinned";
-        if(gpsStatusEl) gpsStatusEl.textContent = "Home — Schoolcraft, Michigan · " + fmtFixCoords(HOME_LAT, HOME_LON) + " (pinned location).";
-        lastSkyKey = ""; lastAddrKey = ""; lastSecond = -1;
-        return { lat: currentLat, lon: currentLon };
-      }
-      el("btnGps").addEventListener("click", requestPreciseLocation);
-      el("btnRefix").addEventListener("click", requestPreciseLocation);
-      el("btnGpsHome").addEventListener("click", goHomePrecise);
-
       // ---------- Verification handle (engine check) ----------
       window.ThermalWatch = {
         TBAR: TBAR,
@@ -2317,155 +690,11 @@
           var p = dateStr.split("-");
           var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
           var th = thetaAt(d), a = addressFromTheta(th.theta);
-          return { name:a.name, module:moduleNumber(a.module), week:a.week, day:a.day, mw:a.mw,
+          return { name:a.name, module:a.module + 1, week:a.week, day:a.day, mw:a.mw,
                    theta:+th.theta.toFixed(4), boundary:isBoundaryDay(d), countDay:countDay(d),
                    rate:+rateAt(d).toFixed(4) };
         },
-        countedFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var cd = countDay(d), b = isBoundaryDay(d);
-          if(b || cd === null) return { boundary:true, countDay:null, angle:0, countedModule:null, dayInModule:null };
-          var ang = function(f){ return +(((cd + f) / 364) * 360).toFixed(2); };
-          var lam3 = solarLon(d), th3 = thetaAt(d), ad3 = addressFromTheta(th3.thetaAddr);
-          return { boundary:false, countDay:cd, angleStart:ang(0), angleNoon:ang(0.5),
-                   countedModule:Math.floor(cd / 28), dayInModule:(cd % 28) + 1,
-                   weekInModule:Math.floor((cd % 28) / 7) + 1,
-                   goldLambda:+lam3.toFixed(1), goldAngle:+lam3.toFixed(2),
-                   thermalModule:ad3.name, thermalMw:ad3.mw };
-        },
-        leibnizFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var seats = [], s;
-          for(s = 0; s < 13; s++) seats.push({ seat: s, bits: leibnizBits(s, 4) });
-          var cd = countDay(d), b = isBoundaryDay(d);
-          return { enabled: leibnizOn, seats: seats,
-                   counted: (b || cd === null) ? { boundary: true, countDay: null, bits: null }
-                                                : { boundary: false, countDay: cd, bits: leibnizBits(cd, 9) } };
-        },
-        setLeibnizRing: function(on){ return setLeibnizRing(on); },
-        weekdayFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var wd = d.getDay();
-          return { weekday:WEEKDAYS[wd], index:wd, angle:+((wd + 0.5) * WD_SECTOR).toFixed(2),
-                   sectorStart:+(wd * WD_SECTOR).toFixed(2), sectorEnd:+(((wd + 1) * WD_SECTOR) % 360).toFixed(2) };
-        },
-        dateArmFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var a = dateArmFor(d);
-          return { month: a.month, week: a.week, day: a.day, text: a.text, html: a.html,
-                   boundary: !!a.boundary,
-                   gregorian: fmtDate(d), weekday: DOW[d.getDay()] };
-        },
-        zeroCountFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var cd = countDay(d), b = isBoundaryDay(d);
-          var thZ = thetaAt(d), adZ = addressFromTheta(thZ.thetaAddr);
-          if(b || cd === null) return { boundary:true, countDay:null, week:null, dayInWeek:null, thermalName:adZ.name, thermalMw:adZ.mw, thermalDay:adZ.day };
-          return { boundary:false, countDay:cd, week:Math.floor(cd / 7) + 1, dayInWeek:(cd % 7) + 1,
-                   thermalName:adZ.name, thermalMw:adZ.mw, thermalDay:adZ.day };
-        },
-        monthFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var thM = thetaAt(d), aM = addressFromTheta(thM.thetaAddr);
-          var angM = function(f){ return ((aM.module + ((aM.week - 1) + (aM.day - 1 + f) / 7) / 4) / 13) * 360 + THERMAL_ROT; };
-          var cdM = countDay(d), bM = isBoundaryDay(d);
-          var todayAng = function(f){ return (bM || cdM === null) ? 0 : ((cdM + f) / 364) * 360; };
-          var lamM = solarLon(d);
-          return { name:aM.name, module:moduleNumber(aM.module), solarIndex:aM.module,
-                   week:aM.week, day:aM.day, mw:aM.mw, boundary:bM, countDay:cdM,
-                   angle:+angM(0).toFixed(2), angleStart:+angM(0).toFixed(2), angleNoon:+angM(0.5).toFixed(2),
-                   todayAngle:+todayAng(0).toFixed(2), todayAngleStart:+todayAng(0).toFixed(2), todayAngleNoon:+todayAng(0.5).toFixed(2),
-                   goldLambda:+lamM.toFixed(1), goldAngle:+lamM.toFixed(2) };
-        },
-        lunarFor: function(dateStr){
-          var parts = dateStr.split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0];
-          var d = new Date(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), 0);
-          var L = lunarFor(d);
-          return { lunation:L.number, ageDays:+L.ageDays.toFixed(2), phase:L.phase,
-                   angle:+L.angle.toFixed(2), phaseAngle:+(L.phaseFrac * 360).toFixed(2),
-                   phaseFrac:+L.phaseFrac.toFixed(4), lunElapsed:+L.lunElapsed.toFixed(4),
-                   equinoxAge:+L.eqAge.toFixed(2), goldAngle:+solarLon(d).toFixed(2) };
-        },
-        seamFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var cycS = buildCycle(cycleYearOf(d));
-          var bS = isBoundaryDay(d);
-          // markerAngle = the angle the seam marker is rendered at while this date
-          // is in view: on April 1 it is the gold dot's own angle at that instant;
-          // on any other day it stands at April 1's canonical noon λ (seamAngle).
-          return { seamAngle:+cycS.seamAngle.toFixed(2), goldAngle:+solarLon(d).toFixed(2),
-                   boundary:bS, markerAngle:+(bS ? solarLon(d) : cycS.seamAngle).toFixed(2) };
-        },
-        thermalRotation: function(){ return +THERMAL_ROT.toFixed(4); },
-        gateSealFor: function(){
-          var cycG = buildCycle(cycleYearOf(new Date()));
-          var aG = ((cycG.spans[1].a0 % 360) + 360) % 360;
-          return { angle:+aG.toFixed(2), opens:cycG.spans[1].name, from:keyOf(cycG.spans[1].first.getFullYear(), cycG.spans[1].first.getMonth(), cycG.spans[1].first.getDate()), radius:164 };
-        },
         HOME_LON: HOME_LON,
-        HOME_LAT: HOME_LAT,
-        getLatitude: function(){ return currentLat; },
-        setLatitude: function(lat){ setLat(lat); return currentLat; },
-        // Precise location: applyPreciseLocation is the SAME code path the
-        // USE MY PRECISE LOCATION / RE-FIX buttons use for a real GPS fix —
-        // a supplied test position (e.g. London) applied here drives the sky,
-        // Moon/tide axis, lag field and readouts exactly as a fix does.
-        applyPreciseLocation: function(lat, lon, accuracy){ return applyPreciseLocation(lat, lon, accuracy); },
-        applyGpsFix: function(lat, lon, accuracy){ return applyPreciseLocation(lat, lon, accuracy); },
-        applyTestLocation: function(lat, lon, accuracy){ return applyPreciseLocation(lat, lon, accuracy); },
-        requestPreciseLocation: function(){ requestPreciseLocation(); },
-        getPreciseFix: function(){ return gpsFix ? { lat: gpsFix.lat, lon: gpsFix.lon, accuracy: gpsFix.accuracy } : null; },
-        getDigitalReadout: function(){
-          var nowD = new Date();
-          var lrD = lonReading(nowD, currentLon);
-          var enabled = !!gpsFix;
-          var digLabelEl = document.getElementById("digitalLabel");
-          var digTimeEl = document.getElementById("digitalTime");
-          return {
-            locationEnabled: enabled,
-            label: digLabelEl ? digLabelEl.textContent : (enabled ? LAG_LABEL : "Digital time"),
-            expectedLabel: enabled ? LAG_LABEL : "Digital time",
-            time: digTimeEl ? digTimeEl.textContent.replace(/\s+/g, " ").trim() : "",
-            lagAdjusted: enabled ? fmtClock(lrD.thermalElapsed) : null,
-            lagAdjusted12: enabled ? fmtClock12(lrD.thermalElapsed).text : null,
-            solar: fmtClock(lrD.solarElapsed),
-            thermal: fmtClock(lrD.thermalElapsed),
-            civil: fmtClock12(nowD.getHours() * 3600 + nowD.getMinutes() * 60 + nowD.getSeconds()).text,
-            lon: currentLon,
-            fix: gpsFix ? { lat: gpsFix.lat, lon: gpsFix.lon, accuracy: gpsFix.accuracy } : null
-          };
-        },
-        getLocation: function(){ return { lat: currentLat, lon: currentLon }; },
-        goHome: function(){ return goHomePrecise(); },
-        skyStarFor: function(name, dateStr){
-          var st = STAR_BY_NAME[name];
-          if(!st) return null;
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var aa = starAltAz(st, d, currentLat, currentLon);
-          return { name: st.name, raH: st.raH, dec: st.dec, mag: st.mag, alt: +aa.alt.toFixed(2), az: +aa.az.toFixed(2),
-                   ha: +aa.ha.toFixed(2), lst: +aa.lst.toFixed(2), visible: aa.alt >= 0, lat: currentLat, lon: currentLon };
-        },
-        skyLstFor: function(dateStr){
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          return +lstDeg(d, currentLon).toFixed(3);
-        },
-        skySep: function(n1, n2){ return +catalogSep(n1, n2).toFixed(3); },
-        skyCount: function(){ return STARS.length; },
         getLongitude: function(){ return currentLon; },
         setLongitude: function(lon){ setLon(lon); return currentLon; },
         lonReadingFor: function(dateStr, lon){
@@ -2476,92 +705,9 @@
                    meanRate:+lr2.rMean.toFixed(4), tInstC:+lr2.tInstC.toFixed(2),
                    tMeanC:+lr2.tMeanC.toFixed(2), solarHour:+lr2.solarHour.toFixed(2) };
         },
-        zodiacFor: function(dateStr){
-          var p = dateStr.split("-");
-          var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0);
-          var lam2 = solarLon(d), cyc2 = buildCycle(cycleYearOf(d)), z = zodiacFor(lam2, cyc2), t = termFor(lam2), a = animalFor(d);
-          var th2 = thetaAt(d), ad2 = addressFromTheta(th2.thetaAddr);
-          return { gregorian: fmtDate(d), lambda:+lam2.toFixed(1),
-                   module: ad2.name, mw: ad2.mw, day: ad2.day, countDay: countDay(d), boundary: isBoundaryDay(d),
-                   sign: z.name, glyph: z.glyph, degInSign:+z.degIn.toFixed(1),
-                   signStart:+z.start.toFixed(2), signEnd:+z.end.toFixed(2),
-                   signCentre:+z.centre.toFixed(2), signMonth: z.month, signWidth:+z.width.toFixed(2),
-                   termHanzi: t.hanzi, termPinyin: t.pinyin, termEn: t.en, termStart: t.start,
-                   animalYear: a.label, animalHanzi: a.hanzi, animalSince: a.since };
-        },
-        zodiacSectors: function(cy){
-          var cyc3 = buildCycle(cy || cycleYearOf(new Date()));
-          return zodiacPartition(cyc3).map(function(e){
-            return { sign:e.name, glyph:e.glyph, month:e.month,
-                     centre:+e.centreMod.toFixed(2), start:+e.startMod.toFixed(2),
-                     end:+e.endMod.toFixed(2), width:+e.width.toFixed(2) };
-          });
-        },
-        moonOrbitFor: function(dateStr){
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var ms = moonState(d, currentLat, currentLon);
-          var lun = lunarFor(d);
-          // marker position by the same transform the marker is drawn with
-          var aR = ms.az * Math.PI/180, mx = 400 + 330 * Math.sin(aR), my = 400 - 330 * Math.cos(aR);
-          var pageAng = ((Math.atan2(mx - 400, -(my - 400)) * 180/Math.PI) % 360 + 360) % 360;
-          return { lambdaMoon:+ms.lam.toFixed(2), lambdaSun:+ms.sunLam.toFixed(2), elongation:+ms.elong.toFixed(2),
-                   raH:+ms.raH.toFixed(3), dec:+ms.dec.toFixed(2), alt:+ms.alt.toFixed(2), az:+ms.az.toFixed(2),
-                   markerX:+mx.toFixed(1), markerY:+my.toFixed(1), markerPageAngle:+pageAng.toFixed(2),
-                   phaseFrac:+lun.phaseFrac.toFixed(4), lat:currentLat, lon:currentLon };
-        },
-        tideFor: function(dateStr){
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var ms = moonState(d, currentLat, currentLon);
-          var amp = tideAmp(ms.elong), ax = ms.az;
-          var aR = ax * Math.PI/180, mx = 400 + 330 * Math.sin(aR), my = 400 - 330 * Math.cos(aR);
-          var pageAng = ((Math.atan2(mx - 400, -(my - 400)) * 180/Math.PI) % 360 + 360) % 360;
-          return { axisAngle:+ax.toFixed(2), moonPageAngle:+pageAng.toFixed(2), elongation:+ms.elong.toFixed(2),
-                   amplitude:+amp.toFixed(4), baseRadius:TIDE_R,
-                   rAxis:+tideRadius(ax, ax, amp).toFixed(1), rAntipode:+tideRadius(ax + 180, ax, amp).toFixed(1),
-                   rPlus90:+tideRadius(ax + 90, ax, amp).toFixed(1), rMinus90:+tideRadius(ax - 90, ax, amp).toFixed(1),
-                   ampFull:+tideAmp(180).toFixed(4), ampQuarter:+tideAmp(90).toFixed(4),
-                   ampNew:+tideAmp(0).toFixed(4), ratioFullToQuarter:+(tideAmp(180) / tideAmp(90)).toFixed(3), lagDeg:0 };
-        },
-        sunSkyFor: function(dateStr){
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var sn = sunState(d, currentLat, currentLon);
-          return { lambda:+sn.lam.toFixed(2), raH:+sn.raH.toFixed(3), dec:+sn.dec.toFixed(2),
-                   alt:+sn.alt.toFixed(2), az:+sn.az.toFixed(2), visible: sn.alt >= 0, lat:currentLat, lon:currentLon };
-        },
-        planetFor: function(name, dateStr){
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var ps = planetState(name, d, currentLat, currentLon);
-          if(!ps) return null;
-          return { name:ps.name, glyph:ps.glyph, raH:+ps.raH.toFixed(3), dec:+ps.dec.toFixed(2),
-                   alt:+ps.alt.toFixed(2), az:+ps.az.toFixed(2), distAU:+ps.distAU.toFixed(3), visible:ps.visible };
-        },
-        quasarFor: function(name, dateStr){
-          var q = null, i;
-          for(i = 0; i < QUASARS.length; i++) if(QUASARS[i].name === name) q = QUASARS[i];
-          if(!q) return null;
-          var parts = String(dateStr).split("T");
-          var dp = parts[0].split("-");
-          var tp = parts[1] ? parts[1].split(":") : [12, 0, 0];
-          var d = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), +(tp[2] || 0)));
-          var aa = altAzEq(q.raH, q.dec, d, currentLat, currentLon);
-          return { name:q.name, raH:q.raH, dec:q.dec, alt:+aa.alt.toFixed(2), az:+aa.az.toFixed(2),
-                   lst:+aa.lst.toFixed(2), visible: aa.alt >= 0, lat:currentLat, lon:currentLon };
-        },
         spansFor: function(cy){
           return buildCycle(cy).spans.map(function(s, i){
-            return { n:moduleNumber(i), name:s.name, from:keyOf(s.first.getFullYear(), s.first.getMonth(), s.first.getDate()),
+            return { n:i + 1, name:s.name, from:keyOf(s.first.getFullYear(), s.first.getMonth(), s.first.getDate()),
                      to:keyOf(s.after.getFullYear(), s.after.getMonth(), s.after.getDate()),
                      days:s.days, arc:+s.arc.toFixed(1) };
           });
@@ -2569,172 +715,6 @@
       };
 
       requestAnimationFrame(tick);
-    })();
-    </script>
-
-    <script>
-    (function(){
-      "use strict";
-      // ---------- Screensaver / ambient mode ----------
-      // The live face itself is moved into the overlay while the mode runs, so
-      // every hand — gold sun, green weekday, red thermal seconds — keeps its
-      // real rate from the main engine; nothing is re-drawn or faked here.
-      var IDLE_MS = 90000;
-      var MOVE_THRESHOLD = 14; // px of pointer travel from the entry point before exit
-      var GRACE_MS = 750;      // ignore exit gestures in the first moments after engaging
-      var overlay = document.getElementById("screensaver");
-      var inner = document.getElementById("ssInner");
-      var slot = document.getElementById("ssFaceSlot");
-      var faceWrap = document.querySelector(".sky-stage .face-wrap");
-      var ssTimeMain = document.getElementById("ssTimeMain");
-      var ssTimeSec = document.getElementById("ssTimeSec");
-      var ssDate = document.getElementById("ssDate");
-      var ssCount = document.getElementById("ssCount");
-      var btn = document.getElementById("btnScreensaver");
-      if(!overlay || !faceWrap) return;
-      var placeholder = document.createComment("face-wrap home");
-      faceWrap.parentNode.insertBefore(placeholder, faceWrap);
-
-      var active = false, engagedAt = 0, entryPoint = null;
-      var wakeLock = null, rafId = null, idleTimer = null, lastSec = -1;
-
-      function pad2(n){ return (n < 10 ? "0" : "") + n; }
-
-      function requestWakeLock(){
-        if(!("wakeLock" in navigator) || !navigator.wakeLock) return;
-        try {
-          var p = navigator.wakeLock.request("screen");
-          if(p && p.then) p.then(function(lock){
-            wakeLock = lock;
-            if(lock && lock.addEventListener) lock.addEventListener("release", function(){ if(wakeLock === lock) wakeLock = null; });
-          }, function(){ /* unavailable or refused — the mode still works */ });
-        } catch(e){ /* no wake lock — the mode still works */ }
-      }
-      function releaseWakeLock(){
-        if(wakeLock){ try { wakeLock.release(); } catch(e){} wakeLock = null; }
-      }
-      document.addEventListener("visibilitychange", function(){
-        if(active && document.visibilityState === "visible" && !wakeLock) requestWakeLock();
-      });
-
-      function updateReadout(now){
-        // Follow the main digital readout when it exists — so with a GPS fix
-        // the screensaver shows the same lag-adjusted time and label, and
-        // without one it shows plain civil time, exactly as the face does.
-        var digTimeEl = document.getElementById("digitalTime");
-        var digText = digTimeEl ? digTimeEl.textContent.replace(/\s+/g, " ").trim() : "";
-        var dm = digText.match(/^(\d+:\d+):(\d+)\s*(AM|PM)?$/i);
-        if(dm){
-          ssTimeMain.textContent = dm[1];
-          ssTimeSec.textContent = ":" + dm[2] + (dm[3] ? " " + dm[3].toUpperCase() : "");
-        } else {
-          var h = now.getHours(), ampm = h >= 12 ? "PM" : "AM", h12 = h % 12 || 12;
-          ssTimeMain.textContent = h12 + ":" + pad2(now.getMinutes());
-          ssTimeSec.textContent = ":" + pad2(now.getSeconds()) + " " + ampm;
-        }
-        var dateLine = document.getElementById("dateLine");
-        if(dateLine && dateLine.textContent && dateLine.textContent !== "—") ssDate.textContent = dateLine.textContent;
-        var armLine = document.getElementById("dateArmLine");
-        if(armLine && armLine.textContent && armLine.textContent !== "—" && ssDate.textContent) ssDate.textContent = ssDate.textContent + "  ·  " + armLine.textContent.replace(/\s+/g, " ").trim();
-        var digBoxEl = document.getElementById("digitalReadout");
-        var digLabelEl = document.getElementById("digitalLabel");
-        if(digBoxEl && digLabelEl && digBoxEl.getAttribute("data-mode") === "lag-adjusted" && ssDate.textContent) ssDate.textContent = ssDate.textContent + "  ·  " + digLabelEl.textContent;
-        var zeroLine = document.getElementById("zeroLine");
-        if(zeroLine && zeroLine.textContent){
-          var t = zeroLine.textContent.replace(/\s+/g, " ").trim();
-          if(t && t !== "—"){
-            ssCount.textContent = t;
-            ssCount.classList.toggle("ss-zero", t.indexOf("ZERO.ZERO") !== -1 || t.indexOf("ZERO DAY") !== -1);
-          }
-        }
-      }
-      // Burn-in protection: the whole composition drifts a few pixels on two
-      // long, incommensurate periods (~7 and ~11 minutes), so it eases
-      // continuously and never jumps.
-      function driftLoop(){
-        if(!active) return;
-        var t = Date.now();
-        var x = 7 * Math.sin(2 * Math.PI * t / 420000);
-        var y = 5 * Math.cos(2 * Math.PI * t / 660000);
-        inner.style.transform = "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px)";
-        var now = new Date();
-        if(now.getSeconds() !== lastSec){ lastSec = now.getSeconds(); updateReadout(now); }
-        rafId = requestAnimationFrame(driftLoop);
-      }
-
-      function engage(){
-        if(active) return;
-        active = true; engagedAt = Date.now(); entryPoint = null; lastSec = -1;
-        slot.appendChild(faceWrap);
-        overlay.hidden = false;
-        document.body.classList.add("ss-on");
-        updateReadout(new Date());
-        requestWakeLock();
-        rafId = requestAnimationFrame(driftLoop);
-        clearTimeout(idleTimer);
-      }
-      function exit(){
-        if(!active) return;
-        active = false;
-        if(rafId) cancelAnimationFrame(rafId);
-        rafId = null;
-        releaseWakeLock();
-        overlay.hidden = true;
-        document.body.classList.remove("ss-on");
-        inner.style.transform = "";
-        placeholder.parentNode.insertBefore(faceWrap, placeholder.nextSibling);
-        armIdle();
-      }
-
-      function armIdle(){
-        clearTimeout(idleTimer);
-        if(active) return;
-        idleTimer = setTimeout(function(){ engage(); }, IDLE_MS);
-      }
-      function noteInteraction(){
-        if(!active) armIdle();
-      }
-      ["pointerdown", "keydown", "touchstart", "wheel"].forEach(function(ev){
-        document.addEventListener(ev, noteInteraction, { passive:true });
-      });
-      var moveTick = 0;
-      document.addEventListener("pointermove", function(){
-        if(active) return;
-        var n = ++moveTick;
-        if(n % 12 === 0) armIdle(); // pointer drift counts as presence, throttled
-      }, { passive:true });
-
-      // Exit gestures — only while active, and only after the grace moment so
-      // the tap that opened the mode cannot close it again.
-      function pastGrace(){ return Date.now() - engagedAt > GRACE_MS; }
-      overlay.addEventListener("pointerdown", function(){ if(pastGrace()) exit(); });
-      overlay.addEventListener("click", function(){ if(pastGrace()) exit(); });
-      document.addEventListener("keydown", function(){ if(active && pastGrace()) exit(); });
-      document.addEventListener("pointermove", function(e){
-        if(!active || !pastGrace()) return;
-        if(!entryPoint){ entryPoint = { x:e.clientX, y:e.clientY }; return; }
-        var dx = e.clientX - entryPoint.x, dy = e.clientY - entryPoint.y;
-        if(dx * dx + dy * dy > MOVE_THRESHOLD * MOVE_THRESHOLD) exit();
-      }, { passive:true });
-
-      if(btn) btn.addEventListener("click", function(){ engage(); });
-      document.addEventListener("visibilitychange", function(){
-        if(document.visibilityState === "visible") noteInteraction();
-      });
-
-      // Verification / companion handle — the same code paths the button uses.
-      var api = {
-        engage: engage, exit: exit, isActive: function(){ return active; },
-        idleMs: IDLE_MS,
-        hasWakeLock: function(){ return !!wakeLock; }
-      };
-      window.Screensaver = api;
-      if(window.ThermalWatch) window.ThermalWatch.screensaver = api;
-
-      // Deep link: ?mode=screensaver opens directly in the mode.
-      var mode = null;
-      try { mode = new URLSearchParams(window.location.search).get("mode"); } catch(e){}
-      if(mode === "screensaver") engage(); else armIdle();
     })();
     </script>
   </body>
