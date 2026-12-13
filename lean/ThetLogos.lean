@@ -345,3 +345,5 @@ import ThetLogos.ResponseLawQuadraticDirectionPin
 import ThetLogos.FiniteWeylRobertsonPin
 import ThetLogos.ThermalEntropyMasterPin
 import ThetLogos.QuantumTopologySlackPin
+import ThetLogos.InfiniteModeOffDiagonalConvergencePin
+import ThetLogos.ResponseLawForcingConstraintPin
