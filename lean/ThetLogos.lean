@@ -340,3 +340,6 @@ import ThetLogos.FiniteWeylConjugateSeatPin
 import ThetLogos.FaradayFluctuationBridgePin
 import ThetLogos.ResponseLawDerivedDirectionPin
 import ThetLogos.InfiniteModeUniformControlPin
+import ThetLogos.InfiniteModeTwoPointConvergencePin
+import ThetLogos.ResponseLawQuadraticDirectionPin
+import ThetLogos.FiniteWeylRobertsonPin
