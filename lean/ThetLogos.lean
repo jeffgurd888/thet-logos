@@ -343,3 +343,5 @@ import ThetLogos.InfiniteModeUniformControlPin
 import ThetLogos.InfiniteModeTwoPointConvergencePin
 import ThetLogos.ResponseLawQuadraticDirectionPin
 import ThetLogos.FiniteWeylRobertsonPin
+import ThetLogos.ThermalEntropyMasterPin
+import ThetLogos.QuantumTopologySlackPin
