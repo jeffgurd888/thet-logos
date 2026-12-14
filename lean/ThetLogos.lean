@@ -349,3 +349,4 @@ import ThetLogos.InfiniteModeOffDiagonalConvergencePin
 import ThetLogos.ResponseLawForcingConstraintPin
 import ThetLogos.InfiniteModeLimitVectorPin
 import ThetLogos.InfiniteModeLimitReconstructionPin
+import ThetLogos.InfiniteModeLimitAlgebraPin
