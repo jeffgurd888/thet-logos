@@ -352,3 +352,4 @@ import ThetLogos.InfiniteModeLimitReconstructionPin
 import ThetLogos.InfiniteModeLimitAlgebraPin
 import ThetLogos.InfiniteModeGaugeHamSpectrumPin
 import ThetLogos.InfiniteModeNonabelianInteractionPin
+import ThetLogos.InfiniteModeContinuumSpectrumUniformPin
