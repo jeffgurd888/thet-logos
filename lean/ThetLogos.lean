@@ -347,3 +347,4 @@ import ThetLogos.ThermalEntropyMasterPin
 import ThetLogos.QuantumTopologySlackPin
 import ThetLogos.InfiniteModeOffDiagonalConvergencePin
 import ThetLogos.ResponseLawForcingConstraintPin
+import ThetLogos.InfiniteModeLimitVectorPin
