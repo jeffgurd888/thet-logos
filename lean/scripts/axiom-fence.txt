@@ -4774,3 +4774,13 @@ ThetLogos.spacelikeSeparatedAt_symm
 ThetLogos.wightmanBundle_translationInvariant
 ThetLogos.wightmanBundle_positivity_diagonal
 ThetLogos.not_isLorentz_two_smul_id
+# OSReconstructionSeatPin, ledger 280
+import ThetLogos.OSReconstructionSeatPin
+ThetLogos.isOrthogonal_id
+ThetLogos.isOrthogonal_comp
+ThetLogos.euclidMotion_id_zero
+ThetLogos.osBundle_translationInvariant
+ThetLogos.osBundle_reflectionPositive_diagonal
+ThetLogos.not_nonGaussian_zero
+ThetLogos.osReconstructionSeat_apply
+ThetLogos.not_isOrthogonal_two_smul_id
