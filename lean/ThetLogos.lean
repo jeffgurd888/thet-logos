@@ -354,3 +354,4 @@ import ThetLogos.InfiniteModeGaugeHamSpectrumPin
 import ThetLogos.InfiniteModeNonabelianInteractionPin
 import ThetLogos.InfiniteModeContinuumSpectrumUniformPin
 import ThetLogos.InfiniteModeForcedCompatibilityPin
+import ThetLogos.ConjugateSeatHbarScalePin
