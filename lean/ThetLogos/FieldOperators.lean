@@ -194,7 +194,7 @@ theorem smearedBoson_cyclic_of_surjective (hsurj : Function.Surjective smear) :
       obtain ⟨f, rfl⟩ := hsurj v
       exact ⟨f, rfl⟩
   rw [hset]
-  exact vacuum_cyclic V
+  exact vacuum_cyclicBos V
 
 /-!
 ## Priced windows: the full smeared fields

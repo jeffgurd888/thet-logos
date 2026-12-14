@@ -357,3 +357,4 @@ import ThetLogos.InfiniteModeForcedCompatibilityPin
 import ThetLogos.ConjugateSeatHbarScalePin
 import ThetLogos.InfiniteModeUniformInteractingPin
 import ThetLogos.ResponseLawConstraintDerivationPin
+import ThetLogos.WightmanFrontierPin
