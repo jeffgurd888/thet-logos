@@ -361,3 +361,4 @@ import ThetLogos.WightmanFrontierPin
 import ThetLogos.OSReconstructionSeatPin
 import ThetLogos.TrivialBundleInhabitantPin
 import ThetLogos.DeltaFamilyPin
+import ThetLogos.DeltaObstructionPin
