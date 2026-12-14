@@ -364,3 +364,4 @@ import ThetLogos.DeltaFamilyPin
 import ThetLogos.DeltaObstructionPin
 import ThetLogos.MixtureFamilyPin
 import ThetLogos.ConvexMixturePin
+import ThetLogos.SpinRestMassCorrelationPin
