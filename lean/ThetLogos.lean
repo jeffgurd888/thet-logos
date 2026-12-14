@@ -363,3 +363,4 @@ import ThetLogos.TrivialBundleInhabitantPin
 import ThetLogos.DeltaFamilyPin
 import ThetLogos.DeltaObstructionPin
 import ThetLogos.MixtureFamilyPin
+import ThetLogos.ConvexMixturePin
