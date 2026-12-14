@@ -4784,3 +4784,13 @@ ThetLogos.osBundle_reflectionPositive_diagonal
 ThetLogos.not_nonGaussian_zero
 ThetLogos.osReconstructionSeat_apply
 ThetLogos.not_isOrthogonal_two_smul_id
+# TrivialBundleInhabitantPin, ledger 281
+import ThetLogos.TrivialBundleInhabitantPin
+ThetLogos.trivialFamily_zero_apply
+ThetLogos.trivialFamily_succ_apply
+ThetLogos.trivialFamily_positive
+ThetLogos.trivialFamily_clustering
+ThetLogos.osBundle_inhabited_trivial
+ThetLogos.wightmanBundle_inhabited_trivial
+ThetLogos.not_nonGaussian_trivialFamily
+ThetLogos.inhabitation_not_interaction

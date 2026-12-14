@@ -359,3 +359,4 @@ import ThetLogos.InfiniteModeUniformInteractingPin
 import ThetLogos.ResponseLawConstraintDerivationPin
 import ThetLogos.WightmanFrontierPin
 import ThetLogos.OSReconstructionSeatPin
+import ThetLogos.TrivialBundleInhabitantPin
