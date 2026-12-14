@@ -4694,3 +4694,13 @@ ThetLogos.summable_inner_towerCoeff
 ThetLogos.inner_tsum_conj_symm
 ThetLogos.inner_tsum_self_eq_mass
 ThetLogos.addFamily_constOne_not_summable
+# InfiniteModeGaugeHamSpectrumPin, ledger 272
+import ThetLogos.InfiniteModeGaugeHamSpectrumPin
+ThetLogos.gaugePhase_mass
+ThetLogos.diagHamEnergy_gaugePhase
+ThetLogos.gaugePhase_comp
+ThetLogos.diagHamEnergy_nonneg
+ThetLogos.diagHamEnergy_gap_bound
+ThetLogos.diagHamAction_single
+ThetLogos.diagHamEnergy_zero_mode
+ThetLogos.gaugePhase_diagHamAction

@@ -350,3 +350,4 @@ import ThetLogos.ResponseLawForcingConstraintPin
 import ThetLogos.InfiniteModeLimitVectorPin
 import ThetLogos.InfiniteModeLimitReconstructionPin
 import ThetLogos.InfiniteModeLimitAlgebraPin
+import ThetLogos.InfiniteModeGaugeHamSpectrumPin
