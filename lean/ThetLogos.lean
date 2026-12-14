@@ -351,3 +351,4 @@ import ThetLogos.InfiniteModeLimitVectorPin
 import ThetLogos.InfiniteModeLimitReconstructionPin
 import ThetLogos.InfiniteModeLimitAlgebraPin
 import ThetLogos.InfiniteModeGaugeHamSpectrumPin
+import ThetLogos.InfiniteModeNonabelianInteractionPin
