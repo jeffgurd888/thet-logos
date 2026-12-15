@@ -370,3 +370,4 @@ import ThetLogos.InfiniteRelaxationToZeroPin
 import ThetLogos.AnalyticContinuationSeatPin
 import ThetLogos.InteractingBundleInhabitantPin
 import ThetLogos.ContinuumGaugeGroupPin
+import ThetLogos.UniformMassGapPin
