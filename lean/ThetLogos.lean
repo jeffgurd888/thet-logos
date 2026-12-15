@@ -377,3 +377,4 @@ import ThetLogos.CovariantDerivativeSeatPin
 import ThetLogos.HolonomyParallelTransportSeatPin
 import ThetLogos.DG01LocalConnectionCompatibilitySeat
 import ThetLogos.DGCampaignBGeometrySeat
+import ThetLogos.InteractionGaugeSeatPin
