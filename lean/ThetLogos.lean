@@ -395,3 +395,4 @@ import ThetLogos.AdExteriorDerivativeSeatPin
 import ThetLogos.InTreeBracketAdEquivarianceSeatPin
 import ThetLogos.ConstructedExteriorDerivativeMaurerCartanSeatPin
 import ThetLogos.MaurerCartanThetaChartDSeatPin
+import ThetLogos.MaurerCartanThetaTransitionSeatPin
