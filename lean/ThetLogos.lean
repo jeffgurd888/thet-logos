@@ -393,3 +393,4 @@ import ThetLogos.WedgeCurvatureSeatPin
 import ThetLogos.BianchiGaugeCovarianceSeatPin
 import ThetLogos.AdExteriorDerivativeSeatPin
 import ThetLogos.InTreeBracketAdEquivarianceSeatPin
+import ThetLogos.ConstructedExteriorDerivativeMaurerCartanSeatPin
