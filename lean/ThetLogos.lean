@@ -372,3 +372,4 @@ import ThetLogos.InteractingBundleInhabitantPin
 import ThetLogos.ContinuumGaugeGroupPin
 import ThetLogos.UniformMassGapPin
 import ThetLogos.ConnectionCurvatureSeatPin
+import ThetLogos.NonabelianCommutatorSeatPin
