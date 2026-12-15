@@ -368,3 +368,4 @@ import ThetLogos.SpinRestMassCorrelationPin
 import ThetLogos.ThermalStringSlackFifthFieldPin
 import ThetLogos.InfiniteRelaxationToZeroPin
 import ThetLogos.AnalyticContinuationSeatPin
+import ThetLogos.InteractingBundleInhabitantPin
