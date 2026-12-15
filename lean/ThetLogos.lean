@@ -407,3 +407,4 @@ import ThetLogos.OrthogonalReflectionWickSeatPin
 import ThetLogos.OrthogonalWickDischargeSeatPin
 import ThetLogos.AmplitudeKernelDynamicsSeatPin
 import ThetLogos.PositionKernelUniformGapSeatPin
+import ThetLogos.PairwiseDiagonalKernelSeatPin
