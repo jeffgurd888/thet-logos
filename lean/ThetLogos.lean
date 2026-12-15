@@ -405,3 +405,4 @@ import ThetLogos.GeneralGaugeConstantKernelSeatPin
 import ThetLogos.BasisPairSymmetryDischargeSeatPin
 import ThetLogos.OrthogonalReflectionWickSeatPin
 import ThetLogos.OrthogonalWickDischargeSeatPin
+import ThetLogos.AmplitudeKernelDynamicsSeatPin
