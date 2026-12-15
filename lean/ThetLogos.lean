@@ -402,3 +402,4 @@ import ThetLogos.MaurerCartanIndependentBracketThetaSeatPin
 import ThetLogos.BasisPairInfiniteBracketMFDerivSeatPin
 import ThetLogos.MixedPartialNormFactorSeatPin
 import ThetLogos.GeneralGaugeConstantKernelSeatPin
+import ThetLogos.BasisPairSymmetryDischargeSeatPin
