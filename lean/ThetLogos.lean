@@ -373,3 +373,4 @@ import ThetLogos.ContinuumGaugeGroupPin
 import ThetLogos.UniformMassGapPin
 import ThetLogos.ConnectionCurvatureSeatPin
 import ThetLogos.NonabelianCommutatorSeatPin
+import ThetLogos.CovariantDerivativeSeatPin
