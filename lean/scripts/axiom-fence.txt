@@ -5066,3 +5066,18 @@ ThetLogos.interactionAction_zero_fields
 ThetLogos.interactionAction_scaling_not_invariant
 ThetLogos.interactionAction_neg
 ThetLogos.interactionAction_zero_coupling
+
+# ContinuumLimitSeatPin, ledger 300
+import ThetLogos.ContinuumLimitSeatPin
+CampaignD.mesh_pos
+CampaignD.mesh_tendsto_zero
+CampaignD.mesh_antitone
+CampaignD.error_bound_tendsto_zero
+CampaignD.observable_converges
+CampaignD.renorm_factor_one_preserves
+CampaignD.renorm_coupling_converges
+CampaignD.rg_distance_bound
+CampaignD.rg_converges_to_fixed_point
+CampaignD.boundary_compatible_limit
+CampaignD.constant_error_not_tendsto_zero
+CampaignD.diverging_renorm_not_tendsto_zero
