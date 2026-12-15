@@ -399,3 +399,4 @@ import ThetLogos.MaurerCartanThetaTransitionSeatPin
 import ThetLogos.MaurerCartanThetaNonlinearSeatPin
 import ThetLogos.MaurerCartanBianchiOutrightSeatPin
 import ThetLogos.MaurerCartanIndependentBracketThetaSeatPin
+import ThetLogos.BasisPairInfiniteBracketMFDerivSeatPin
