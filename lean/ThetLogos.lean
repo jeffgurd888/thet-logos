@@ -382,3 +382,4 @@ import ThetLogos.ContinuumLimitSeatPin
 import ThetLogos.QFTCampaignEAuditSeat
 import ThetLogos.YangMillsObligationsSeatPin
 import ThetLogos.PrincipalBundleInterfaceSeatPin
+import ThetLogos.PrincipalBundleConnectionSeat
