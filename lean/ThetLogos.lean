@@ -397,3 +397,4 @@ import ThetLogos.ConstructedExteriorDerivativeMaurerCartanSeatPin
 import ThetLogos.MaurerCartanThetaChartDSeatPin
 import ThetLogos.MaurerCartanThetaTransitionSeatPin
 import ThetLogos.MaurerCartanThetaNonlinearSeatPin
+import ThetLogos.MaurerCartanBianchiOutrightSeatPin
