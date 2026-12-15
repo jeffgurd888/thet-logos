@@ -410,3 +410,4 @@ import ThetLogos.PositionKernelUniformGapSeatPin
 import ThetLogos.PairwiseDiagonalKernelSeatPin
 import ThetLogos.PairwiseReflectionPositivitySeatPin
 import ThetLogos.GaussianWickLiftSeatPin
+import ThetLogos.AssembledReflectionRotationSeatPin
