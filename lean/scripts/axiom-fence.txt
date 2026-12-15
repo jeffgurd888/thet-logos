@@ -5285,3 +5285,21 @@ ThetLogos.bianchiSeat_flat
 ThetLogos.bracketSeat_jacobi_cyclic
 ThetLogos.gaugeTransformFormSeat_not_automatic
 ThetLogos.bianchiSeat_not_automatic
+
+# AdExteriorDerivativeSeatPin, ledger 313
+import ThetLogos.AdExteriorDerivativeSeatPin
+ThetLogos.conjMap_apply
+ThetLogos.conjMap_one_eq_id
+ThetLogos.conjMap_comp
+ThetLogos.conjMap_inv_apply
+ThetLogos.conjMap_bijective
+ThetLogos.conjMap_contMDiff
+ThetLogos.AdSeat_one_apply
+ThetLogos.AdSeat_mul_apply
+ThetLogos.AdSeat_inv_apply
+ThetLogos.gaugeTransformFormSeat_AdSeat_one
+ThetLogos.conjMap_ne_id
+ThetLogos.ExteriorDerivativeSeat.dOne_zero
+ThetLogos.ExteriorDerivativeSeat.dTwo_zero
+ThetLogos.ExteriorDerivativeSeat.dTwo_curvatureSeat
+ThetLogos.ExteriorDerivativeSeat.not_determine
