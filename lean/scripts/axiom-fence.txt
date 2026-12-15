@@ -5019,3 +5019,14 @@ ThetLogos.exists_holonomy_not_identity
 ThetLogos.exists_parallelTransport_not_commute_order
 ThetLogos.holonomy_not_determine_path
 ThetLogos.exists_nontrivial_steps_holonomy_identity_not_trivial
+
+# DG01LocalConnectionCompatibilitySeat, ledger 297
+import ThetLogos.DG01LocalConnectionCompatibilitySeat
+DG01.localForm_determined
+DG01.correctionTerm_forced
+DG01.correctionTerm_self_identity
+DG01.globalForm_of_trivialTransition
+DG01.compatible_of_globalForm
+DG01.compatible_trans
+DG01.zeroForms_compatible_iff
+DG01.compatible_not_equal_localForms
