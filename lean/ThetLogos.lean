@@ -403,3 +403,4 @@ import ThetLogos.BasisPairInfiniteBracketMFDerivSeatPin
 import ThetLogos.MixedPartialNormFactorSeatPin
 import ThetLogos.GeneralGaugeConstantKernelSeatPin
 import ThetLogos.BasisPairSymmetryDischargeSeatPin
+import ThetLogos.OrthogonalReflectionWickSeatPin
