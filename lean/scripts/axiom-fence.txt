@@ -5211,3 +5211,21 @@ ThetLogos.contMDiffSeat_of_le
 ThetLogos.contMDiffSeat_continuous
 ThetLogos.contMDiffSeat_zero_is_continuity
 ThetLogos.contMDiffSeat_product_not_determine_factor
+
+# TrivializationMFDerivThetaSeatPin, ledger 309
+import ThetLogos.TrivializationMFDerivThetaSeatPin
+ThetLogos.trivEquiv_apply_inv
+ThetLogos.trivEquiv_inv_apply
+ThetLogos.trivEquiv_bijective
+ThetLogos.trivEquiv_contMDiff
+ThetLogos.trivEquiv_contMDiff_symm
+ThetLogos.trivEquiv_refl_apply
+ThetLogos.trivEquiv_mfderiv_symm_comp
+ThetLogos.trivEquiv_mfderiv_comp_symm
+ThetLogos.mfderivTheta_const
+ThetLogos.mfderivTheta_apply
+ThetLogos.mfderivTheta_comp
+ThetLogos.mfderivTheta_neg_mfderiv
+ThetLogos.gaugeTransform_theta_zero
+ThetLogos.mfderivTheta_not_determine_gauge
+ThetLogos.trivEquiv_zero_continuity_only
