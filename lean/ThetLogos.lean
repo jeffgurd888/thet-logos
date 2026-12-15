@@ -392,3 +392,4 @@ import ThetLogos.RightTranslationThetaLieAlgebraSeatPin
 import ThetLogos.WedgeCurvatureSeatPin
 import ThetLogos.BianchiGaugeCovarianceSeatPin
 import ThetLogos.AdExteriorDerivativeSeatPin
+import ThetLogos.InTreeBracketAdEquivarianceSeatPin
