@@ -379,3 +379,4 @@ import ThetLogos.DG01LocalConnectionCompatibilitySeat
 import ThetLogos.DGCampaignBGeometrySeat
 import ThetLogos.InteractionGaugeSeatPin
 import ThetLogos.ContinuumLimitSeatPin
+import ThetLogos.QFTCampaignEAuditSeat
