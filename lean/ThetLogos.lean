@@ -385,3 +385,4 @@ import ThetLogos.PrincipalBundleInterfaceSeatPin
 import ThetLogos.PrincipalBundleConnectionSeat
 import ThetLogos.InteractingContinuumRigourSeat
 import ThetLogos.OSBoundaryClayStrengthenedSeat
+import ThetLogos.SmoothTrivializationSeatPin
