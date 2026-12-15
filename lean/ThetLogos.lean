@@ -389,3 +389,4 @@ import ThetLogos.SmoothTrivializationSeatPin
 import ThetLogos.ContMDiffSmoothnessSeatPin
 import ThetLogos.TrivializationMFDerivThetaSeatPin
 import ThetLogos.RightTranslationThetaLieAlgebraSeatPin
+import ThetLogos.WedgeCurvatureSeatPin
