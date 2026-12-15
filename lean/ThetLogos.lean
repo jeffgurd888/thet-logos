@@ -404,3 +404,4 @@ import ThetLogos.MixedPartialNormFactorSeatPin
 import ThetLogos.GeneralGaugeConstantKernelSeatPin
 import ThetLogos.BasisPairSymmetryDischargeSeatPin
 import ThetLogos.OrthogonalReflectionWickSeatPin
+import ThetLogos.OrthogonalWickDischargeSeatPin
