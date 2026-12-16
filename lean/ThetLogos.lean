@@ -435,3 +435,4 @@ import ThetLogos.BernsteinWeakLimitExtractionSeatPin
 import ThetLogos.InteractingPermutationSymmetrySeatPin
 import ThetLogos.MeasureRealizationSeatPin
 import ThetLogos.HamiltonianCompletionSeatPin
+import ThetLogos.LaplaceUniquenessSeatPin
