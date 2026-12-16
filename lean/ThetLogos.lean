@@ -421,3 +421,4 @@ import ThetLogos.ContinuumModeLimitSeatPin
 import ThetLogos.KallenLehmannRepresentationSeatPin
 import ThetLogos.UniformClusteringContinuumSeatPin
 import ThetLogos.MassGapSeatNondegenerateSeatPin
+import ThetLogos.TestFunctionClusteringAssemblySeatPin
