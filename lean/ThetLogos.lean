@@ -427,3 +427,4 @@ import ThetLogos.NPointSchwartzSchwingerAssemblySeatPin
 import ThetLogos.NPointPermutationSymmetrySeatPin
 import ThetLogos.ReflectedArgumentAssemblySeatPin
 import ThetLogos.ProfileGeneralPositionRPSeatPin
+import ThetLogos.InteractingContinuumConstructionSeatPin
