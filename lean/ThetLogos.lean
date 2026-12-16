@@ -438,3 +438,4 @@ import ThetLogos.HamiltonianCompletionSeatPin
 import ThetLogos.LaplaceUniquenessSeatPin
 import ThetLogos.GaussianConverseMarginalSeatPin
 import ThetLogos.InteractingHamiltonianSeatPin
+import ThetLogos.OffDiagonalInteractionSeatPin
