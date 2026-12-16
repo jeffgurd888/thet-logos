@@ -432,3 +432,4 @@ import ThetLogos.HamiltonianGapSeatPin
 import ThetLogos.ArbitraryMeasureKLConverseSeatPin
 import ThetLogos.BernsteinSufficiencySeatPin
 import ThetLogos.BernsteinWeakLimitExtractionSeatPin
+import ThetLogos.InteractingPermutationSymmetrySeatPin
