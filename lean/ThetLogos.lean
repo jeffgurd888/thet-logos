@@ -417,3 +417,4 @@ import ThetLogos.CapacitorCollapseImpulseSeatPin
 import ThetLogos.ArbitraryDegreeAssembledRPSeatPin
 import ThetLogos.RotationCovariantRPBoundedDiagonalSeatPin
 import ThetLogos.GeneralPositionBesselRPSeatPin
+import ThetLogos.ContinuumModeLimitSeatPin
