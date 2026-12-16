@@ -424,3 +424,4 @@ import ThetLogos.MassGapSeatNondegenerateSeatPin
 import ThetLogos.TestFunctionClusteringAssemblySeatPin
 import ThetLogos.SchwartzOSAssemblySeatPin
 import ThetLogos.NPointSchwartzSchwingerAssemblySeatPin
+import ThetLogos.NPointPermutationSymmetrySeatPin
