@@ -429,3 +429,4 @@ import ThetLogos.ReflectedArgumentAssemblySeatPin
 import ThetLogos.ProfileGeneralPositionRPSeatPin
 import ThetLogos.InteractingContinuumConstructionSeatPin
 import ThetLogos.HamiltonianGapSeatPin
+import ThetLogos.ArbitraryMeasureKLConverseSeatPin
