@@ -420,3 +420,4 @@ import ThetLogos.GeneralPositionBesselRPSeatPin
 import ThetLogos.ContinuumModeLimitSeatPin
 import ThetLogos.KallenLehmannRepresentationSeatPin
 import ThetLogos.UniformClusteringContinuumSeatPin
+import ThetLogos.MassGapSeatNondegenerateSeatPin
