@@ -428,3 +428,4 @@ import ThetLogos.NPointPermutationSymmetrySeatPin
 import ThetLogos.ReflectedArgumentAssemblySeatPin
 import ThetLogos.ProfileGeneralPositionRPSeatPin
 import ThetLogos.InteractingContinuumConstructionSeatPin
+import ThetLogos.HamiltonianGapSeatPin
