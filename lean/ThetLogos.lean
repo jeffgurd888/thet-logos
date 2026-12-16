@@ -413,3 +413,4 @@ import ThetLogos.GaussianWickLiftSeatPin
 import ThetLogos.AssembledReflectionRotationSeatPin
 import ThetLogos.FullAssembledRPBesselSeatPin
 import ThetLogos.HydrogenGibbsBridgeSeatPin
+import ThetLogos.CapacitorCollapseImpulseSeatPin
