@@ -416,3 +416,4 @@ import ThetLogos.HydrogenGibbsBridgeSeatPin
 import ThetLogos.CapacitorCollapseImpulseSeatPin
 import ThetLogos.ArbitraryDegreeAssembledRPSeatPin
 import ThetLogos.RotationCovariantRPBoundedDiagonalSeatPin
+import ThetLogos.GeneralPositionBesselRPSeatPin
