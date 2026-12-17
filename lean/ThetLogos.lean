@@ -440,3 +440,4 @@ import ThetLogos.GaussianConverseMarginalSeatPin
 import ThetLogos.InteractingHamiltonianSeatPin
 import ThetLogos.OffDiagonalInteractionSeatPin
 import ThetLogos.FieldPolynomialInteractionSeatPin
+import ThetLogos.EssentialSelfAdjointnessSeatPin
