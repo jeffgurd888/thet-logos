@@ -448,3 +448,4 @@ import ThetLogos.StoneSeatPin
 import ThetLogos.ComplexESASeatPin
 import ThetLogos.L2TestSequenceSeatPin
 import ThetLogos.OSBundleSeatPin
+import ThetLogos.L2StoneWeylSeatPin
