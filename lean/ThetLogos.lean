@@ -446,3 +446,4 @@ import ThetLogos.ComplexWeylMomentumSeatPin
 import ThetLogos.WeylUnitarySeatPin
 import ThetLogos.StoneSeatPin
 import ThetLogos.ComplexESASeatPin
+import ThetLogos.L2TestSequenceSeatPin
