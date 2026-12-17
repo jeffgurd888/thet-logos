@@ -486,3 +486,7 @@ import ThetLogos.HigherDimWilsonExpansionSeatPin
 import ThetLogos.SpectralTheoremDiagonalSeatPin
 import ThetLogos.InfiniteVolumeDLRSeatPin
 import ThetLogos.LatticeRPAssemblySeatPin
+import ThetLogos.SharedLinkWilsonProductSeatPin
+import ThetLogos.ProjectiveLimitGibbsSeatPin
+import ThetLogos.PhysicalHilbertAssemblySeatPin
+import ThetLogos.PeterWeylGroupingSeatPin
