@@ -442,3 +442,4 @@ import ThetLogos.OffDiagonalInteractionSeatPin
 import ThetLogos.FieldPolynomialInteractionSeatPin
 import ThetLogos.EssentialSelfAdjointnessSeatPin
 import ThetLogos.RepresentedFieldSeatPin
+import ThetLogos.ComplexWeylMomentumSeatPin
