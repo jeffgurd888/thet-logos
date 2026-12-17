@@ -494,3 +494,7 @@ import ThetLogos.DistinctRepWilsonProductSeatPin
 import ThetLogos.DLRLimitEquationSeatPin
 import ThetLogos.TransferHamiltonianPhysicalSeatPin
 import ThetLogos.CompactPeterWeylCompletenessSeatPin
+import ThetLogos.DistinctDimWilsonProductSeatPin
+import ThetLogos.GibbsProjectiveFamilySeatPin
+import ThetLogos.QuotientTransferSpectrumSeatPin
+import ThetLogos.HaarL2PeterWeylSeatPin
