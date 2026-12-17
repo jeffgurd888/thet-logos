@@ -543,7 +543,7 @@ series is the exponential series of the core operator. -/
 
 /-- The field `φ(f)` as an endomorphism of the
 finite-support core. -/
-noncomputable def coreField (f : ℕ →₀ ℝ) :
+noncomputable def esaCoreField (f : ℕ →₀ ℝ) :
     ComplexCore →ₗ[ℂ] ComplexCore where
   toFun x := ⟨complexSmearedField f
       ⟨x.1, complexFinite_le_smearedDomain f x.2⟩,
@@ -568,7 +568,7 @@ noncomputable def coreField (f : ℕ →₀ ℝ) :
 
 /-- The momentum `π(f)` as an endomorphism of the
 finite-support core. -/
-noncomputable def coreMomentum (f : ℕ →₀ ℝ) :
+noncomputable def esaCoreMomentum (f : ℕ →₀ ℝ) :
     ComplexCore →ₗ[ℂ] ComplexCore where
   toFun x := ⟨complexSmearedMomentum f
       ⟨x.1, complexFinite_le_smearedDomain f x.2⟩,
@@ -591,14 +591,14 @@ noncomputable def coreMomentum (f : ℕ →₀ ℝ) :
       ⟨x.1, complexFinite_le_smearedDomain f x.2⟩
     simpa using h
 
-theorem coreField_coe (f : ℕ →₀ ℝ) (x : ComplexCore) :
-    (coreField f x).1
+theorem esaCoreField_coe (f : ℕ →₀ ℝ) (x : ComplexCore) :
+    (esaCoreField f x).1
       = complexSmearedField f
           ⟨x.1, complexFinite_le_smearedDomain f x.2⟩ :=
   rfl
 
-theorem coreMomentum_coe (f : ℕ →₀ ℝ) (x : ComplexCore) :
-    (coreMomentum f x).1
+theorem esaCoreMomentum_coe (f : ℕ →₀ ℝ) (x : ComplexCore) :
+    (esaCoreMomentum f x).1
       = complexSmearedMomentum f
           ⟨x.1, complexFinite_le_smearedDomain f x.2⟩ :=
   rfl
@@ -607,23 +607,23 @@ theorem coreMomentum_coe (f : ℕ →₀ ℝ) (x : ComplexCore) :
 `G(if) = i • φ(f)` on the core. -/
 theorem weylGenerator_field_eq (f : ℕ →₀ ℝ) :
     weylGenerator (Complex.I • complexOfRealTest f)
-      = Complex.I • coreField f := by
+      = Complex.I • esaCoreField f := by
   apply LinearMap.ext
   intro x
   apply Subtype.ext
   rw [weylGenerator_field_core]
-  simp [coreField_coe]
+  simp [esaCoreField_coe]
 
 /-- Generator identification as core endomorphisms,
 momentum: `G(-g/2) = i • π(g)` on the core. -/
 theorem weylGenerator_momentum_eq (g : ℕ →₀ ℝ) :
     weylGenerator ((-1 / 2 : ℝ) • complexOfRealTest g)
-      = Complex.I • coreMomentum g := by
+      = Complex.I • esaCoreMomentum g := by
   apply LinearMap.ext
   intro x
   apply Subtype.ext
   rw [weylGenerator_momentum_core]
-  simp [coreMomentum_coe]
+  simp [esaCoreMomentum_coe]
 
 section AnalyticCore
 
@@ -916,7 +916,7 @@ theorem dense_complexSmearedField_shiftRange
     (weylGenerator_field_eq f) hc
   intro x
   have h := hw ⟨x.1, complexFinite_le_smearedDomain f x.2⟩
-  rwa [coreField_coe]
+  rwa [esaCoreField_coe]
 
 /-- **Deficiency ranges of the momentum are dense.** For
 `c = ±i`, `Ran(π(f) + c)` is dense; both deficiency
@@ -932,7 +932,7 @@ theorem dense_complexSmearedMomentum_shiftRange
     (weylGenerator_momentum_eq f) hc
   intro x
   have h := hw ⟨x.1, complexFinite_le_smearedDomain f x.2⟩
-  rwa [coreMomentum_coe]
+  rwa [esaCoreMomentum_coe]
 
 /-- Deficiency ranges of the field restricted to the
 finite-support core are already dense. -/
@@ -1095,16 +1095,16 @@ theorem complexSmearedMomentum_closure_isClosed
 /-- Analyticity of core vectors for the field, stated
 directly: `∑ₙ ‖φ(f)ⁿx‖ |t|ⁿ / n!` converges for every
 core `x` and real `t`. -/
-theorem summable_norm_coreField_pow_mul
+theorem summable_norm_esaCoreField_pow_mul
     (f : ℕ →₀ ℝ) (x : ComplexCore) (t : ℝ) :
-    Summable fun n => ‖((coreField f ^ n) x).1‖ * |t| ^ n
+    Summable fun n => ‖((esaCoreField f ^ n) x).1‖ * |t| ^ n
       / (Nat.factorial n : ℝ) :=
   summable_norm_core_pow_mul (weylGenerator_field_eq f) x t
 
 /-- Analyticity of core vectors for the momentum. -/
-theorem summable_norm_coreMomentum_pow_mul
+theorem summable_norm_esaCoreMomentum_pow_mul
     (f : ℕ →₀ ℝ) (x : ComplexCore) (t : ℝ) :
-    Summable fun n => ‖((coreMomentum f ^ n) x).1‖ * |t| ^ n
+    Summable fun n => ‖((esaCoreMomentum f ^ n) x).1‖ * |t| ^ n
       / (Nat.factorial n : ℝ) :=
   summable_norm_core_pow_mul (weylGenerator_momentum_eq f)
     x t
@@ -1327,16 +1327,16 @@ theorem complexSmearedFieldFormula_pairing_core
     (hy : Memℓp (complexSmearedFieldFormula f y) 2)
     (x : ComplexCore) :
     inner ℂ ⟨complexSmearedFieldFormula f y, hy⟩ x.1
-      = inner ℂ y (coreField f x).1 := by
+      = inner ℂ y (esaCoreField f x).1 := by
   conv_lhs => rw [core_eq_sum_single x]
-  have hcore_eq : (coreField f x).1
+  have hcore_eq : (esaCoreField f x).1
       = ∑ c ∈ x.2.toFinset, x.1 c
           • complexSmearedField f
               ⟨lp.single 2 c 1,
                 complexSingle_mem_smearedDomain f c 1⟩ := by
-    have h1 : coreField f x
+    have h1 : esaCoreField f x
         = ∑ c ∈ x.2.toFinset, x.1 c
-            • coreField f
+            • esaCoreField f
                 ⟨lp.single 2 c 1,
                   complexSingle_mem_finiteSupportDomain c 1⟩ := by
       have hx : x = ∑ c ∈ x.2.toFinset, x.1 c
@@ -1351,7 +1351,7 @@ theorem complexSmearedFieldFormula_pairing_core
       intro c _
       rw [map_smul]
     rw [h1]
-    simp [coreField_coe]
+    simp [esaCoreField_coe]
   rw [hcore_eq, inner_sum, inner_sum]
   apply Finset.sum_congr rfl
   intro c _
@@ -1366,16 +1366,16 @@ theorem complexSmearedMomentumFormula_pairing_core
     (hy : Memℓp (complexSmearedMomentumFormula f y) 2)
     (x : ComplexCore) :
     inner ℂ ⟨complexSmearedMomentumFormula f y, hy⟩ x.1
-      = inner ℂ y (coreMomentum f x).1 := by
+      = inner ℂ y (esaCoreMomentum f x).1 := by
   conv_lhs => rw [core_eq_sum_single x]
-  have hcore_eq : (coreMomentum f x).1
+  have hcore_eq : (esaCoreMomentum f x).1
       = ∑ c ∈ x.2.toFinset, x.1 c
           • complexSmearedMomentum f
               ⟨lp.single 2 c 1,
                 complexSingle_mem_smearedDomain f c 1⟩ := by
-    have h1 : coreMomentum f x
+    have h1 : esaCoreMomentum f x
         = ∑ c ∈ x.2.toFinset, x.1 c
-            • coreMomentum f
+            • esaCoreMomentum f
                 ⟨lp.single 2 c 1,
                   complexSingle_mem_finiteSupportDomain c 1⟩ := by
       have hx : x = ∑ c ∈ x.2.toFinset, x.1 c
@@ -1390,7 +1390,7 @@ theorem complexSmearedMomentumFormula_pairing_core
       intro c _
       rw [map_smul]
     rw [h1]
-    simp [coreMomentum_coe]
+    simp [esaCoreMomentum_coe]
   rw [hcore_eq, inner_sum, inner_sum]
   apply Finset.sum_congr rfl
   intro c _
@@ -1812,11 +1812,11 @@ theorem complex_esa_seat_pin (f g : ℕ →₀ ℝ)
     (hf : f ≠ 0) :
     (∀ (x : ComplexCore) (t : ℝ),
         Summable fun n =>
-          ‖((coreField f ^ n) x).1‖ * |t| ^ n
+          ‖((esaCoreField f ^ n) x).1‖ * |t| ^ n
             / (Nat.factorial n : ℝ))
       ∧ (∀ (x : ComplexCore) (t : ℝ),
           Summable fun n =>
-            ‖((coreMomentum g ^ n) x).1‖ * |t| ^ n
+            ‖((esaCoreMomentum g ^ n) x).1‖ * |t| ^ n
               / (Nat.factorial n : ℝ))
       ∧ Dense ((pmapShiftRange (complexSmearedField f)
             Complex.I) : Set ComplexOccupationHilbert)
@@ -1869,8 +1869,8 @@ theorem complex_esa_seat_pin (f g : ℕ →₀ ℝ)
             ∀ x : complexSmearedDomain f,
               complexSmearedMomentum f x = V x.1)
       ∧ complexSmearedDomain f ≠ ⊤ := by
-  refine ⟨fun x t => summable_norm_coreField_pow_mul f x t,
-    fun x t => summable_norm_coreMomentum_pow_mul g x t,
+  refine ⟨fun x t => summable_norm_esaCoreField_pow_mul f x t,
+    fun x t => summable_norm_esaCoreMomentum_pow_mul g x t,
     dense_complexSmearedField_shiftRange f (Or.inl rfl),
     dense_complexSmearedField_shiftRange f (Or.inr rfl),
     dense_complexSmearedMomentum_shiftRange g (Or.inl rfl),

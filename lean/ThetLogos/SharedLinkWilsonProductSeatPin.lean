@@ -137,7 +137,7 @@ theorem gramCrossing_mul {Φ Ψ : G → ℂ}
     fun x y => ?_⟩
   show Φ (x⁻¹ * y) * Ψ (x⁻¹ * y) = _
   rw [hψ x y, hφ x y]
-  exact gramKernel_mul ψ φ x y
+  exact hdGramKernel_mul ψ φ x y
 
 /-- The constant `1` feature has Gram crossing, with the
 one-point Gram family. -/

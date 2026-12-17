@@ -228,7 +228,7 @@ theorem gramKernel_quad_finite_nonneg (ψ : S → G → ℂ)
 with tensor-product features. This is the Schur product
 step for matrix coefficients: products of matrix
 coefficients are matrix coefficients of tensor products. -/
-theorem gramKernel_mul (ψ : S → G → ℂ) (φ : T → G → ℂ)
+theorem hdGramKernel_mul (ψ : S → G → ℂ) (φ : T → G → ℂ)
     (x y : G) :
     gramKernel ψ x y * gramKernel φ x y
       = gramKernel (fun p : S × T => ψ p.1 * φ p.2) x y := by
@@ -258,7 +258,7 @@ theorem gramKernel_pow (ψ : S → G → ℂ) (n : ℕ) :
       obtain ⟨T, hT, φ, hφ⟩ := ih
       refine ⟨T × S, inferInstance,
         fun p => φ p.1 * ψ p.2, fun x y => ?_⟩
-      rw [pow_succ, hφ x y, gramKernel_mul]
+      rw [pow_succ, hφ x y, hdGramKernel_mul]
 
 end GramKernel
 
@@ -579,7 +579,7 @@ theorem hdFeature_hasGramCrossing (ρ : UnitaryMatrixRep G α)
   unfold hdFeature expWilsonFeature
   rw [ρ.conj_trace_crossing_gram x y, ρ.trace_crossing_gram x y,
     hφ₁ x y, hφ₂ x y]
-  exact gramKernel_mul φ₁ φ₂ x y
+  exact hdGramKernel_mul φ₁ φ₂ x y
 
 /-- The exponential series for the trace weight, in
 `HasSum` form at a crossing point: the series identity of
