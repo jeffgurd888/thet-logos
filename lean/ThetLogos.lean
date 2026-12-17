@@ -454,3 +454,7 @@ import ThetLogos.OSReconstructionFiniteSeatPin
 import ThetLogos.L2WeylRelationSeatPin
 import ThetLogos.QuarticDensityFiniteSeatPin
 import ThetLogos.SpectralStoneFiniteSeatPin
+import ThetLogos.QuarticKurtosisSeatPin
+import ThetLogos.MultiModeQuarticSeatPin
+import ThetLogos.UnboundedStoneSeatPin
+import ThetLogos.GaugeFiniteSeatPin
