@@ -444,3 +444,4 @@ import ThetLogos.EssentialSelfAdjointnessSeatPin
 import ThetLogos.RepresentedFieldSeatPin
 import ThetLogos.ComplexWeylMomentumSeatPin
 import ThetLogos.WeylUnitarySeatPin
+import ThetLogos.StoneSeatPin
