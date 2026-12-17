@@ -490,3 +490,7 @@ import ThetLogos.SharedLinkWilsonProductSeatPin
 import ThetLogos.ProjectiveLimitGibbsSeatPin
 import ThetLogos.PhysicalHilbertAssemblySeatPin
 import ThetLogos.PeterWeylGroupingSeatPin
+import ThetLogos.DistinctRepWilsonProductSeatPin
+import ThetLogos.DLRLimitEquationSeatPin
+import ThetLogos.TransferHamiltonianPhysicalSeatPin
+import ThetLogos.CompactPeterWeylCompletenessSeatPin
