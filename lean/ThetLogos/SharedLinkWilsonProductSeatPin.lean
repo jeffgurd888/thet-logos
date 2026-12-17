@@ -144,7 +144,7 @@ one-point Gram family. -/
 theorem gramCrossing_one :
     HasGramCrossing (fun _ : G => (1 : ℂ)) := by
   refine ⟨Unit, inferInstance, fun _ _ => 1, fun x y => ?_⟩
-  simp [gramKernel]
+  simp [hdGramKernel]
 
 /-- **Powers of a Gram-crossing feature have Gram crossing**,
 by induction through the product step. -/

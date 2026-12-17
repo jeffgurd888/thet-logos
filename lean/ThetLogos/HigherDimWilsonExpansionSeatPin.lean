@@ -146,7 +146,7 @@ variable {G S T : Type} [Fintype S] [Fintype T]
 Matrix coefficients of a unitary representation produce
 kernels of exactly this shape, with `S` the entry index
 set; a one-dimensional character is the case `S = Unit`. -/
-def gramKernel (ψ : S → G → ℂ) (x y : G) : ℂ :=
+def hdGramKernel (ψ : S → G → ℂ) (x y : G) : ℂ :=
   ∑ s, (starRingEnd ℂ) (ψ s x) * ψ s y
 
 /-- Exact finite-point quadratic form of a Gram kernel:
@@ -155,7 +155,7 @@ No sign hypothesis is needed for the identity. -/
 theorem gramKernel_quad_finite_eq (ψ : S → G → ℂ)
     {κ : Type*} [Fintype κ] (x : κ → G) (a : κ → ℂ) :
     (∑ k, ∑ l, (starRingEnd ℂ) (a k)
-        * gramKernel ψ (x k) (x l) * a l)
+        * hdGramKernel ψ (x k) (x l) * a l)
       = ((∑ s, ‖∑ l, ψ s (x l) * a l‖ ^ 2 : ℝ) : ℂ) := by
   have hterm : ∀ s : S,
       (∑ k, ∑ l, (starRingEnd ℂ) (a k)
@@ -186,14 +186,14 @@ theorem gramKernel_quad_finite_eq (ψ : S → G → ℂ)
           push_cast
           ring
   calc (∑ k, ∑ l, (starRingEnd ℂ) (a k)
-          * gramKernel ψ (x k) (x l) * a l)
+          * hdGramKernel ψ (x k) (x l) * a l)
       = ∑ k, ∑ l, ∑ s, (starRingEnd ℂ) (a k)
           * ((starRingEnd ℂ) (ψ s (x k)) * ψ s (x l)) * a l := by
         apply Finset.sum_congr rfl
         intro k _
         apply Finset.sum_congr rfl
         intro l _
-        unfold gramKernel
+        unfold hdGramKernel
         rw [Finset.mul_sum, Finset.sum_mul]
     _ = ∑ k, ∑ s, ∑ l, (starRingEnd ℂ) (a k)
           * ((starRingEnd ℂ) (ψ s (x k)) * ψ s (x l)) * a l :=
@@ -214,9 +214,9 @@ one-dimensional seats. -/
 theorem gramKernel_quad_finite_nonneg (ψ : S → G → ℂ)
     {κ : Type*} [Fintype κ] (x : κ → G) (a : κ → ℂ) :
     0 ≤ (∑ k, ∑ l, (starRingEnd ℂ) (a k)
-          * gramKernel ψ (x k) (x l) * a l).re
+          * hdGramKernel ψ (x k) (x l) * a l).re
       ∧ (∑ k, ∑ l, (starRingEnd ℂ) (a k)
-          * gramKernel ψ (x k) (x l) * a l).im = 0 := by
+          * hdGramKernel ψ (x k) (x l) * a l).im = 0 := by
   rw [gramKernel_quad_finite_eq]
   constructor
   · rw [Complex.ofReal_re]
@@ -230,9 +230,9 @@ step for matrix coefficients: products of matrix
 coefficients are matrix coefficients of tensor products. -/
 theorem hdGramKernel_mul (ψ : S → G → ℂ) (φ : T → G → ℂ)
     (x y : G) :
-    gramKernel ψ x y * gramKernel φ x y
-      = gramKernel (fun p : S × T => ψ p.1 * φ p.2) x y := by
-  unfold gramKernel
+    hdGramKernel ψ x y * hdGramKernel φ x y
+      = hdGramKernel (fun p : S × T => ψ p.1 * φ p.2) x y := by
+  unfold hdGramKernel
   rw [Finset.sum_mul_sum, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro s _
@@ -247,13 +247,13 @@ features are built along the induction, uniformly in the
 points. -/
 theorem gramKernel_pow (ψ : S → G → ℂ) (n : ℕ) :
     ∃ (T : Type) (_ : Fintype T) (φ : T → G → ℂ),
-      ∀ x y : G, (gramKernel ψ x y) ^ n = gramKernel φ x y := by
+      ∀ x y : G, (hdGramKernel ψ x y) ^ n = hdGramKernel φ x y := by
   -- index types are in `Type` throughout this file, so the
   -- tensor-product index types built here stay in `Type`
   induction n with
   | zero =>
       refine ⟨Unit, inferInstance, fun _ _ => 1, fun x y => ?_⟩
-      simp [gramKernel]
+      simp [hdGramKernel]
   | succ n ih =>
       obtain ⟨T, hT, φ, hφ⟩ := ih
       refine ⟨T × S, inferInstance,
@@ -276,7 +276,7 @@ the stronger pointwise identity with a single feature;
 matrix coefficients satisfy exactly this. -/
 def HasGramCrossing (Φ : G → ℂ) : Prop :=
   ∃ (S : Type) (_ : Fintype S) (ψ : S → G → ℂ),
-    ∀ x y : G, Φ (x⁻¹ * y) = gramKernel ψ x y
+    ∀ x y : G, Φ (x⁻¹ * y) = hdGramKernel ψ x y
 
 /-- Exact `tsum` formula for a finite-point quadratic form
 under a pointwise `HasSum` expansion hypothesis. No sign
@@ -355,7 +355,7 @@ theorem quadForm_nonneg_of_gram_expansion
       have hcong : (∑ k, ∑ l, (starRingEnd ℂ) (a k)
             * Φ i ((x k)⁻¹ * x l) * a l)
           = ∑ k, ∑ l, (starRingEnd ℂ) (a k)
-              * gramKernel ψ (x k) (x l) * a l :=
+              * hdGramKernel ψ (x k) (x l) * a l :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl
           fun l _ => by rw [hψ (x k) (x l)]
       rw [hcong]
@@ -502,7 +502,7 @@ for the one-dimensional crossing identity
 coefficient does not satisfy. -/
 theorem trace_crossing_gram (x y : G) :
     ρ.trace (x⁻¹ * y)
-      = gramKernel (fun (s : α × α) (z : G) =>
+      = hdGramKernel (fun (s : α × α) (z : G) =>
           ρ.mat z s.1 s.2) x y := by
   have hterm : ∀ i : α, ρ.mat (x⁻¹ * y) i i
       = ∑ k, (starRingEnd ℂ) (ρ.mat x k i) * ρ.mat y k i := by
@@ -511,7 +511,7 @@ theorem trace_crossing_gram (x y : G) :
     apply Finset.sum_congr rfl
     intro k _
     rw [ρ.inv_ax]
-  unfold trace gramKernel
+  unfold trace hdGramKernel
   rw [Finset.sum_congr rfl (fun i _ => hterm i),
     Fintype.sum_prod_type]
   exact Finset.sum_comm
@@ -520,10 +520,10 @@ theorem trace_crossing_gram (x y : G) :
 with conjugate matrix entries as features. -/
 theorem conj_trace_crossing_gram (x y : G) :
     (starRingEnd ℂ) (ρ.trace (x⁻¹ * y))
-      = gramKernel (fun (s : α × α) (z : G) =>
+      = hdGramKernel (fun (s : α × α) (z : G) =>
           (starRingEnd ℂ) (ρ.mat z s.1 s.2)) x y := by
   rw [ρ.trace_crossing_gram x y]
-  unfold gramKernel
+  unfold hdGramKernel
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro s _

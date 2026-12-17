@@ -353,7 +353,7 @@ theorem gramCrossing_add {Φ Ψ : G → ℂ}
   refine ⟨S ⊕ T, inferInstance, Sum.elim ψ φ, fun x y => ?_⟩
   show Φ (x⁻¹ * y) + Ψ (x⁻¹ * y) = _
   rw [hψ x y, hφ x y]
-  unfold gramKernel
+  unfold hdGramKernel
   rw [Fintype.sum_sum_type]
   simp only [Sum.elim_inl, Sum.elim_inr]
 
@@ -361,7 +361,7 @@ theorem gramCrossing_add {Φ Ψ : G → ℂ}
 theorem gramCrossing_zero :
     HasGramCrossing (fun _ : G => (0 : ℂ)) := by
   refine ⟨Unit, inferInstance, fun _ _ => 0, fun x y => ?_⟩
-  simp [gramKernel]
+  simp [hdGramKernel]
 
 omit [Fintype P] in
 /-- **Gram crossing is closed under finite sums**, over any
@@ -402,7 +402,7 @@ theorem gramCrossing_smul_nonneg {Φ : G → ℂ} {c : ℝ}
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt hc]
   show (c : ℂ) * Φ (x⁻¹ * y) = _
   rw [hψ x y]
-  unfold gramKernel
+  unfold hdGramKernel
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro s _
