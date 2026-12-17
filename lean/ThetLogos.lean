@@ -462,3 +462,7 @@ import ThetLogos.InteractingFieldFiniteVolumeSeatPin
 import ThetLogos.OSReconstructionPiecesSeatPin
 import ThetLogos.GaugeReflectionPositivityFiniteSeatPin
 import ThetLogos.SpectralBorelCalculusSeatPin
+import ThetLogos.WilsonActionReflectionSeatPin
+import ThetLogos.ComplexOSQuotientSeatPin
+import ThetLogos.UnboundedBorelDomainSeatPin
+import ThetLogos.FiniteVolumeClusteringSeatPin
