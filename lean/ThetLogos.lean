@@ -458,3 +458,7 @@ import ThetLogos.QuarticKurtosisSeatPin
 import ThetLogos.MultiModeQuarticSeatPin
 import ThetLogos.UnboundedStoneSeatPin
 import ThetLogos.GaugeFiniteSeatPin
+import ThetLogos.InteractingFieldFiniteVolumeSeatPin
+import ThetLogos.OSReconstructionPiecesSeatPin
+import ThetLogos.GaugeReflectionPositivityFiniteSeatPin
+import ThetLogos.SpectralBorelCalculusSeatPin
