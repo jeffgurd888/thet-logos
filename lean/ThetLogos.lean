@@ -466,3 +466,7 @@ import ThetLogos.WilsonActionReflectionSeatPin
 import ThetLogos.ComplexOSQuotientSeatPin
 import ThetLogos.UnboundedBorelDomainSeatPin
 import ThetLogos.FiniteVolumeClusteringSeatPin
+import ThetLogos.PeterWeylCharacterSeatPin
+import ThetLogos.InfiniteOSCompletionSeatPin
+import ThetLogos.ProjectionValuedMeasureSeatPin
+import ThetLogos.UniformGapDoeblinSeatPin
