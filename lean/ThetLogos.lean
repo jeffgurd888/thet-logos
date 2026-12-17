@@ -470,3 +470,7 @@ import ThetLogos.PeterWeylCharacterSeatPin
 import ThetLogos.InfiniteOSCompletionSeatPin
 import ThetLogos.ProjectionValuedMeasureSeatPin
 import ThetLogos.UniformGapDoeblinSeatPin
+import ThetLogos.WilsonCharacterExpansionSeatPin
+import ThetLogos.StoneGeneratorCompletionSeatPin
+import ThetLogos.SpectralIntegralBorelSeatPin
+import ThetLogos.LatticeKernelMinorizationSeatPin
