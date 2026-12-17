@@ -452,3 +452,4 @@ import ThetLogos.L2StoneWeylSeatPin
 import ThetLogos.InteractingGaussianPerturbationSeatPin
 import ThetLogos.OSReconstructionFiniteSeatPin
 import ThetLogos.L2WeylRelationSeatPin
+import ThetLogos.QuarticDensityFiniteSeatPin
