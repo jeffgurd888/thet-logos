@@ -450,3 +450,4 @@ import ThetLogos.L2TestSequenceSeatPin
 import ThetLogos.OSBundleSeatPin
 import ThetLogos.L2StoneWeylSeatPin
 import ThetLogos.InteractingGaussianPerturbationSeatPin
+import ThetLogos.OSReconstructionFiniteSeatPin
