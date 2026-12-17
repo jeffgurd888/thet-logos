@@ -478,3 +478,7 @@ import ThetLogos.CompactCharacterExpansionSeatPin
 import ThetLogos.HamiltonianLogTransferSeatPin
 import ThetLogos.GeneralSpectralIntegralSeatPin
 import ThetLogos.DobrushinUniquenessSeatPin
+import ThetLogos.ExponentialWilsonExpansionSeatPin
+import ThetLogos.GeneratorRecoverySeatPin
+import ThetLogos.UnboundedSpectralIntegralSeatPin
+import ThetLogos.DLRComparisonSeatPin
