@@ -498,3 +498,7 @@ import ThetLogos.DistinctDimWilsonProductSeatPin
 import ThetLogos.GibbsProjectiveFamilySeatPin
 import ThetLogos.QuotientTransferSpectrumSeatPin
 import ThetLogos.HaarL2PeterWeylSeatPin
+import ThetLogos.WilsonGramQuotientSpectrumSeatPin
+import ThetLogos.DLRSurfaceOrderSeatPin
+import ThetLogos.CompactHaarMeasureSeatPin
+import ThetLogos.ThermodynamicLimitShadowSeatPin
