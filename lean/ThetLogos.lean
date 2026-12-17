@@ -474,3 +474,7 @@ import ThetLogos.WilsonCharacterExpansionSeatPin
 import ThetLogos.StoneGeneratorCompletionSeatPin
 import ThetLogos.SpectralIntegralBorelSeatPin
 import ThetLogos.LatticeKernelMinorizationSeatPin
+import ThetLogos.CompactCharacterExpansionSeatPin
+import ThetLogos.HamiltonianLogTransferSeatPin
+import ThetLogos.GeneralSpectralIntegralSeatPin
+import ThetLogos.DobrushinUniquenessSeatPin
