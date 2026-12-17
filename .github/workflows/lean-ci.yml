@@ -41,11 +41,13 @@ jobs:
           path: |
             lean/.lake/packages
             lean/.lake/build
-          key: lake-${{ runner.os }}-${{ hashFiles('lean/lakefile*', 'lean/lean-toolchain') }}
+          key: lake-${{ runner.os }}-${{ hashFiles('lean/lakefile*', 'lean/lean-toolchain', 'lean/**/*.lean') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
 
       - name: Get Mathlib cache
         working-directory: lean
-        run: lake exe cache get || true
+        run: lake exe cache get
 
       - name: Build root library
         working-directory: lean
