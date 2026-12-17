@@ -482,3 +482,7 @@ import ThetLogos.ExponentialWilsonExpansionSeatPin
 import ThetLogos.GeneratorRecoverySeatPin
 import ThetLogos.UnboundedSpectralIntegralSeatPin
 import ThetLogos.DLRComparisonSeatPin
+import ThetLogos.HigherDimWilsonExpansionSeatPin
+import ThetLogos.SpectralTheoremDiagonalSeatPin
+import ThetLogos.InfiniteVolumeDLRSeatPin
+import ThetLogos.LatticeRPAssemblySeatPin
