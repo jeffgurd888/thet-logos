@@ -53,8 +53,15 @@ run): every theorem depends on exactly
 
 ## The fence, on its face — what this proof stands on
 
-An honest bite names its ground. Still-external ground, each piece
-now a queued bite of its own:
+An honest bite names its ground. The exp-specific still-external
+ground is named piece by piece below, each piece queued as a bite
+of its own — W-006, W-007, W-008 and W-009, all since consumed
+in-tree (ledgers 435–438). Generic Mathlib lemmas used along the
+way (routine simp and algebra facts, e.g. `zero_pow`, `zero_div`,
+`div_nonneg`) are NOT itemized individually below; they are
+covered only collectively by the catch-all in the last bullet.
+The accounting in this section is complete for the exp-specific
+ground, not for every lemma the proofs touch:
 
 * **Bridge ground (queued as W-008):** `Real.exp_eq_exp_ℝ`
   (Mathlib's `Real.exp` is its `NormedSpace.exp ℝ` seat) and
@@ -108,8 +115,10 @@ theorem whaleExp_summable (x : ℝ) :
 
 /-- **W-002 (Door 1, re-proof in-tree).** `whaleExp 0 = 1`, read
 straight off our series: the `n = 0` term is `1` and every other
-term is `0`. Uses only `tsum_eq_single` (W-009) on our own
-definition; the bridge is not used. -/
+term is `0`. Rests on `tsum_eq_single` (W-009) applied to our
+own definition, together with routine simp and algebra lemmas
+(`zero_pow`, `zero_div`) for the vanishing terms — not on
+`tsum_eq_single` alone; the bridge is not used. -/
 theorem whaleExp_zero : whaleExp 0 = 1 := by
   unfold whaleExp
   rw [tsum_eq_single 0]
