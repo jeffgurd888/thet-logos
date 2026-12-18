@@ -10883,3 +10883,15 @@ ThetLogos.gghW_one_eq_two
 ThetLogos.gghRender_fiber
 ThetLogos.gghStill_degenerate
 ThetLogos.ggh_assembled
+
+import ThetLogos.WhaleLaneExpAddPin
+ThetLogos.whaleExp_summable_norm
+ThetLogos.whaleExp_cauchy_term
+ThetLogos.whaleExp_add_door1
+
+import ThetLogos.WhaleLaneExpPosPin
+ThetLogos.whaleExp_mul_neg
+ThetLogos.whaleExp_neg_mul
+ThetLogos.whaleExp_neg_door1
+ThetLogos.whaleExp_ne_zero_door1
+ThetLogos.whaleExp_pos_door1
