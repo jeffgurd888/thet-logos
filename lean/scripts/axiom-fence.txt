@@ -10895,3 +10895,19 @@ ThetLogos.whaleExp_neg_mul
 ThetLogos.whaleExp_neg_door1
 ThetLogos.whaleExp_ne_zero_door1
 ThetLogos.whaleExp_pos_door1
+
+import ThetLogos.WhaleLaneExpBridgePin
+ThetLogos.summable_pow_div_factorial_door1
+ThetLogos.whaleExp_summable_door1
+ThetLogos.whaleExpSeries_apply_div
+ThetLogos.whaleNormedExp_eq_tsum_div
+ThetLogos.whaleExp_eq_normedExp
+ThetLogos.whaleComplex_summable_pow_div_factorial
+ThetLogos.whaleComplexExp_eq_tsum
+ThetLogos.whaleRealExp_eq_normedExp
+
+import ThetLogos.WhaleLaneTsumPin
+ThetLogos.whale_tsum_eq_single
+ThetLogos.whale_summable_le_tsum
+ThetLogos.whaleExp_zero_door1
+ThetLogos.one_le_whaleExp_of_nonneg_door1

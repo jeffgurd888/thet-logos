@@ -515,3 +515,7 @@ import ThetLogos.SphericalEntropyRenderSeatPin
 import ThetLogos.WhaleLaneRealExpPin
 import ThetLogos.WhaleLaneExpAddPin
 import ThetLogos.WhaleLaneExpPosPin
+
+import ThetLogos.WhaleLaneExpBridgePin
+
+import ThetLogos.WhaleLaneTsumPin
