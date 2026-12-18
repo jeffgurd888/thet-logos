@@ -510,5 +510,6 @@ import ThetLogos.WhaleLaneSumCongrPin
 import ThetLogos.AdjointQuarterTurnHeatGravitySeatPin
 import ThetLogos.FiniteGaugePlaquetteSeatPin
 import ThetLogos.GaugeTorusSeatPin
+import ThetLogos.GibbsGenerationHingeSeatPin
 import ThetLogos.SphericalEntropyRenderSeatPin
 import ThetLogos.WhaleLaneRealExpPin
