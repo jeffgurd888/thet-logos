@@ -502,3 +502,10 @@ import ThetLogos.WilsonGramQuotientSpectrumSeatPin
 import ThetLogos.DLRSurfaceOrderSeatPin
 import ThetLogos.CompactHaarMeasureSeatPin
 import ThetLogos.ThermodynamicLimitShadowSeatPin
+import ThetLogos.ScalingLimitShadowSeatPin
+import ThetLogos.ConcreteThermoPressureSeatPin
+import ThetLogos.InfiniteDLRSpecificationSeatPin
+import ThetLogos.UnitarizationFiniteSeatPin
+import ThetLogos.WhaleLaneSumCongrPin
+import ThetLogos.AdjointQuarterTurnHeatGravitySeatPin
+import ThetLogos.FiniteGaugePlaquetteSeatPin

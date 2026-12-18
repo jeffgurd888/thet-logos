@@ -25,17 +25,17 @@ an abstract pairing — no Haar measure was constructed. This
 file constructs it from Mathlib, for a **general compact
 topological group** `G`:
 
-* `haarProb G = (haar univ)⁻¹ • haar`, Mathlib's
+* `haarSeatProb G = (haar univ)⁻¹ • haar`, Mathlib's
   `MeasureTheory.Measure.haar`. On a compact group `haar univ`
   is finite (compactness) and positive (Haar is positive on
   nonempty open sets), so the normalization is legitimate:
-  `haarProb G univ = 1`, and `haarProb G` is a probability
+  `haarSeatProb G univ = 1`, and `haarSeatProb G` is a probability
   measure and itself a Haar measure (Haar-ness is preserved
   under positive finite scaling, `Measure.IsHaarMeasure.smul`).
   Left invariance is inherited, at the level of sets and of
   Bochner integrals.
 * The genuine `L²` pairing
-  `haarProbL2Inner f ψ = ∫ g, f g * conj (ψ g) ∂(haarProb G)`:
+  `haarProbL2Inner f ψ = ∫ g, f g * conj (ψ g) ∂(haarSeatProb G)`:
   conjugate symmetry, linearity in the first slot, the exact
   identity `haarProbL2Inner f f = ((∫ g, ‖f g‖²) : ℂ)`,
   nonnegativity, and — for **continuous** `f` — positive
@@ -48,7 +48,7 @@ topological group** `G`:
 
 For a **finite** group (discrete, hence compact) the genuine
 integral collapses to the finite normalized sum: every
-singleton has `haarProb`-mass `|G|⁻¹` (left invariance makes
+singleton has `haarSeatProb`-mass `|G|⁻¹` (left invariance makes
 all singletons equal and they sum to `1`), and
 `integral_fintype` gives
 `haarProbL2Inner f ψ = |G|⁻¹ ∑ g, f g * conj (ψ g)`.
@@ -71,7 +71,7 @@ family) implies the sup-norm density shadow
 `L2DensityShadow φ`, and the sup bound now controls the
 genuine pairing: an approximant within `ε` uniformly has
 `haarProbL2Inner (f - approx) (f - approx)` real part
-`≤ ε²`, because `haarProb` is a probability measure. Density
+`≤ ε²`, because `haarSeatProb` is a probability measure. Density
 of characters in `L²(G, Haar)` for a general compact group
 (Peter–Weyl) is **not** proved: completeness of the family
 remains the hypothesis that does that work, on the face.
@@ -84,10 +84,10 @@ remains the hypothesis that does that work, on the face.
   (Mathlib's `measure_univ_of_isMulLeftInvariant`), so **no**
   Haar measure on a noncompact group is a probability
   measure and no rescaling-by-`μ univ` normalization exists.
-  The same statement for the concrete `haarProb` cannot even
+  The same statement for the concrete `haarSeatProb` cannot even
   be formed: its definition consumes `CompactSpace G`.
 * **Scaling kill**: normalization is a specific scale, not a
-  property of Haar-ness: `2 • haarProb G` is still a Haar
+  property of Haar-ness: `2 • haarSeatProb G` is still a Haar
   measure but has total mass `2 ≠ 1`.
 * **Incomplete-family kill (density, restated in this
   file's language)**: the trivial family alone on
@@ -122,7 +122,7 @@ Mathlib's Haar measure rescaled by the inverse of its total
 mass. The rescaling is legitimate exactly because compactness
 makes the total mass finite and Haar positivity makes it
 nonzero (see the two lemmas below). -/
-noncomputable def haarProb (G : Type*) [Group G]
+noncomputable def haarSeatProb (G : Type*) [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [MeasurableSpace G] [BorelSpace G] : Measure G :=
   (Measure.haar (Set.univ : Set G))⁻¹ • Measure.haar
@@ -135,47 +135,47 @@ theorem haar_univ_lt_top :
     Measure.haar (Set.univ : Set G) < ∞ :=
   isCompact_univ.measure_lt_top
 
-theorem haar_univ_ne_zero :
+theorem haarSeat_univ_ne_zero :
     Measure.haar (Set.univ : Set G) ≠ 0 :=
   haar_univ_pos.ne'
 
-theorem haar_univ_ne_top :
+theorem haarSeat_univ_ne_top :
     Measure.haar (Set.univ : Set G) ≠ ∞ :=
   haar_univ_lt_top.ne
 
 /-- **Normalization**: the normalized Haar measure has total
 mass exactly `1`. -/
-theorem haarProb_univ : haarProb G Set.univ = 1 := by
-  unfold haarProb
+theorem haarProb_univ : haarSeatProb G Set.univ = 1 := by
+  unfold haarSeatProb
   rw [Measure.smul_apply, smul_eq_mul,
-    ENNReal.inv_mul_cancel haar_univ_ne_zero haar_univ_ne_top]
+    ENNReal.inv_mul_cancel haarSeat_univ_ne_zero haarSeat_univ_ne_top]
 
-instance : IsProbabilityMeasure (haarProb G) :=
+instance : IsProbabilityMeasure (haarSeatProb G) :=
   ⟨haarProb_univ⟩
 
 /-- The normalized Haar measure is still a Haar measure:
 positive finite rescaling preserves Haar-ness. -/
-instance : Measure.IsHaarMeasure (haarProb G) :=
+instance haarProb_isHaarMeasure : Measure.IsHaarMeasure (haarSeatProb G) :=
   Measure.IsHaarMeasure.smul _
-    (ENNReal.inv_ne_zero.mpr haar_univ_ne_top)
-    (ENNReal.inv_ne_top.mpr haar_univ_ne_zero)
+    (ENNReal.inv_ne_zero.mpr haarSeat_univ_ne_top)
+    (ENNReal.inv_ne_top.mpr haarSeat_univ_ne_zero)
 
 /-- **Left invariance (sets)** of the normalized Haar
 measure. -/
 theorem haarProb_measure_preimage_mul (a : G) (s : Set G) :
-    haarProb G ((a * ·) ⁻¹' s) = haarProb G s :=
-  measure_preimage_mul (haarProb G) a s
+    haarSeatProb G ((a * ·) ⁻¹' s) = haarSeatProb G s :=
+  measure_preimage_mul (haarSeatProb G) a s
 
 /-- **Left invariance (integrals)** of the normalized Haar
 measure. -/
 theorem haarProb_integral_mul_left (f : G → ℂ) (a : G) :
-    ∫ g, f (a * g) ∂(haarProb G) = ∫ g, f g ∂(haarProb G) :=
+    ∫ g, f (a * g) ∂(haarSeatProb G) = ∫ g, f g ∂(haarSeatProb G) :=
   integral_mul_left_eq_self f a
 
 /-- The integral of a constant is the constant: total mass
 `1` at work. -/
 theorem haarProb_integral_const (c : ℂ) :
-    ∫ _ : G, c ∂(haarProb G) = c := by
+    ∫ _ : G, c ∂(haarSeatProb G) = c := by
   simp
 
 end CompactHaar
@@ -190,17 +190,17 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 `∫ g, f g * conj (ψ g)` against the normalized Haar measure.
 No completion or quotient is taken. -/
 noncomputable def haarProbL2Inner (f ψ : G → ℂ) : ℂ :=
-  ∫ g, f g * (starRingEnd ℂ) (ψ g) ∂(haarProb G)
+  ∫ g, f g * (starRingEnd ℂ) (ψ g) ∂(haarSeatProb G)
 
 theorem haarProbL2Inner_apply (f ψ : G → ℂ) :
     haarProbL2Inner f ψ
-      = ∫ g, f g * (starRingEnd ℂ) (ψ g) ∂(haarProb G) :=
+      = ∫ g, f g * (starRingEnd ℂ) (ψ g) ∂(haarSeatProb G) :=
   rfl
 
 /-- Continuous functions are integrable against the
 normalized Haar (finite) measure on the compact group. -/
 theorem integrable_of_continuous {f : G → ℂ}
-    (hf : Continuous f) : Integrable f (haarProb G) :=
+    (hf : Continuous f) : Integrable f (haarSeatProb G) :=
   hf.integrable_of_hasCompactSupport
     (isCompact_univ.of_isClosed_subset isClosed_closure
       (Set.subset_univ _))
@@ -209,7 +209,7 @@ theorem integrable_of_continuous {f : G → ℂ}
 against the normalized Haar measure. -/
 theorem integrable_normSq_of_continuous {f : G → ℂ}
     (hf : Continuous f) :
-    Integrable (fun g => (‖f g‖ ^ 2 : ℝ)) (haarProb G) :=
+    Integrable (fun g => (‖f g‖ ^ 2 : ℝ)) (haarSeatProb G) :=
   (hf.norm.pow 2).integrable_of_hasCompactSupport
     (isCompact_univ.of_isClosed_subset isClosed_closure
       (Set.subset_univ _))
@@ -217,7 +217,7 @@ theorem integrable_normSq_of_continuous {f : G → ℂ}
 theorem haarProbL2Inner_integrable_left {f ψ : G → ℂ}
     (hf : Continuous f) (hψ : Continuous ψ) :
     Integrable (fun g => f g * (starRingEnd ℂ) (ψ g))
-      (haarProb G) :=
+      (haarSeatProb G) :=
   integrable_of_continuous (hf.mul hψ.star)
 
 /-- Conjugate symmetry of the Haar `L²` pairing. -/
@@ -260,7 +260,7 @@ theorem haarProbL2Inner_smul_left (c : ℂ) (f ψ : G → ℂ) :
 the cast of the integral of the squared norm. -/
 theorem haarProbL2Inner_self (f : G → ℂ) :
     haarProbL2Inner f f
-      = ((∫ g, ‖f g‖ ^ 2 ∂(haarProb G) : ℝ) : ℂ) := by
+      = ((∫ g, ‖f g‖ ^ 2 ∂(haarSeatProb G) : ℝ) : ℂ) := by
   unfold haarProbL2Inner
   rw [integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)]
   · exact integral_ofReal
@@ -289,13 +289,13 @@ theorem haarProbL2Inner_self_eq_zero_of_continuous
     haarProbL2Inner f f = 0 ↔ f = 0 := by
   constructor
   · intro h
-    have hreal : (∫ g, ‖f g‖ ^ 2 ∂(haarProb G) : ℝ) = 0 := by
+    have hreal : (∫ g, ‖f g‖ ^ 2 ∂(haarSeatProb G) : ℝ) = 0 := by
       have h1 : haarProbL2Inner f f
-          = ((∫ g, ‖f g‖ ^ 2 ∂(haarProb G) : ℝ) : ℂ) :=
+          = ((∫ g, ‖f g‖ ^ 2 ∂(haarSeatProb G) : ℝ) : ℂ) :=
         haarProbL2Inner_self f
       rw [h] at h1
       exact_mod_cast h1.symm
-    have hae : ∀ᵐ g ∂(haarProb G), ‖f g‖ ^ 2 = 0 :=
+    have hae : ∀ᵐ g ∂(haarSeatProb G), ‖f g‖ ^ 2 = 0 :=
       (integral_eq_zero_iff_of_nonneg
         (fun g => pow_nonneg (norm_nonneg _) _)
         (integrable_normSq_of_continuous hf)).mp hreal
@@ -303,9 +303,9 @@ theorem haarProbL2Inner_self_eq_zero_of_continuous
     by_contra ha
     have hopen : IsOpen {g : G | f g ≠ 0} :=
       isOpen_compl_singleton.preimage hf
-    have hpos : 0 < haarProb G {g : G | f g ≠ 0} :=
+    have hpos : 0 < haarSeatProb G {g : G | f g ≠ 0} :=
       hopen.measure_pos _ ⟨a, ha⟩
-    have hzero : haarProb G {g : G | f g ≠ 0} = 0 := by
+    have hzero : haarSeatProb G {g : G | f g ≠ 0} = 0 := by
       have hset : {g : G | f g ≠ 0}
           = {g : G | ‖f g‖ ^ 2 ≠ 0} := by
         ext g
@@ -329,8 +329,8 @@ theorem haarProbL2Inner_self_re_le_of_sup {f ψ : G → ℂ}
       (fun g => f g - ψ g)).re ≤ ε ^ 2 := by
   have hcont : Continuous fun g => f g - ψ g := hf.sub hψ
   rw [haarProbL2Inner_self, Complex.ofReal_re]
-  calc (∫ g, ‖f g - ψ g‖ ^ 2 ∂(haarProb G))
-      ≤ ∫ _, ε ^ 2 ∂(haarProb G) :=
+  calc (∫ g, ‖f g - ψ g‖ ^ 2 ∂(haarSeatProb G))
+      ≤ ∫ _, ε ^ 2 ∂(haarSeatProb G) :=
         integral_mono
           (integrable_normSq_of_continuous hcont)
           (integrable_const _)
@@ -348,20 +348,20 @@ variable {G : Type*} [Group G] [Fintype G]
 omit [Fintype G] [MeasurableSingletonClass G] in
 /-- All singletons have the same normalized Haar mass. -/
 theorem haarProb_singleton_eq (a b : G) :
-    haarProb G {a} = haarProb G {b} := by
+    haarSeatProb G {a} = haarSeatProb G {b} := by
   rw [Measure.haar_singleton _ a, Measure.haar_singleton _ b]
 
 /-- **Singletons under the normalized Haar measure on a
 finite group**: each has mass `|G|⁻¹`. Left invariance makes
 them all equal; they are `|G|` in number and sum to `1`. -/
 theorem haarProb_singleton (a : G) :
-    haarProb G {a} = (Fintype.card G : ℝ≥0∞)⁻¹ := by
-  have hsum : ∑ b : G, haarProb G {b} = 1 := by
+    haarSeatProb G {a} = (Fintype.card G : ℝ≥0∞)⁻¹ := by
+  have hsum : ∑ b : G, haarSeatProb G {b} = 1 := by
     have h := MeasureTheory.sum_measure_singleton
-      (μ := haarProb G) (s := (Finset.univ : Finset G))
+      (μ := haarSeatProb G) (s := (Finset.univ : Finset G))
     simp only [Finset.coe_univ, haarProb_univ] at h
     exact h
-  have hall : ∀ b : G, haarProb G {b} = haarProb G {a} := fun b =>
+  have hall : ∀ b : G, haarSeatProb G {b} = haarSeatProb G {a} := fun b =>
     haarProb_singleton_eq b a
   rw [Finset.sum_congr rfl (fun b _ => hall b), Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul] at hsum
@@ -369,15 +369,15 @@ theorem haarProb_singleton (a : G) :
     exact_mod_cast Fintype.card_pos.ne'
   have hcardtop : (Fintype.card G : ℝ≥0∞) ≠ ∞ :=
     ENNReal.natCast_ne_top _
-  calc haarProb G {a}
+  calc haarSeatProb G {a}
       = (Fintype.card G : ℝ≥0∞)⁻¹
-          * ((Fintype.card G : ℝ≥0∞) * haarProb G {a}) := by
+          * ((Fintype.card G : ℝ≥0∞) * haarSeatProb G {a}) := by
         rw [← mul_assoc, ENNReal.inv_mul_cancel hcard hcardtop,
           one_mul]
     _ = (Fintype.card G : ℝ≥0∞)⁻¹ := by rw [hsum, mul_one]
 
-theorem haarProb_real_singleton (a : G) :
-    (haarProb G).real {a} = (Fintype.card G : ℝ)⁻¹ := by
+theorem haarSeatProb_real_singleton (a : G) :
+    (haarSeatProb G).real {a} = (Fintype.card G : ℝ)⁻¹ := by
   rw [Measure.real, haarProb_singleton]
   simp
 
@@ -393,7 +393,7 @@ theorem haarProbL2Inner_eq_sum (f ψ : G → ℂ) :
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro g _
-  rw [haarProb_real_singleton, Complex.real_smul]
+  rw [haarSeatProb_real_singleton, Complex.real_smul]
   push_cast
   ring
 
@@ -499,11 +499,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G]
   [BorelSpace G]
 
-/-- **Scaling kill**: `2 • haarProb G` is a Haar measure with
+/-- **Scaling kill**: `2 • haarSeatProb G` is a Haar measure with
 total mass `2 ≠ 1`. Normalization is a specific scale. -/
 theorem kill_smul_two_haarProb_not_probability :
-    (2 : ℝ≥0∞) • haarProb G ≠ haarProb G
-      ∧ ((2 : ℝ≥0∞) • haarProb G) Set.univ = 2 := by
+    (2 : ℝ≥0∞) • haarSeatProb G ≠ haarSeatProb G
+      ∧ ((2 : ℝ≥0∞) • haarSeatProb G) Set.univ = 2 := by
   constructor
   · intro h
     have h1 := congrArg (fun μ : Measure G => μ Set.univ) h
@@ -522,7 +522,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 group, **no** Haar measure is a probability measure — every
 one has infinite total mass
 (`measure_univ_of_isMulLeftInvariant`). Hence the
-`haarProb` normalization, which divides by the total mass,
+`haarSeatProb` normalization, which divides by the total mass,
 exists only in the compact seat; there is no normalized
 Haar probability measure on a noncompact group. -/
 theorem kill_no_probability_haar_of_noncompact
