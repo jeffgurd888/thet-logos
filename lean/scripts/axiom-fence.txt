@@ -11027,3 +11027,6 @@ ThetLogos.radLenz_same_sign_resultant
 ThetLogos.radLenz_same_sign_cost
 ThetLogos.radLenz_restores_pairing
 ThetLogos.radLenz_verdict
+
+import ThetLogos.WhaleLaneSumInsertPin
+ThetLogos.whale_sum_insert

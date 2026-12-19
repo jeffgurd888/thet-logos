@@ -531,3 +531,5 @@ import ThetLogos.AcmeCartanObjectSeatPin
 import ThetLogos.RadialTorsionSeatPin
 
 import ThetLogos.RadialLenzSeatPin
+
+import ThetLogos.WhaleLaneSumInsertPin
