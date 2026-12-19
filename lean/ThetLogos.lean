@@ -529,3 +529,5 @@ import ThetLogos.RadialBalanceSeatPin
 import ThetLogos.AcmeCartanObjectSeatPin
 
 import ThetLogos.RadialTorsionSeatPin
+
+import ThetLogos.RadialLenzSeatPin
