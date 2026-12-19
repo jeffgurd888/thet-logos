@@ -10911,3 +10911,27 @@ ThetLogos.whale_tsum_eq_single
 ThetLogos.whale_summable_le_tsum
 ThetLogos.whaleExp_zero_door1
 ThetLogos.one_le_whaleExp_of_nonneg_door1
+
+import ThetLogos.GeomCartanFiniteSeatPin
+ThetLogos.gcfDefect_eq_flux
+ThetLogos.gcf_path_bot_rgt
+ThetLogos.gcf_path_lft_top
+ThetLogos.gcf_mc_identity
+ThetLogos.gcf_curvature_eq_flux
+ThetLogos.gcf_recognition
+ThetLogos.gcf_theta_determines_g
+ThetLogos.gcf_shift_theta
+ThetLogos.gcf_object_inhabited
+ThetLogos.gcf_flat_exhibit_curvature
+ThetLogos.gcf_nonflat_exhibit
+ThetLogos.gcf_defect_not_identically_zero
+ThetLogos.gcfTorusDefect_eq_flux
+ThetLogos.gcfTorus_path_right_up
+ThetLogos.gcfTorus_path_up_right
+ThetLogos.gcfTorus_mc_identity
+ThetLogos.gcfTorus_holH_eq_zero
+ThetLogos.gcfTorus_holV_eq_zero
+ThetLogos.gcfTorus_recognition
+ThetLogos.gcfTorus_nonflat_exhibit
+ThetLogos.gcfTorus_defect_not_identically_zero
+ThetLogos.geomCartanFiniteSeat_assembled
