@@ -10935,3 +10935,17 @@ ThetLogos.gcfTorus_recognition
 ThetLogos.gcfTorus_nonflat_exhibit
 ThetLogos.gcfTorus_defect_not_identically_zero
 ThetLogos.geomCartanFiniteSeat_assembled
+
+import ThetLogos.RadialArrangementSeatPin
+ThetLogos.radOpp_involutive
+ThetLogos.radOpp_ne_self
+ThetLogos.radShiftBy_zero
+ThetLogos.radShiftBy_add
+ThetLogos.radAdvance_eq_shiftBy_one
+ThetLogos.radAdvance_iterate
+ThetLogos.radAdvance_period
+ThetLogos.radShiftBy_transitive
+ThetLogos.radOpp_eq_shiftBy
+ThetLogos.rad_witness4_opp
+ThetLogos.rad_witness4_opp_involutive
+ThetLogos.rad_witness4_opp_ne_self

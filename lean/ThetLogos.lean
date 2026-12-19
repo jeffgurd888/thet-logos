@@ -521,3 +521,5 @@ import ThetLogos.WhaleLaneExpBridgePin
 import ThetLogos.WhaleLaneTsumPin
 
 import ThetLogos.GeomCartanFiniteSeatPin
+
+import ThetLogos.RadialArrangementSeatPin
