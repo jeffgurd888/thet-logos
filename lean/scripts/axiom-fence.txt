@@ -11038,3 +11038,17 @@ import ThetLogos.WhaleLaneSumDefPin
 ThetLogos.whaleSum_eq_sum
 ThetLogos.whaleSum_empty
 ThetLogos.whaleSum_insert
+
+import ThetLogos.AethericPairingSeatPin
+ThetLogos.aeTotal_eq_sum
+ThetLogos.acmdStep_apply
+ThetLogos.aeTotal_acmdStep
+ThetLogos.aeTotal_add
+ThetLogos.acmdConvert_fst_add_snd
+ThetLogos.aeTotal_convert_fst
+ThetLogos.aeTotal_convert_snd
+ThetLogos.aeTotal_convert_joint
+ThetLogos.aeTotal_convert_fst_ne
+ThetLogos.ae_exists_flow_of_aeTotal_eq
+ThetLogos.ae_orbit_characterization
+ThetLogos.aethericPairing_verdict
