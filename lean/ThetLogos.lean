@@ -535,3 +535,5 @@ import ThetLogos.RadialLenzSeatPin
 import ThetLogos.WhaleLaneSumInsertPin
 
 import ThetLogos.WhaleLaneSumEmptyPin
+
+import ThetLogos.WhaleLaneSumDefPin

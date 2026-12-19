@@ -11033,3 +11033,8 @@ ThetLogos.whale_sum_insert
 
 import ThetLogos.WhaleLaneSumEmptyPin
 ThetLogos.whale_sum_empty
+
+import ThetLogos.WhaleLaneSumDefPin
+ThetLogos.whaleSum_eq_sum
+ThetLogos.whaleSum_empty
+ThetLogos.whaleSum_insert
