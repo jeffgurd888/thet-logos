@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Thermal String GLOBAL Unity Reset — Minute Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.75rem}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#eef0ee; --ink:#16181d; --muted:#5a6068; --card:#ffffff; --line:#d8dcd8;
+    --gold:#b07d1e; --gold-bright:#d9a441; --seam:#c7432b; --seam-bright:#ff7a59;
+    --face-bg:#0d1117; --face-inner:#11161f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0a0c10; --ink:#e8ebef; --muted:#9aa3ad; --card:#14181f; --line:#262c36; --gold:#d9a441; --seam:#ff7a59; }
+  }
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+  h1,h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600}
+  a{color:var(--gold)}
+  /* Eyebrow in watch style */
+  .eyebrow{text-align:center;margin:18px auto 0;font-size:11.5px;font-weight:800;letter-spacing:.24em;text-indent:.24em;color:var(--gold);text-transform:uppercase}
+  .eyebrow-sub{text-align:center;margin:4px auto 0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  /* Hero grid: copy | watch face */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:18px 0 6px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:0;letter-spacing:-.01em}
+  h1 .gold{color:var(--gold)} h1 .seam{color:var(--seam)}
+  .lede{font-size:16.5px;line-height:1.55;color:var(--muted);margin:14px 0 0;max-width:540px}
+  .lede strong{color:var(--ink)}
+  .doctrine{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--muted);margin:14px 0 0}
+  .watch-link{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--face-bg);color:#e8ebef;text-decoration:none;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14.5px;border:1px solid #2a3242;min-height:44px}
+  .watch-link small{display:block;font-weight:500;color:#9aa3ad;font-size:12px}
+  .watch-link .arr{color:var(--gold-bright);font-size:18px}
+  .watch-link:hover{border-color:var(--gold)}
+  .reset-line{margin-top:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .reset-line strong{color:var(--seam)}
+  /* Watch face — modeled on Thermal Time Watch No. 1 */
+  .face-wrap{position:relative;width:min(92vw,440px);margin:0 auto;aspect-ratio:1/1}
+  .face-wrap svg{display:block;width:100%;height:100%}
+  .face-label{position:absolute;left:0;right:0;bottom:15.5%;text-align:center;pointer-events:none;color:#aeb9c6;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+  .face-label .l1{font-size:clamp(9px,2.4vw,11px);letter-spacing:.22em;text-indent:.22em;font-weight:700;color:#e6ecf3}
+  .face-label .l2{margin-top:3px;font-size:clamp(8px,2.1vw,10px);letter-spacing:.2em;text-indent:.2em;font-weight:800;color:#d9a441}
+  .face-label .l3{margin-top:2px;font-size:clamp(6.5px,1.8vw,8px);letter-spacing:.16em;text-indent:.16em;color:#8b96a5}
+  .center-readout{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;min-width:64%;background:rgba(8,11,16,.62);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:8px 12px 9px}
+  .center-readout .mod{font-family:Georgia,serif;font-size:clamp(20px,5.6vw,28px);line-height:1.05;color:#f4f7fa;font-weight:600;white-space:nowrap}
+  .center-readout .addr{margin-top:2px;font-size:clamp(12px,3.4vw,16px);color:#d9a441;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .center-readout .tsub{margin-top:2px;font-size:clamp(10px,2.8vw,12px);color:#aeb9c6;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .guc-label{text-align:center;margin:12px auto 0;font-size:12.5px;font-weight:800;letter-spacing:.24em;text-indent:.24em;color:var(--gold);text-transform:uppercase}
+  .guc-sub{text-align:center;margin:3px auto 0;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  /* Readings strip — watch vocabulary */
+  .readings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 0}
+  @media(max-width:800px){.readings{grid-template-columns:repeat(2,1fr)}}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .cell .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cell .v{margin-top:3px;font-size:16.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .cell .s{margin-top:1px;font-size:12px;color:var(--muted);line-height:1.35}
+  /* Reset instant + countdown */
+  .instant{margin-top:14px;background:var(--face-bg);color:#e8ebef;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  @media(max-width:700px){.instant{grid-template-columns:1fr}}
+  .instant label{font-size:11px;letter-spacing:.18em;font-weight:800;color:#d9a441;text-transform:uppercase}
+  .instant .big{font-size:clamp(30px,5vw,42px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05;margin:6px 0 4px;color:#f4f7fa}
+  .instant p{margin:0;color:#aeb9c6;font-size:14px;line-height:1.5;max-width:560px}
+  .instant p strong{color:#e8ebef}
+  .countdown{display:grid;grid-template-columns:repeat(4,74px);gap:8px}
+  @media(max-width:420px){.countdown{grid-template-columns:repeat(4,1fr)}}
+  .cd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 6px;text-align:center}
+  .cd b{font-size:24px;display:block;line-height:1;font-variant-numeric:tabular-nums;color:#f4f7fa}
+  .cd span{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:#8b96a5}
+  /* Your minute */
+  .your-minute{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .your-minute h2{margin:0;font-size:16px}
+  .your-minute p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .your-time{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .your-time small{font-size:12.5px;color:var(--muted);font-weight:600}
+  /* Map + detail */
+  .map-section{display:grid;grid-template-columns:1.55fr .95fr;gap:12px;align-items:stretch;margin-top:12px}
+  @media(max-width:860px){.map-section{grid-template-columns:1fr}}
+  .map-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .map-head{padding:14px 16px 10px}
+  .map-head h2{margin:0;font-size:19px}
+  .map-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+  #map{height:380px;width:100%;background:#0d1117;z-index:1}
+  @media(max-width:600px){#map{height:320px}}
+  .map-foot{padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .chip{font-size:12px;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  .chip b{color:var(--gold)}
+  .detail{background:var(--face-bg);color:#e8ebef;border-radius:12px;padding:18px;display:flex;flex-direction:column}
+  .detail label{font-size:11px;letter-spacing:.16em;font-weight:800;color:#8b96a5;text-transform:uppercase}
+  .detail h3{font-family:Georgia,serif;font-size:27px;line-height:1.05;margin:8px 0 2px;font-weight:600}
+  .detail .country{color:#aeb9c6;font-size:13.5px}
+  .detail .local-big{font-size:clamp(36px,5vw,46px);font-weight:700;line-height:1;margin:16px 0 2px;font-variant-numeric:tabular-nums;color:#f4f7fa}
+  .detail .local-big span{font-size:17px;color:#d9a441}
+  .minute-window{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+  .minute-window .k{font-size:10.5px;letter-spacing:.14em;font-weight:800;color:#d9a441}
+  .minute-window strong{color:#f4f7fa}
+  .detail dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+  .detail dt{font-size:10.5px;letter-spacing:.1em;font-weight:700;color:#8b96a5;text-transform:uppercase}
+  .detail dd{margin:3px 0 0;font-weight:600;font-size:13.5px;line-height:1.35;color:#e8ebef}
+  .detail .do{margin-top:auto;padding-top:16px;font-family:Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.45;color:#c3cedd}
+  /* Grid */
+  .controls{margin:26px 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .controls h2{font-size:21px;margin:0 10px 0 0}
+  .search{flex:1;min-width:200px}
+  .search input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;outline:none;min-height:44px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap}
+  .filter{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer}
+  .filter.active{background:var(--face-bg);color:#e8ebef;border-color:var(--face-bg)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .city{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;width:100%;color:var(--ink);font:inherit}
+  .city:hover{border-color:var(--gold)}
+  .city.selected{outline:2px solid var(--gold);border-color:transparent}
+  .city-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .city h3{margin:0;font-size:15.5px;line-height:1.15;font-family:inherit;font-weight:700}
+  .city .ctry{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .badge{font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 7px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+  .badge.day{color:var(--gold);border-color:var(--gold)}
+  .city .time{font-size:23px;font-weight:700;margin:10px 0 1px;font-variant-numeric:tabular-nums}
+  .city .date{font-size:12.5px;color:var(--muted);font-weight:600}
+  .city .meta{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  /* How / beats */
+  section.block{margin-top:26px}
+  section.block h2{font-size:19px;margin:0 0 10px}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:700px){.how-grid{grid-template-columns:1fr}}
+  .how-cell{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .how-cell h3{margin:0 0 6px;font-size:15px}
+  .how-cell p{margin:0;color:var(--muted);line-height:1.5;font-size:13.5px}
+  .beats{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .beat-row{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+  .beat-row:first-child{border-top:0}
+  .beat-row strong{font-size:14.5px}.beat-row span{color:var(--muted);font-size:12.5px}
+  .beat-row code{font-family:inherit;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);padding:6px 9px;border-radius:8px}
+  .beat-row.next{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  footer p{margin:0 0 6px} footer strong{color:var(--ink)}
+  footer .fence{letter-spacing:.08em;font-weight:700;color:var(--ink)}
+  .leaflet-popup-content{font-family:ui-sans-serif,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Thermal String · Global Unity Reset</p>
+  <p class="eyebrow-sub">The Unity Event Minute Map — companion to Thermal Time Watch No. 1 · Modular Thermal Equilibrium Calendar</p>
+
+  <section class="hero">
+    <div>
+      <h1>Thermal String<br><span class="gold">GLOBAL</span> Unity<br><span class="seam">Reset</span></h1>
+      <p class="lede">One reset moment for the whole planet — <strong>the December solstice instant</strong> — translated <strong>to the minute, for every location on Earth</strong>. Not a date that crawls across time zones. A single physical turning of the light, happening everywhere in the same second. This map tells you what that second is called on your clock.</p>
+      <p class="doctrine">“We don’t have time zones — we have solar thermal lag.”</p>
+      <a class="watch-link" href="https://jeffgurd888.github.io/thet-logos/thermal-time-watch.html" target="_blank" rel="noopener">
+        <span>◷&nbsp; Thermal Time Watch — Watch No. 1<small>Live watch this map is modeled on · Global Unified Calendar</small></span>
+        <span class="arr">↗</span>
+      </a>
+      <p class="reset-line">Reset instant: <strong>Mon Dec 21, 2026 · 20:50 UTC</strong> · U.S. Naval Observatory solstice time · λ = 270°</p>
+    </div>
+
+    <div>
+      <div class="face-wrap">
+        <svg id="face" viewBox="0 0 400 400" role="img" aria-label="Thermal time watch face — Global Unified Calendar, gold year hand on solar longitude, red thermal seconds hand">
+          <defs id="faceDefs"></defs>
+          <circle cx="200" cy="200" r="197" fill="#05070a"/>
+          <circle cx="200" cy="200" r="193" fill="#0d1117"/>
+          <circle cx="200" cy="200" r="149" fill="#11161f"/>
+          <circle cx="200" cy="200" r="149" fill="none" stroke="#2a3242" stroke-width="1"/>
+          <g id="ringG"></g>
+          <g id="seamG"></g>
+          <g>
+            <g id="yearHand"><line x1="200" y1="218" x2="200" y2="58" stroke="#d9a441" stroke-width="3.5" stroke-linecap="round"/><path d="M200 44 L194 62 L206 62 Z" fill="#d9a441"/></g>
+            <line id="hourHand" x1="200" y1="200" x2="200" y2="126" stroke="#e8edf5" stroke-width="7" stroke-linecap="round"/>
+            <line id="minHand" x1="200" y1="200" x2="200" y2="94" stroke="#e8edf5" stroke-width="4.5" stroke-linecap="round"/>
+            <g id="secHand"><line x1="200" y1="222" x2="200" y2="76" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="222" r="4" fill="#e5484d"/></g>
+            <circle cx="200" cy="200" r="6.5" fill="#0d1117" stroke="#d9a441" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="face-label" aria-hidden="true">
+          <div class="l1">THERMAL TIME — WATCH No. 1</div>
+          <div class="l2">GLOBAL UNIFIED CALENDAR</div>
+          <div class="l3">MODULAR THERMAL EQUILIBRIUM CALENDAR</div>
+        </div>
+        <div class="center-readout">
+          <div class="mod" id="crMod">—</div>
+          <div class="addr" id="crAddr">—</div>
+          <div class="tsub" id="crSub">—</div>
+        </div>
+      </div>
+      <p class="guc-label">Global Unified Calendar</p>
+      <p class="guc-sub">Gold hand = solar longitude λ · Red hand = thermal seconds at today’s rate r · Ring = the thirteen modules</p>
+    </div>
+  </section>
+
+  <div class="readings" aria-label="Thermal readings right now">
+    <div class="cell"><div class="k">Solar longitude λ — now</div><div class="v" id="rLambda">—</div><div class="s">0° = March equinox · Reset at λ 270° (Dec solstice)</div></div>
+    <div class="cell"><div class="k">Thermal phase Θ — now</div><div class="v" id="rTheta">—</div><div class="s" id="rThetaSub">—</div></div>
+    <div class="cell"><div class="k">Rate factor r — Schoolcraft</div><div class="v" id="rRate">—</div><div class="s" id="rRateSub">—</div></div>
+    <div class="cell"><div class="k">T_eq — equilibrium track</div><div class="v" id="rTeq">—</div><div class="s">Schoolcraft, Michigan · pinned monthly table, interpolated — the watch’s own track</div></div>
+  </div>
+
+  <section class="instant" aria-label="The reset instant and countdown">
+    <div>
+      <label>The Reset Moment — to the minute</label>
+      <div class="big">20:50 UTC — Mon, Dec 21, 2026</div>
+      <p>The reset minute is <strong>20:50:00 – 20:51:00 UTC</strong>. Every time on this page is that same minute in local dress. At the reset: stop for 60 seconds, face the sun — or where the sun is — and hold the whole species in mind at once. Then the new thermal year turns.</p>
+    </div>
+    <div class="countdown" aria-live="polite">
+      <div class="cd"><b id="cd-d">—</b><span>DAYS</span></div>
+      <div class="cd"><b id="cd-h">—</b><span>HOURS</span></div>
+      <div class="cd"><b id="cd-m">—</b><span>MINUTES</span></div>
+      <div class="cd"><b id="cd-s">—</b><span>SECONDS</span></div>
+    </div>
+  </section>
+
+  <div class="your-minute">
+    <div>
+      <h2>Your reset minute — <span id="yourPlace">reading your clock…</span></h2>
+      <p id="yourDesc">Read from your device’s own time zone only — nothing is sent anywhere.</p>
+    </div>
+    <div class="your-time"><span id="yourTime">—</span> <small id="yourZone"></small></div>
+  </div>
+
+  <section class="map-section">
+    <div class="map-card">
+      <div class="map-head">
+        <h2>Tap the map. Get your minute.</h2>
+        <p>Tap a gold pin for a city’s exact clock minute. Tap anywhere else for the <strong>solar minute</strong> at that longitude — the lag field itself, 4 minutes per degree, no zones, no steps.</p>
+      </div>
+      <div id="map" aria-label="World map — tap a location to see its reset minute"></div>
+      <div class="map-foot">
+        <span class="chip">● <b>Gold pins</b> = exact city clock time</span>
+        <span class="chip">Tap land / ocean = solar lag estimate</span>
+        <span class="chip" id="tapReadout">Last tap: —</span>
+      </div>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite">
+      <label>Selected location — its reset minute</label>
+      <h3 id="d-name">Schoolcraft, Michigan</h3>
+      <div class="country" id="d-country">United States — home meridian, 85.6° W</div>
+      <div class="local-big" id="d-time">3:50 <span>PM</span></div>
+      <div id="d-date" style="font-weight:600;color:#c3cedd">Monday, December 21, 2026</div>
+      <div class="minute-window">
+        <div class="k">YOUR RESET MINUTE</div>
+        <div style="margin-top:5px">Be still from <strong id="d-window">3:50 – 3:51 PM EST</strong><br><span style="color:#aeb9c6" id="d-sun">Afternoon — face the low sun in the southwest.</span></div>
+      </div>
+      <dl>
+        <div><dt>Solar thermal lag</dt><dd id="d-lag">—</dd></div>
+        <div><dt>Clock offset</dt><dd id="d-offset">UTC −5</dd></div>
+        <div><dt>At the reset</dt><dd>λ 270.0° · solstice<br>20:50 UTC, Dec 21</dd></div>
+        <div><dt>Sky there</dt><dd id="d-daynight">Afternoon</dd></div>
+      </dl>
+      <p class="do">“At this minute, someone on every longitude is standing in the same reset as you.”</p>
+    </aside>
+  </section>
+
+  <div class="controls">
+    <h2>Every location, to the minute</h2>
+    <div class="search"><input id="search" type="search" placeholder="Search a city — try Tokyo, Lagos, London…" aria-label="Search cities"></div>
+    <div class="filters" role="group" aria-label="Filter by region">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="americas">Americas</button>
+      <button class="filter" data-f="europe-africa">Europe &amp; Africa</button>
+      <button class="filter" data-f="asia-pacific">Asia &amp; Pacific</button>
+    </div>
+  </div>
+  <p style="margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5">West → east, by longitude. Watch the date line do its work: still <strong style="color:var(--ink)">Dec 21 in Honolulu (10:50 AM)</strong>, already <strong style="color:var(--ink)">Dec 22 in Auckland (9:50 AM)</strong> — same instant, two civil dates. That is exactly why the Reset is an <em>instant</em> (λ = 270°), never a date.</p>
+  <div class="grid" id="grid"></div>
+
+  <section class="block">
+    <h2>Why a solstice can be a reset — and a date can’t</h2>
+    <div class="how-grid">
+      <div class="how-cell"><h3>Simultaneous</h3><p>A calendar New Year takes over a day to cross the planet — the Earth is never even in one civil day. λ = 270° happens to the whole Earth in one moment. No relay, no “when it reaches you.”</p></div>
+      <div class="how-cell"><h3>Thermal, not bureaucratic</h3><p>The watch keeps thermal time: Θ accumulates at the rate the Sun’s geometry asks of a place — T_eq / T̄. The solstice is where that track bottoms out in the north and peaks in the south. The reset is in the physics, not in a proclamation.</p></div>
+      <div class="how-cell"><h3>Checkable &amp; unowned</h3><p>A stick, a shadow, and the horizon confirm a solstice. No nation, church, or company issued λ = 270°, and none can move it. Anyone may join; no one can cancel it.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Four beats a year, forever</h2>
+    <div class="beats">
+      <div class="beat-row next"><div><strong>● December Solstice — THE RESET</strong><br><span>Thermal String GLOBAL Unity Reset · light turns · north’s longest night, south’s longest day</span></div><code>Dec 21, 2026 — 20:50 UTC</code></div>
+      <div class="beat-row"><div><strong>March Equinox</strong><br><span>λ 0° · day and night in balance, everywhere · the watch’s year arc opens</span></div><code>Mar 20, 2027 — 20:25 UTC</code></div>
+      <div class="beat-row"><div><strong>June Solstice</strong><br><span>λ 90° · north’s longest day</span></div><code>Jun 21, 2027 — 02:11 UTC</code></div>
+      <div class="beat-row"><div><strong>September Equinox</strong><br><span>λ 180° · balance again</span></div><code>Sep 23, 2027 — 07:02 UTC</code></div>
+      <div class="beat-row"><div><strong>December Solstice — the Reset returns</strong><br><span>λ 270° again · no organizer required</span></div><code>Dec 22, 2027 — 02:43 UTC</code></div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px">Keep the watch running alongside the map: <a href="https://jeffgurd888.github.io/thet-logos/thermal-time-watch.html" target="_blank" rel="noopener"><strong>Thermal Time Watch — jeffgurd888.github.io/thet-logos/thermal-time-watch.html</strong></a> — same dial, same λ, same thirteen modules, live thermal time for today. The watch tells you where we are in the thermal year; this map tells you where the Reset lands on your clock.</p>
+  </section>
+
+  <footer>
+    <p><strong>How to be in it:</strong> At your minute above, stop for 60 seconds. Face the sun — or where the sun is, if it’s night or cloudy. Think of the whole species standing in the same minute. One photo of your sky in that minute is the whole participation record.</p>
+    <p>City times are the exact local clock conversions of the single instant <strong>Dec 21, 2026, 20:50 UTC</strong> (U.S. Naval Observatory), computed in your browser from each city’s IANA time zone. Solar estimates from a map tap use longitude only — 4 minutes per degree of solar thermal lag — and are labelled as estimates. Thermal readings (λ, Θ, r, T_eq) use the Thermal Time Watch’s pinned Schoolcraft table and method. Watch: <a href="https://jeffgurd888.github.io/thet-logos/thermal-time-watch.html" target="_blank" rel="noopener">Thermal Time Watch</a>.</p>
+    <p class="fence">DESIGN STUDY — NO CLAIM · T5</p>
+    <p>April 1 is ZERO.ZERO — the Clean Residual Day, outside the count. The Reset is a solstice instant, not a calendar ruling: it changes no seating, it gives every place the same minute to stand in.</p>
+    <p style="font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--ink)">1 🌎 — you, me, and the world, in the same minute.</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ============ Thermal engine — same method & pinned table as Thermal Time Watch No. 1 ============ */
+var MC=[-5.7,-4.3,1.1,7.8,13.9,19.2,21.4,20.3,16.1,9.7,3.1,-2.8];
+var TK=MC.map(function(c){return c+273.15});
+var TBAR=TK.reduce(function(a,b){return a+b},0)/12;
+var NAMES=["March","April","May","June","Sol","July","August","September","October","November","December","January","February"];
+var DAYMS=86400000;
+function pad2(n){return (n<10?"0":"")+n}
+function keyOf(y,m,d){return y+"-"+pad2(m+1)+"-"+pad2(d)}
+function tempC(date){
+  var y=date.getFullYear(),m=date.getMonth(),anchors=[],i,dm,ad,t=date.getTime();
+  for(dm=-2;dm<=2;dm++){ad=new Date(y,m+dm,15,12,0,0);anchors.push([ad.getTime(),MC[ad.getMonth()]])}
+  for(i=0;i<anchors.length-1;i++){if(t>=anchors[i][0]&&t<=anchors[i+1][0]){return anchors[i][1]+(anchors[i+1][1]-anchors[i][1])*(t-anchors[i][0])/(anchors[i+1][0]-anchors[i][0])}}
+  return MC[m];
+}
+function solarLon(date){
+  var n=date.getTime()/DAYMS-10957.5;
+  var L0=280.460+0.9856474*n;
+  var g=(357.528+0.9856003*n)*Math.PI/180;
+  var lam=L0+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+  return ((lam%360)+360)%360;
+}
+var cycleCache={};
+function buildCycle(cy){
+  if(cycleCache[cy])return cycleCache[cy];
+  var start=new Date(cy,2,20),end=new Date(cy+1,2,20),days=[],byKey={},cum=0,d,rec;
+  for(d=new Date(start.getTime());d<end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+    var noon=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12,0,0);
+    var tk=tempC(noon)+273.15;
+    rec={date:new Date(d.getFullYear(),d.getMonth(),d.getDate()),tk:tk,cumBefore:cum};
+    days.push(rec);byKey[keyOf(d.getFullYear(),d.getMonth(),d.getDate())]=rec;cum+=tk;
+  }
+  var total=cum,spans=[],k;
+  var modOfDay=days.map(function(r){return Math.min(12,Math.floor((r.cumBefore+r.tk)/total*13))});
+  days.forEach(function(r,idx){r.module=modOfDay[idx]});
+  var lambda0=solarLon(new Date(cy,2,20,12,0,0));
+  function relAngle(dn){return ((solarLon(dn)-lambda0)%360+360)%360}
+  for(k=0;k<13;k++){
+    var idxs=[];days.forEach(function(r,idx){if(modOfDay[idx]===k)idxs.push(idx)});
+    var first=days[idxs[0]].date;
+    var after=(idxs[idxs.length-1]+1<days.length)?days[idxs[idxs.length-1]+1].date:new Date(cy+1,2,20);
+    var a0=relAngle(new Date(first.getFullYear(),first.getMonth(),first.getDate(),12));
+    var a1=relAngle(new Date(after.getFullYear(),after.getMonth(),after.getDate(),12));
+    if(a1<=a0)a1+=360;
+    spans[k]={name:NAMES[k],first:first,after:after,days:idxs.length,a0:a0,a1:a1,arc:((a1-a0)%360+360)%360};
+  }
+  var cyc={year:cy,days:days,byKey:byKey,total:total,spans:spans,lambda0:lambda0,seamAngle:relAngle(new Date(cy,3,1,12,0,0))};
+  cycleCache[cy]=cyc;return cyc;
+}
+function cycleYearOf(date){var y=date.getFullYear();return (date>=new Date(y,2,20))?y:y-1}
+function thetaAt(date){
+  var cy=cycleYearOf(date),cyc=buildCycle(cy);
+  var rec=cyc.byKey[keyOf(date.getFullYear(),date.getMonth(),date.getDate())];
+  var frac=(date.getHours()*3600+date.getMinutes()*60+date.getSeconds())/86400;
+  return {theta:(rec.cumBefore+rec.tk*frac)/cyc.total,thetaAddr:(rec.cumBefore+rec.tk*0.5)/cyc.total,cycle:cyc,rec:rec};
+}
+function addressFromTheta(theta){
+  var pos=theta*13,m=Math.min(12,Math.floor(pos)),p=pos-m,td=Math.min(27,Math.floor(p*28));
+  return {module:m,name:NAMES[m],week:Math.floor(td/7)+1,day:(td%7)+1,mw:(m+1)+"."+(Math.floor(td/7)+1),moduleFrac:p};
+}
+/* Watch face rendering — same construction as Watch No. 1 */
+var SVGNS="http://www.w3.org/2000/svg";
+function pt(cx,cy,r,aDeg){var a=aDeg*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)]}
+function sectorPath(a0,a1,rIn,rOut){
+  var p1=pt(200,200,rOut,a0),p2=pt(200,200,rOut,a1),p3=pt(200,200,rIn,a1),p4=pt(200,200,rIn,a0),laf=(a1-a0)>180?1:0;
+  return "M"+p1[0].toFixed(2)+" "+p1[1].toFixed(2)+" A"+rOut+" "+rOut+" 0 "+laf+" 1 "+p2[0].toFixed(2)+" "+p2[1].toFixed(2)+" L"+p3[0].toFixed(2)+" "+p3[1].toFixed(2)+" A"+rIn+" "+rIn+" 0 "+laf+" 0 "+p4[0].toFixed(2)+" "+p4[1].toFixed(2)+" Z";
+}
+function arcPath(a0,a1,r){var p1=pt(200,200,r,a0),p2=pt(200,200,r,a1),laf=(a1-a0)>180?1:0;return "M"+p1[0].toFixed(2)+" "+p1[1].toFixed(2)+" A"+r+" "+r+" 0 "+laf+" 1 "+p2[0].toFixed(2)+" "+p2[1].toFixed(2)}
+var renderedCycle=null,renderedModule=-1;
+function renderRing(cyc,curModule){
+  if(renderedCycle===cyc.year&&renderedModule===curModule)return;
+  renderedCycle=cyc.year;renderedModule=curModule;
+  var s="",d="",i,sp;
+  for(i=0;i<13;i++){sp=cyc.spans[i];
+    var fill=(i===curModule)?"#7a5a17":(i%2?"#1c2431":"#232d3f"),stroke=(i===curModule)?"#d9a441":"#39445a";
+    s+='<path d="'+sectorPath(sp.a0+0.35,sp.a1-0.35,152,190)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(i===curModule?1.6:0.8)+'"/>';
+    d+='<path id="arc'+i+'" d="'+arcPath(sp.a0+1.2,sp.a1-1.2,171)+'" fill="none" stroke="none"/>';
+    var t1=pt(200,200,148,sp.a0),t2=pt(200,200,152,sp.a0);
+    s+='<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="#4a566b" stroke-width="1.4"/>';
+  }
+  for(i=0;i<13;i++){sp=cyc.spans[i];var cur=(i===curModule);
+    s+='<text font-size="12" font-weight="'+(cur?700:600)+'" letter-spacing="1" fill="'+(cur?"#ffd97a":"#c3cedd")+'"><textPath href="#arc'+i+'" startOffset="50%" text-anchor="middle">'+sp.name.toUpperCase()+'</textPath></text>';
+  }
+  [90,180,270].forEach(function(gate){
+    var a=((gate-cyc.lambda0)%360+360)%360,t1=pt(200,200,143,a),t2=pt(200,200,152,a);
+    s+='<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="#6b7a90" stroke-width="2"/>';
+    if(gate===270){var rp=pt(200,200,132,a);s+='<text x="'+rp[0].toFixed(1)+'" y="'+rp[1].toFixed(1)+'" font-size="8.5" font-weight="800" letter-spacing="1" fill="#ff9d85" text-anchor="middle">RESET λ270°</text>'}
+  });
+  document.getElementById("ringG").innerHTML=s;
+  document.getElementById("faceDefs").innerHTML=d;
+  var sa=cyc.seamAngle,dp=pt(200,200,140,sa),g1=pt(200,200,138,sa),g2=pt(200,200,192,sa);
+  var sg='<line x1="'+g1[0].toFixed(1)+'" y1="'+g1[1].toFixed(1)+'" x2="'+g2[0].toFixed(1)+'" y2="'+g2[1].toFixed(1)+'" stroke="#ff7a59" stroke-width="1.6" stroke-dasharray="3 2.4"/>';
+  sg+='<g transform="translate('+dp[0].toFixed(1)+' '+dp[1].toFixed(1)+') rotate('+sa.toFixed(1)+')"><rect x="-6.4" y="-6.4" width="12.8" height="12.8" fill="#0d1117" stroke="#ff7a59" stroke-width="2"/></g>';
+  document.getElementById("seamG").innerHTML=sg;
+}
+function fmtClock(totalSec){totalSec=((Math.floor(totalSec)%86400)+86400)%86400;var h=Math.floor(totalSec/3600),m=Math.floor(totalSec%3600/60),s=totalSec%60;return pad2(h)+":"+pad2(m)+":"+pad2(s)}
+var HOME_LON=-85.6;
+function lonThermalElapsed(date,lon){
+  var tMeanK=tempC(date)+273.15,rMean=tMeanK/TBAR;
+  var solarMs=date.getTime()+lon*240000,solarElapsed=((solarMs%DAYMS)+DAYMS)%DAYMS/1000,solarHour=solarElapsed/3600;
+  function phase(h){return 2*Math.PI*(h-15)/24}
+  return {solarElapsed:solarElapsed,thermalElapsed:solarElapsed*rMean+(5.0/TBAR)*(86400/(2*Math.PI))*(Math.sin(phase(solarHour))-Math.sin(phase(0))),rInst:(tempC(date)+5.0*Math.cos(phase(solarHour))+273.15)/TBAR,rMean:rMean};
+}
+function watchTick(){
+  var now=new Date(),th=thetaAt(now),cyc=th.cycle,addr=addressFromTheta(th.thetaAddr);
+  var lam=solarLon(now),lamRel=((lam-cyc.lambda0)%360+360)%360;
+  var lr=lonThermalElapsed(now,HOME_LON);
+  renderRing(cyc,addr.module);
+  document.getElementById("yearHand").setAttribute("transform","rotate("+lamRel.toFixed(2)+" 200 200)");
+  var te=lr.thermalElapsed;
+  document.getElementById("secHand").setAttribute("transform","rotate("+((te%60)*6).toFixed(2)+" 200 200)");
+  document.getElementById("minHand").setAttribute("transform","rotate("+(((te/60)%60)*6).toFixed(2)+" 200 200)");
+  document.getElementById("hourHand").setAttribute("transform","rotate("+(((te/3600)%12)*30).toFixed(2)+" 200 200)");
+  var boundary=(now.getMonth()===3&&now.getDate()===1);
+  document.getElementById("crMod").textContent=boundary?"ZERO DAY":addr.name;
+  document.getElementById("crAddr").textContent=boundary?"ZERO.ZERO · Clean Residual Day":addr.mw+" · day "+addr.day+" — Reset in "+Math.max(0,Math.ceil((EVENT-now)/86400000))+"d";
+  document.getElementById("crSub").textContent=fmtClock(te)+" thermal · λ "+lam.toFixed(1)+"°";
+  document.getElementById("rLambda").textContent="λ "+lam.toFixed(1)+"°";
+  document.getElementById("rTheta").textContent="Θ "+th.thetaAddr.toFixed(4);
+  document.getElementById("rThetaSub").textContent="Module "+(addr.module+1)+" of 13 — "+addr.name+" · "+(addr.moduleFrac*100).toFixed(0)+"% through";
+  document.getElementById("rRate").textContent="× "+lr.rInst.toFixed(4);
+  var pct=(lr.rInst-1)*100;
+  document.getElementById("rRateSub").textContent=(Math.abs(pct)<0.05?"at the year’s average rate":"≈"+Math.abs(pct).toFixed(1)+"% "+(pct<0?"slow":"fast")+" vs the year’s average")+" · 1 thermal min = "+(60/lr.rInst).toFixed(1)+" civil s";
+  var tc=tempC(now);
+  document.getElementById("rTeq").textContent=tc.toFixed(1)+" °C · "+(tc+273.15).toFixed(1)+" K";
+  requestAnimationFrame(watchTick);
+}
+/* ============ The Reset instant & the minute map ============ */
+var EVENT=new Date(Date.UTC(2026,11,21,20,50,0));
+var EVENT_END=new Date(EVENT.getTime()+60000);
+var CITIES=[
+ {name:"Honolulu",country:"Hawaii, USA",tz:"Pacific/Honolulu",lat:21.31,lon:-157.86,region:"americas"},
+ {name:"Anchorage",country:"Alaska, USA",tz:"America/Anchorage",lat:61.22,lon:-149.9,region:"americas"},
+ {name:"Los Angeles",country:"California, USA",tz:"America/Los_Angeles",lat:34.05,lon:-118.24,region:"americas"},
+ {name:"Denver",country:"Colorado, USA",tz:"America/Denver",lat:39.74,lon:-104.99,region:"americas"},
+ {name:"Mexico City",country:"Mexico",tz:"America/Mexico_City",lat:19.43,lon:-99.13,region:"americas"},
+ {name:"Chicago",country:"Illinois, USA",tz:"America/Chicago",lat:41.88,lon:-87.63,region:"americas"},
+ {name:"Schoolcraft",country:"Michigan, USA — home pin",tz:"America/Detroit",lat:42.11,lon:-85.64,region:"americas",home:true},
+ {name:"New York",country:"New York, USA",tz:"America/New_York",lat:40.71,lon:-74.01,region:"americas"},
+ {name:"Santiago",country:"Chile",tz:"America/Santiago",lat:-33.45,lon:-70.67,region:"americas"},
+ {name:"São Paulo",country:"Brazil",tz:"America/Sao_Paulo",lat:-23.55,lon:-46.63,region:"americas"},
+ {name:"Buenos Aires",country:"Argentina",tz:"America/Argentina/Buenos_Aires",lat:-34.6,lon:-58.38,region:"americas"},
+ {name:"Reykjavík",country:"Iceland",tz:"Atlantic/Reykjavik",lat:64.15,lon:-21.94,region:"europe-africa"},
+ {name:"London",country:"United Kingdom",tz:"Europe/London",lat:51.51,lon:-0.13,region:"europe-africa"},
+ {name:"Lagos",country:"Nigeria",tz:"Africa/Lagos",lat:6.52,lon:3.37,region:"europe-africa"},
+ {name:"Paris",country:"France",tz:"Europe/Paris",lat:48.86,lon:2.35,region:"europe-africa"},
+ {name:"Berlin",country:"Germany",tz:"Europe/Berlin",lat:52.52,lon:13.4,region:"europe-africa"},
+ {name:"Cairo",country:"Egypt",tz:"Africa/Cairo",lat:30.04,lon:31.24,region:"europe-africa"},
+ {name:"Johannesburg",country:"South Africa",tz:"Africa/Johannesburg",lat:-26.2,lon:28.05,region:"europe-africa"},
+ {name:"Nairobi",country:"Kenya",tz:"Africa/Nairobi",lat:-1.29,lon:36.82,region:"europe-africa"},
+ {name:"Moscow",country:"Russia",tz:"Europe/Moscow",lat:55.76,lon:37.62,region:"europe-africa"},
+ {name:"Dubai",country:"UAE",tz:"Asia/Dubai",lat:25.2,lon:55.27,region:"asia-pacific"},
+ {name:"Karachi",country:"Pakistan",tz:"Asia/Karachi",lat:24.86,lon:67.0,region:"asia-pacific"},
+ {name:"Mumbai",country:"India",tz:"Asia/Kolkata",lat:19.08,lon:72.88,region:"asia-pacific"},
+ {name:"Dhaka",country:"Bangladesh",tz:"Asia/Dhaka",lat:23.81,lon:90.41,region:"asia-pacific"},
+ {name:"Bangkok",country:"Thailand",tz:"Asia/Bangkok",lat:13.76,lon:100.5,region:"asia-pacific"},
+ {name:"Singapore",country:"Singapore",tz:"Asia/Singapore",lat:1.35,lon:103.82,region:"asia-pacific"},
+ {name:"Beijing",country:"China",tz:"Asia/Shanghai",lat:39.9,lon:116.4,region:"asia-pacific"},
+ {name:"Perth",country:"Australia",tz:"Australia/Perth",lat:-31.95,lon:115.86,region:"asia-pacific"},
+ {name:"Tokyo",country:"Japan",tz:"Asia/Tokyo",lat:35.68,lon:139.69,region:"asia-pacific"},
+ {name:"Sydney",country:"Australia",tz:"Australia/Sydney",lat:-33.87,lon:151.21,region:"asia-pacific"},
+ {name:"Auckland",country:"New Zealand",tz:"Pacific/Auckland",lat:-36.85,lon:174.76,region:"asia-pacific"}
+];
+function fmtParts(tz){
+  try{
+    var f2=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true});
+    var f3=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',month:'short',day:'numeric'});
+    var hf=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false});
+    return {time:f2.format(EVENT),date:f3.format(EVENT),hour:parseInt(hf.format(EVENT),10)%24};
+  }catch(e){return {time:'—',date:'',hour:12}}
+}
+function offsetLabel(tz){
+  try{var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'longOffset'}).formatToParts(EVENT);for(var i=0;i<p.length;i++)if(p[i].type==='timeZoneName')return p[i].value.replace('GMT','UTC')}catch(e){}
+  return '';
+}
+function tzAbbr(tz){
+  try{var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(EVENT);for(var i=0;i<p.length;i++)if(p[i].type==='timeZoneName')return p[i].value}catch(e){}
+  return '';
+}
+function lagLabel(lon){
+  var mins=Math.round(lon*4),sign=mins<0?"−":"+",a=Math.abs(mins),h=Math.floor(a/60),m=a%60;
+  return sign+h+"h "+pad2(m)+"m vs Greenwich · "+Math.abs(lon).toFixed(1)+"° "+(lon<0?"W":lon>0?"E":"");
+}
+function sunInfo(hour){
+  if(hour>=5&&hour<7)return{label:'Dawn',badge:'day',note:'Dawn — face east, toward the rising sun.'};
+  if(hour>=7&&hour<11)return{label:'Morning',badge:'day',note:'Morning — face the sun climbing in the east.'};
+  if(hour>=11&&hour<14)return{label:'Midday',badge:'day',note:'Midday — sun near its highest.'};
+  if(hour>=14&&hour<17)return{label:'Afternoon',badge:'day',note:'Afternoon — face the low sun in the southwest.'};
+  if(hour>=17&&hour<19)return{label:'Golden hour',badge:'day',note:'Evening — face the low sun in the west.'};
+  if(hour>=19&&hour<21)return{label:'Dusk',badge:'night',note:'Dusk — face west, where the sun just set.'};
+  return{label:'Night',badge:'night',note:'Night — face where the sun is, below the horizon. Same reset, dark side.'};
+}
+var selected=CITIES.find(function(c){return c.home})||CITIES[6];
+function selectCity(c,scroll){
+  selected=c;
+  var p=fmtParts(c.tz),s=sunInfo(p.hour),abbr=tzAbbr(c.tz);
+  var endFmt=new Intl.DateTimeFormat('en-US',{timeZone:c.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(EVENT_END);
+  document.getElementById('d-name').textContent=c.name+(c.home?' ★':'');
+  document.getElementById('d-country').textContent=c.country+(c.home?' · 85.6° W':' · '+Math.abs(c.lon).toFixed(1)+'° '+(c.lon<0?'W':'E'));
+  var tp=p.time.split(' ');
+  document.getElementById('d-time').innerHTML=tp[0]+' <span>'+(tp[1]||'')+' '+abbr+'</span>';
+  document.getElementById('d-date').textContent=new Intl.DateTimeFormat('en-US',{timeZone:c.tz,weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(EVENT);
+  document.getElementById('d-window').textContent=p.time+' – '+endFmt+' '+abbr;
+  document.getElementById('d-sun').textContent=s.note;
+  document.getElementById('d-offset').textContent=offsetLabel(c.tz);
+  document.getElementById('d-lag').textContent=lagLabel(c.lon);
+  document.getElementById('d-daynight').textContent=s.label+(s.badge==='day'?' — daytime':' — night');
+  document.querySelectorAll('.city').forEach(function(el){el.classList.toggle('selected',el.dataset.name===c.name)});
+  if(scroll)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderGrid(filter,q){
+  var grid=document.getElementById('grid');grid.innerHTML='';
+  CITIES.filter(function(c){return (filter==='all'||c.region===filter)&&(!q||(c.name+' '+c.country).toLowerCase().includes(q.toLowerCase()))}).forEach(function(c){
+    var p=fmtParts(c.tz),s=sunInfo(p.hour);
+    var btn=document.createElement('button');btn.className='city'+(selected&&selected.name===c.name?' selected':'');btn.dataset.name=c.name;
+    btn.innerHTML='<div class="city-top"><div><h3>'+c.name+(c.home?' ★':'')+'</h3><div class="ctry">'+c.country+'</div></div><span class="badge '+s.badge+'">'+(s.badge==='day'?'☀ ':'☾ ')+s.label.toUpperCase()+'</span></div>'
+      +'<div class="time">'+p.time+'</div><div class="date">'+p.date+' • '+tzAbbr(c.tz)+'</div>'
+      +'<div class="meta"><span>'+offsetLabel(c.tz)+'</span><span>lag '+lagLabel(c.lon).split(' · ')[0]+'</span></div>';
+    btn.addEventListener('click',function(){selectCity(c,true);if(window._map)window._map.flyTo([c.lat,c.lon],4,{duration:.8})});
+    grid.appendChild(btn);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted);grid-column:1/-1">No city matches — try another spelling, or tap the map for a solar estimate anywhere on Earth.</p>';
+}
+(function(){
+  try{
+    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',p=fmtParts(tz);
+    document.getElementById('yourPlace').textContent=tz.replace(/_/g,' ');
+    document.getElementById('yourTime').textContent=p.time;
+    document.getElementById('yourZone').textContent=tzAbbr(tz)+' • '+p.date;
+    document.getElementById('yourDesc').textContent='On your clock the Reset is '+p.time+' on '+p.date+'. One alarm for that minute — that is all the organizing it needs.';
+  }catch(e){}
+})();
+function tick(){
+  var diff=EVENT-new Date();if(diff<0)diff=0;
+  document.getElementById('cd-d').textContent=Math.floor(diff/86400000);
+  document.getElementById('cd-h').textContent=pad2(Math.floor(diff%86400000/3600000));
+  document.getElementById('cd-m').textContent=pad2(Math.floor(diff%3600000/60000));
+  document.getElementById('cd-s').textContent=pad2(Math.floor(diff%60000/1000));
+}
+tick();setInterval(tick,1000);
+requestAnimationFrame(watchTick);
+var curFilter='all';
+document.querySelectorAll('.filter').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.filter').forEach(function(x){x.classList.remove('active')});b.classList.add('active');curFilter=b.dataset.f;renderGrid(curFilter,document.getElementById('search').value)})});
+document.getElementById('search').addEventListener('input',function(e){renderGrid(curFilter,e.target.value)});
+renderGrid('all','');selectCity(selected,false);
+try{
+  if(window.L){
+    var map=L.map('map',{worldCopyJump:true,scrollWheelZoom:false}).setView([22,8],2);window._map=map;
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:10,minZoom:2}).addTo(map);
+    map.on('focus',function(){map.scrollWheelZoom.enable()});map.on('blur',function(){map.scrollWheelZoom.disable()});
+    CITIES.forEach(function(c){
+      var p=fmtParts(c.tz);
+      var icon=L.divIcon({className:'',html:'<div style="width:15px;height:15px;border-radius:50%;background:#d9a441;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)"></div>',iconSize:[15,15],iconAnchor:[7,7]});
+      var mk=L.marker([c.lat,c.lon],{icon:icon}).addTo(map);
+      mk.bindPopup('<b>'+c.name+'</b><br>'+c.country+'<br><strong style="font-size:16px">Reset: '+p.time+' '+tzAbbr(c.tz)+'</strong><br>'+p.date+'<br><span style="color:#666">Solar lag '+lagLabel(c.lon)+'</span>');
+      mk.on('click',function(){selectCity(c,false)});
+    });
+    var tapMarker=null;
+    map.on('click',function(e){
+      var lat=e.latlng.lat,lon=e.latlng.lng;
+      var solarMinutes=20*60+50+lon*4,solarNorm=((solarMinutes%1440)+1440)%1440;
+      var sh=Math.floor(solarNorm/60),sm=Math.floor(solarNorm%60),ampm=sh>=12?'PM':'AM',sh12=sh%12===0?12:sh%12;
+      var solarStr=sh12+':'+pad2(sm)+' '+ampm;
+      var dayShift=solarMinutes>=1440?' — already Dec 22 solar date':(solarMinutes<0?' — still Dec 20 solar date':' — Dec 21 solar date');
+      if(tapMarker)map.removeLayer(tapMarker);
+      tapMarker=L.marker(e.latlng).addTo(map);
+      tapMarker.bindPopup('<b>Solar reset minute here</b><br>Lat '+lat.toFixed(1)+'°, Lon '+lon.toFixed(1)+'°<br><strong style="font-size:16px">'+solarStr+' solar time</strong><br><span style="color:#666">Lag estimate from longitude only (4 min/°). Use the nearest gold pin for an exact clock time.</span>').openPopup();
+      document.getElementById('tapReadout').innerHTML='Last tap: <b>'+lat.toFixed(1)+'°, '+lon.toFixed(1)+'°</b> → '+solarStr+' solar'+dayShift;
+    });
+  }else{document.getElementById('map').innerHTML='<div style="padding:20px;color:#e8ebef">Map tiles need a connection — the city list below still gives every exact reset minute.</div>'}
+}catch(err){document.getElementById('map').innerHTML='<div style="padding:20px;color:#e8ebef">Map unavailable offline — use the city list below for every exact reset minute.</div>'}
+</script>
+</body>
+</html>
