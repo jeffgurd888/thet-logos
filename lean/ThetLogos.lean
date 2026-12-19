@@ -525,3 +525,5 @@ import ThetLogos.GeomCartanFiniteSeatPin
 import ThetLogos.RadialArrangementSeatPin
 
 import ThetLogos.RadialBalanceSeatPin
+
+import ThetLogos.AcmeCartanObjectSeatPin
