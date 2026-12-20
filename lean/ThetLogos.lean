@@ -543,3 +543,5 @@ import ThetLogos.AethericPairingSeatPin
 import ThetLogos.TernaryTetSeatPin
 
 import ThetLogos.QuantumCartesianVortexSeatPin
+
+import ThetLogos.TorsionResponseSeatPin
