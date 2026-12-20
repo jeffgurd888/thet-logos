@@ -545,3 +545,5 @@ import ThetLogos.TernaryTetSeatPin
 import ThetLogos.QuantumCartesianVortexSeatPin
 
 import ThetLogos.TorsionResponseSeatPin
+
+import ThetLogos.CurvatureResponseSeatPin
