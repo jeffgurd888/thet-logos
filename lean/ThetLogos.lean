@@ -541,3 +541,5 @@ import ThetLogos.WhaleLaneSumDefPin
 import ThetLogos.AethericPairingSeatPin
 
 import ThetLogos.TernaryTetSeatPin
+
+import ThetLogos.QuantumCartesianVortexSeatPin

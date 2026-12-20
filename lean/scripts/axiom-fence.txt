@@ -11082,3 +11082,19 @@ ThetLogos.ternaryTet_pairEmb
 ThetLogos.ternaryTet_one_one
 ThetLogos.ternaryTet_one_one_not_mem_pairSpan
 ThetLogos.ternaryTetSeat_verdict
+
+import ThetLogos.QuantumCartesianVortexSeatPin
+ThetLogos.qcvSum_eq_sum
+ThetLogos.qcvTorsion_eq
+ThetLogos.qcvTension_eq
+ThetLogos.qcvTension_factor
+ThetLogos.qcvTension_thermal_genuine
+ThetLogos.qcvTension_torsion_genuine
+ThetLogos.qcvVortex_iff
+ThetLogos.qcvCirculation_uniformTube
+ThetLogos.uniformTube_isVortex
+ThetLogos.woundAggregate_eq
+ThetLogos.woundAggregate_factor
+ThetLogos.woundAggregate_winding_dependent
+ThetLogos.woundAggregate_eq_zero_iff
+ThetLogos.quantumCartesianVortex_verdict
