@@ -1,0 +1,52 @@
+{
+  "ThetLogos.fluxTubeReversedPath": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeWeld_reversal_endpoints": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeWeld_endpoint_agreement": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeWeld_total_agreement": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeWeld_reversal_total": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeWeld_grading_transport": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.fluxTubeDerivedStringWeld_verdict": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

@@ -565,3 +565,5 @@ import ThetLogos.FluxTubeThermalCloudPin
 import ThetLogos.FluxTubeGroundTotalPin
 
 import ThetLogos.FluxTubeRealizationPin
+
+import ThetLogos.FluxTubeDerivedStringWeldPin

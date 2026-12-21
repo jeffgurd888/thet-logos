@@ -11262,3 +11262,11 @@ ThetLogos.fluxTubeGroundTotal_verdict
 import ThetLogos.FluxTubeRealizationPin
 ThetLogos.pathEdges
 ThetLogos.FluxTubeRealization
+import ThetLogos.FluxTubeDerivedStringWeldPin
+ThetLogos.fluxTubeReversedPath
+ThetLogos.fluxTubeWeld_reversal_endpoints
+ThetLogos.fluxTubeWeld_endpoint_agreement
+ThetLogos.fluxTubeWeld_total_agreement
+ThetLogos.fluxTubeWeld_reversal_total
+ThetLogos.fluxTubeWeld_grading_transport
+ThetLogos.fluxTubeDerivedStringWeld_verdict
