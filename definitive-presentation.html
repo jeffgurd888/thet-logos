@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Proof, in Public — The Definitive Presentation | Unity Theory / VQCT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eceff3; --bg-elev:#ffffff; --bg-soft:#e2e7ee;
+    --ink:#131a2a; --muted:#5b657a; --line:#ccd3df;
+    --gold:#8a5f0c; --gold-bright:#c98f1a;
+    --night:#0b1122; --night-2:#141d38; --night-ink:#f3ecd9; --night-muted:#aeb6cc;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#090d18; --bg-elev:#11182c; --bg-soft:#0e1424;
+      --ink:#eceef4; --muted:#9aa3b8; --line:#263150;
+      --gold:#e9b44c; --gold-bright:#e9b44c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, -apple-system, Segoe UI, sans-serif; font-size:17px; line-height:1.6; padding-bottom:max(env(safe-area-inset-bottom, 0px), 0px)}
+  a{color:var(--gold); text-underline-offset:3px}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 20px}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+  .serif{font-family:"Spectral", Georgia, serif}
+  .hero{padding:44px 0 0}
+  .topline{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--line); padding:10px 0; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+  .topline .gold{color:var(--gold)}
+  h1{font-family:"Spectral", Georgia, serif; font-weight:800; font-size:clamp(44px, 9.5vw, 96px); line-height:.95; letter-spacing:-.02em; margin:28px 0 6px}
+  h1 em{font-style:italic; font-weight:400; color:var(--gold)}
+  .lede{font-family:"Spectral", Georgia, serif; font-size:clamp(20px, 3.2vw, 28px); line-height:1.4; max-width:26em; margin:14px 0 0}
+  .band{margin-top:34px; background:var(--night); color:var(--night-ink); border-radius:var(--radius); padding:28px 26px 24px}
+  .band h2{color:var(--night-ink); margin-top:0}
+  .band .muted{color:var(--night-muted)}
+  .band a{color:var(--gold-bright)}
+  section{padding:30px 0 4px}
+  h2{font-family:"Spectral", Georgia, serif; font-weight:800; font-size:clamp(28px, 4.6vw, 40px); line-height:1.1; margin:0 0 12px}
+  h3{font-family:"Spectral", Georgia, serif; font-weight:600; font-size:22px; margin:22px 0 6px}
+  .card{background:var(--bg-elev); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0}
+  .grid{display:grid; gap:16px; grid-template-columns:1fr}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+  .big{font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:clamp(26px, 5vw, 40px); font-weight:600; line-height:1.15}
+  .small{font-size:14px; color:var(--muted)}
+  ul{padding-left:1.2em} li{margin:6px 0}
+  .kill{border-left:4px solid var(--gold); padding-left:14px}
+  footer{margin-top:40px; border-top:1px solid var(--line); padding:18px 0 34px; font-size:14px; color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="topline">
+      <span>Nexus Research · Independent</span>
+      <span class="gold">Unity Theory — presented as VQCT</span>
+      <span>December 21, 2026</span>
+    </div>
+    <h1>Proof, <em>in public.</em></h1>
+    <p class="lede">One researcher, no university lab, no grants — building a candidate theory of
+    everything <strong>brick by brick in Lean 4</strong>, a proof-checking language, where every
+    claim is either machine-verified or labeled, in plain sight, as not yet proved.</p>
+  </header>
+
+  <section>
+    <h2>What was actually built</h2>
+    <p>Three frameworks, one program. <strong>ACMD</strong> (Active Cartesian Modular Dynamics)
+    is the dynamics: how a discrete, modular world moves. <strong>ACME</strong> (Active Cartan
+    Modular Entropy) is the entropy bookkeeping — how disorder is counted honestly.
+    <strong>TST</strong> (Thermal String Theory) is the string picture: matter and energy as
+    thermal strings on a finite chain, with heat doing real work in the mathematics.</p>
+    <p>As of ledger 466 (December 21, 2026), the <strong>finite core</strong> of that program is
+    closed: the Einstein–Cartan line, the flux-tube core, the Heisenberg duality pair, the
+    wound-wave field, and the thermal residual carry-over — every brick built, fenced against
+    hidden assumptions, and integrated into one public repository.</p>
+    <div class="card">
+      <div class="big">23,401 strict theorems · 1,095 modules</div>
+      <p class="small">Living count 22,810. Combined total <strong>514,590 = 23,401 proved here
+      + 491,189 cited external results</strong> — the composition is always shown, never blended.
+      Census frozen at ledger 466 for this presentation.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <h2>What “proved in Lean” means — and what it does not</h2>
+      <p>Lean is a proof assistant: software that checks every step of a mathematical argument
+      and accepts nothing on authority. When we say a brick is <strong>proved</strong>, we mean a
+      machine has verified the finite mathematics, line by line, and you can run the same check
+      yourself.</p>
+      <p>Here is the part we will not blur. <strong>The finite core is proved. The physical
+      theory is NOT claimed.</strong> We have proved a finite mathematical skeleton — chains,
+      seats, waves, dualities — does exactly what its definitions say. We have <em>not</em> proved
+      that nature is built this way. The bridge from the finite skeleton to the continuous
+      physical world is named, on the record, as <strong>FRONTIER</strong> — open work, not a
+      result. The words “TST flux tube” may be used only as a <em>candidate</em>, only where a
+      realization exists. <span class="mono">NO CLAIM. Dials 1/4, moved 0.</span></p>
+      <p class="muted">That distinction is not modesty. It is the product. A theory that labels
+      its own unproven parts as loudly as its proven ones can be checked — and checking is the
+      whole invitation.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The kills, at the same volume as the wins</h2>
+    <p>A kill is a pre-registered way for the work to fail, fired in public when it fires.
+    Ours are not buried:</p>
+    <div class="grid">
+      <div class="card kill">
+        <h3>K-EC-EMERGE — FIRED</h3>
+        <p>We tested whether the flux of an earlier brick could be recovered from the
+        Einstein–Cartan defect alone. It cannot. No encoding recovers it, and torsion is not
+        recovered either. The EC line is complete <em>because</em> its limit is proved, not
+        despite it.</p>
+      </div>
+      <div class="card kill">
+        <h3>K-TST-STRING — STILL ARMED</h3>
+        <p>The strongest identification — that the finite tube <em>is</em> a physical thermal
+        string — has not been discharged and is not claimed. It stays armed against every
+        future brick.</p>
+      </div>
+      <div class="card kill">
+        <h3>The π-ladder audit — KILLED AT CHANCE</h3>
+        <p>A numerical pattern (energies at powers of π electron-volts) was tested against 50
+        pre-registered spectral landmarks. One hit, exactly what chance delivers a third of the
+        time. Verdict published at full volume: the physical reading is dead; the arithmetic
+        brick stands, labeled as arithmetic.</p>
+      </div>
+      <div class="card kill">
+        <h3>The ruler discrepancy — NAMED, NOT SMOOTHED</h3>
+        <p>Two counting methods for the census disagree by 31. Both counters move in lockstep
+        with every brick; no declaration is missing. The chain census governs, the gap is
+        disclosed in the public commit messages, and the reconciliation is open work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check it yourself</h2>
+    <p>Nothing here asks for trust. The repository is public, the build is reproducible, and
+    every fence report ships with the code.</p>
+    <ul>
+      <li><strong>Repository:</strong> <a href="https://github.com/jeffgurd888/thet-logos">github.com/jeffgurd888/thet-logos</a></li>
+      <li><strong>Definitive presentation (Zenodo, 2026-12-21):</strong> <a href="https://doi.org/10.5281/zenodo.25505617">doi.org/10.5281/zenodo.25505617</a> — the full record, frozen at ledger 466.</li>
+      <li><strong>Paper (v4):</strong> <a href="https://doi.org/10.5281/zenodo.23648050">doi.org/10.5281/zenodo.23648050</a></li>
+      <li><strong>Reproduce it:</strong> clone the repo, then <span class="mono">cd lean &amp;&amp; lake update &amp;&amp; lake exe cache get &amp;&amp; lake build</span> — full route in the repo’s <span class="mono">docs/REPRODUCIBILITY.md</span>.</li>
+      <li><strong>Read a proof:</strong> open any module under <span class="mono">lean/ThetLogos/</span> and its fence report beside it — the axioms it rests on are listed, and they are only the standard three.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Unity Theory · presented as VQCT (Void–Quantum–Cosmos Theory) · Nexus Research (independent).
+    Author: Jeffrey Michael Gurd. Census: 23,401 strict / 1,095 modules, combined 514,590
+    = 23,401 + 491,189 cited external. NO CLAIM. Dials 1/4.</p>
+    <p>Definitive presentation: <em>Unity Theory — Void–Quantum–Cosmos Theory (VQCT) —
+    The Definitive Scientific Presentation of the Nexus Research Program</em> (v1, 2026-12-21,
+    CC-BY 4.0). DOI: <a href="https://doi.org/10.5281/zenodo.25505617">10.5281/zenodo.25505617</a> ·
+    Record: <a href="https://zenodo.org/records/25505617">zenodo.org/records/25505617</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
