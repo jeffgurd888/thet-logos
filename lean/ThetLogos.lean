@@ -575,3 +575,5 @@ import ThetLogos.WoundWavePropagationPin
 import ThetLogos.ThermalResidualCarryOverPin
 
 import ThetLogos.PiLadderPin
+
+import ThetLogos.GaugeChainSeatPin

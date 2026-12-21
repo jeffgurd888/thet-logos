@@ -1,0 +1,74 @@
+{
+  "ThetLogos.GaugeChainSeatPin.gaugeAct": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.IsGaugeInvariant": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_apply": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_one_apply": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_comp": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_inv_cancel": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_const": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig_eq_one_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig_ne_of": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeChainSeatPin.gaugeChainSeat": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

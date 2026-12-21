@@ -1,0 +1,12 @@
+import ThetLogos.GaugeChainSeatPin
+ThetLogos.GaugeChainSeatPin.gaugeAct
+ThetLogos.GaugeChainSeatPin.IsGaugeInvariant
+ThetLogos.GaugeChainSeatPin.gaugeAct_apply
+ThetLogos.GaugeChainSeatPin.gaugeAct_one_apply
+ThetLogos.GaugeChainSeatPin.gaugeAct_comp
+ThetLogos.GaugeChainSeatPin.gaugeAct_inv_cancel
+ThetLogos.GaugeChainSeatPin.gaugeAct_const
+ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig
+ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig_eq_one_iff
+ThetLogos.GaugeChainSeatPin.gaugeAct_oneConfig_ne_of
+ThetLogos.GaugeChainSeatPin.gaugeChainSeat
