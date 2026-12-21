@@ -11253,3 +11253,9 @@ ThetLogos.ftc_var_ratio_eq
 ThetLogos.tubeVarActive_eq
 ThetLogos.tubeCloud_beta_zero
 ThetLogos.fluxTubeThermalCloud
+import ThetLogos.FluxTubeGroundTotalPin
+ThetLogos.pastAnchorTotal
+ThetLogos.sum_eq_sum_le_add_pastAnchorTotal
+ThetLogos.pastAnchorTotal_acmdStep_sub
+ThetLogos.pastAnchorTotal_acmdStep_of_cross_sums_eq_zero
+ThetLogos.fluxTubeGroundTotal_verdict
