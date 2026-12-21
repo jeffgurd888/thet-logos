@@ -11259,3 +11259,6 @@ ThetLogos.sum_eq_sum_le_add_pastAnchorTotal
 ThetLogos.pastAnchorTotal_acmdStep_sub
 ThetLogos.pastAnchorTotal_acmdStep_of_cross_sums_eq_zero
 ThetLogos.fluxTubeGroundTotal_verdict
+import ThetLogos.FluxTubeRealizationPin
+ThetLogos.pathEdges
+ThetLogos.FluxTubeRealization
