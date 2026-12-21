@@ -11174,3 +11174,14 @@ ThetLogos.weld_exam_pointA
 ThetLogos.weld_exam_pointB
 ThetLogos.weld_exam_gradingOp_pauli3
 ThetLogos.weld_exam_gradingOp_sq
+
+import ThetLogos.HeisenbergDualPairPin
+ThetLogos.HeisenbergDualPair.HeisenbergDualPair
+ThetLogos.HeisenbergDualPair.densityOf
+ThetLogos.HeisenbergDualPair.gradingOf
+ThetLogos.HeisenbergDualPair.flowOf
+ThetLogos.HeisenbergDualPair.dualPairing
+ThetLogos.HeisenbergDualPair.dualPairing_apply
+ThetLogos.HeisenbergDualPair.ofDerivedState
+ThetLogos.HeisenbergDualPair.densityOf_ofDerivedState
+ThetLogos.HeisenbergDualPair.gradingOf_ofDerivedState
