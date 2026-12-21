@@ -11350,3 +11350,12 @@ ThetLogos.waveShiftPow_add_two
 ThetLogos.waveTransTube
 ThetLogos.waveStep_one_transTube
 ThetLogos.woundWavePropagation_verdict
+import ThetLogos.ThermalResidualCarryOverPin
+ThetLogos.carryOver
+ThetLogos.activeCount_frozen
+ThetLogos.mean_eq_lock_add_carryOver
+ThetLogos.carryOver_beta_zero
+ThetLogos.carryOver_strictAnti
+ThetLogos.carryOver_bounds
+ThetLogos.carryOver_tendsto_zero
+ThetLogos.thermalResidualCarryOver

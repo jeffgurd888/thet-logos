@@ -571,3 +571,5 @@ import ThetLogos.FluxTubeDerivedStringWeldPin
 import ThetLogos.WoundWaveSeatPin
 
 import ThetLogos.WoundWavePropagationPin
+
+import ThetLogos.ThermalResidualCarryOverPin
