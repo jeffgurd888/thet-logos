@@ -557,3 +557,5 @@ import ThetLogos.Tst01aRepricedWeldPin
 import ThetLogos.HeisenbergDualPairPin
 
 import ThetLogos.HeisenbergDualityExamPin
+
+import ThetLogos.FluxTubeLinearSeatPin
