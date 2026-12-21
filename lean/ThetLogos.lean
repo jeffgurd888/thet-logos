@@ -551,3 +551,5 @@ import ThetLogos.CurvatureResponseSeatPin
 import ThetLogos.EmergenceWeldSeatPin
 
 import ThetLogos.TstDerivedChargeStatePin
+
+import ThetLogos.Tst01aRepricedWeldPin
