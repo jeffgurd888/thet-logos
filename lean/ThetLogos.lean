@@ -567,3 +567,5 @@ import ThetLogos.FluxTubeGroundTotalPin
 import ThetLogos.FluxTubeRealizationPin
 
 import ThetLogos.FluxTubeDerivedStringWeldPin
+
+import ThetLogos.WoundWaveSeatPin
