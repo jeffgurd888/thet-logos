@@ -95,6 +95,22 @@ as rhyme only, never as evidence.
   strictly positive at every seat, so the winding can never be
   cancelled out of the aggregate by a register choice.
 
+**HEADER AMENDMENT (ledger 455, 2026-12-20) — THE FORK ABOVE IS
+NOW RULED.** The paragraph above is preserved as written at
+integration (ledger 451), when the fork was unsettled. Zero has
+since ruled, 2026-12-20 03:25 EST, verbatim: *"when I say wound I
+meant a 5th wound wave field."* The 5th wound is reading (a): a
+**fifth field — a wound-wave field** — distinct from the static
+integer `wind` register on this tube. Reading (b), a field *of
+the fifth winding*, is **CLOSED**. This seat's `woundAggregate`
+is **NOT that field**: it is the derived aggregate of this tube's
+registers and winding, and nothing in this file exhibits the
+fifth field itself; exhibiting it, with wave behavior, is the
+next QCV seat's (QCV-2's) priced work. This amendment touches
+comments only — no theorem, proof, or name in this file changed
+(the ledger-439 precedent: a correction at the same volume as a
+landing, comments only, census unmoved by the amendment itself).
+
 ## What this brick proves
 
 * **Theorem 1 — Tension through torsion, exactly**
