@@ -559,3 +559,5 @@ import ThetLogos.HeisenbergDualPairPin
 import ThetLogos.HeisenbergDualityExamPin
 
 import ThetLogos.FluxTubeLinearSeatPin
+
+import ThetLogos.FluxTubeThermalCloudPin
