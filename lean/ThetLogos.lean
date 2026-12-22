@@ -583,3 +583,5 @@ import ThetLogos.GaugeWilsonFacePin
 import ThetLogos.GaugeElectricFacePin
 
 import ThetLogos.GaugeDualPairPin
+
+import ThetLogos.GaugeDualityExamPin
