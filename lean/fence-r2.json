@@ -1,0 +1,111 @@
+{
+  "ThetLogos.RopeKnotLocusPin.InInterval": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.IsKnotLocus": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.signature": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.signatureList": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.isKnotLocus_of": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_bounds": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_conc": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_flank_left": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_flank_right": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_maximal": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_unique": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_disjoint": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.knotLocus_link_outBand": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.signature_length": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.signatureList_get": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.signature_eq_of_agree": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeKnotLocusPin.flank_not_mem": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

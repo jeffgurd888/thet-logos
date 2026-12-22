@@ -587,3 +587,5 @@ import ThetLogos.GaugeDualPairPin
 import ThetLogos.GaugeDualityExamPin
 
 import ThetLogos.RopeLifeCarrierPin
+
+import ThetLogos.RopeKnotLocusPin
