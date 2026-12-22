@@ -593,3 +593,5 @@ import ThetLogos.RopeKnotLocusPin
 import ThetLogos.FiniteReflectionPositivityPin
 
 import ThetLogos.RopeCopyGatePin
+
+import ThetLogos.RopeCopyVariationPin
