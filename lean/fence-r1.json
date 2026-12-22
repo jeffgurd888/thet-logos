@@ -1,0 +1,104 @@
+{
+  "ThetLogos.RopeLifeCarrierPin.DefectVal": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.neutralVal": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.LinkState": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.InBand": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.OutBand": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.InWindow": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.totalTwist": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.twistExt": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.torsionDiff": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.outBand_iff_not_inBand": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.inBand_mono": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.outBand_of_threshold": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.totalTwist_congr": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.torsionDiff_congr": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.torsionDiff_interior": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.defectVal_card": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.exists_non_neutral": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeLifeCarrierPin.totalTwist_abs_le_of_inWindow": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

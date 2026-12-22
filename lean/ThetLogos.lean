@@ -585,3 +585,5 @@ import ThetLogos.GaugeElectricFacePin
 import ThetLogos.GaugeDualPairPin
 
 import ThetLogos.GaugeDualityExamPin
+
+import ThetLogos.RopeLifeCarrierPin
