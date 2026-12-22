@@ -579,3 +579,5 @@ import ThetLogos.PiLadderPin
 import ThetLogos.GaugeChainSeatPin
 
 import ThetLogos.GaugeWilsonFacePin
+
+import ThetLogos.GaugeElectricFacePin
