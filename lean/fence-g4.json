@@ -1,0 +1,106 @@
+{
+  "ThetLogos.GaugeDualPairPin.GaugeDualPair": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.bridgeEnergy": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.gibbsWeight": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.partitionSum": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.bridgePairing": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.bridgeEnergy_gauge": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.gibbsWeight_pos": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.partitionSum_pos": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.partitionSum_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.gibbsWeight_normalized": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.bridgePairing_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.bridgePairing_insert": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.GaugeDualPairPin.gaugeDualPair": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
