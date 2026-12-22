@@ -1,0 +1,138 @@
+{
+  "ThetLogos.RopeCopyGatePin.Gate": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.Adjacent": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.decidableInInterval": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.write": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.StepWith": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.Step": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.write_of_not_mem": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.write_of_mem": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.stepWith_frame": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.stepWith_target": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.step_template": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.step_gate": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.target_disjoint_of_gate": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.step_protects": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.no_knot_link_is_target": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.step_target_disjoint_template": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.gate_local": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.knotLocus_local": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.step_local": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.inBand_of_gate": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.RopeCopyGatePin.defect_eq_of_gate": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  }
+}
