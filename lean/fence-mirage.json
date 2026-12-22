@@ -1,0 +1,326 @@
+{
+  "ThetLogos.FiniteReflectionPositivityPin.seamIdx": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamIdx_val": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamIdx_involutive": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamEquiv": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.mirrorIdx": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.mirrorIdx_val": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.mirrorIdx_involutive": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.mirrorEquiv": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamReflect": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamReflect_involutive": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamLeft": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamRight": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamReflHalf": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamLeft_seamReflect": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamReflHalf_eq": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.activeCount_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.tubeEnergy_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.gibbsProb_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.activeCount_split": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.tubeEnergy_split": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.weight_split": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.chainSplitEquiv": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.chainSplitEquiv_apply": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.chainSplitEquiv_symm_apply": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamLeft_append": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamRight_append": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.seamReflHalf_append": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.tubeEnergy_comp_mirror": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.mirrorCompEquiv": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.gibbs_sum_mirror": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.gibbs_sum_split": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.partSum_split": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.halfObs": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.halfObs_support": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.halfObs_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflForm": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflPairing": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflForm_eq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflPairing_eq_sq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflPairing_nonneg": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflForm_gram_nonneg": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflPairing_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.reflPairing_indicator_pos": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.FiniteReflectionPositivityPin.finiteReflectionPositivity": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
