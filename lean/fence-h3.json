@@ -1,0 +1,110 @@
+{
+  "ThetLogos.SilverHalideRegressionPin.thermalStep": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalStep_le": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalStep_developed": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalStep_sub": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.developed_thermalStep": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.developedSet_thermalStep_subset": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_zero": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_succ": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_le": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_developed_fixed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.developedSet_thermalSeq_subset": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_eq_sub": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_self_eq_zero": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalSeq_eq_zero_of_le": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.thermalStep_expose_self": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.expose_thermalStep_self": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideRegressionPin.expose_thermal_crossing": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

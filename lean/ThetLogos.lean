@@ -621,3 +621,5 @@ import ThetLogos.ContainerChainExamPin
 import ThetLogos.SilverHalideEmulsionSeatPin
 
 import ThetLogos.SilverHalideAccretionPin
+
+import ThetLogos.SilverHalideRegressionPin
