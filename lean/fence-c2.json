@@ -1,0 +1,92 @@
+{
+  "ThetLogos.IdentityBoundaryPin.extend": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.fiber_eq": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.eq_of_mem_fiber": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.fiber_eq_or_disjoint": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.mem_fiber_trace": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.fiber_cover": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.trace_eq_of_eq_on_bdry": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.trace_ne_of_ne_at_bdry": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.trace_update_interior": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.trace_update_bdry": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.exists_ne_of_mem_fiber": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.trace_extend": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.containedBy_extend": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.spike_fiber_characterization": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityBoundaryPin.spike_nondetermination": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

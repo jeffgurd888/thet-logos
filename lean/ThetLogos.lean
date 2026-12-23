@@ -607,3 +607,5 @@ import ThetLogos.TernaryJunctionDirectedFacePin
 import ThetLogos.CrossSeamPositivityExamPin
 
 import ThetLogos.IdentityContainerSeatPin
+
+import ThetLogos.IdentityBoundaryPin
