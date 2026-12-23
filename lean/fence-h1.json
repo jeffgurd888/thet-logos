@@ -1,0 +1,110 @@
+{
+  "ThetLogos.SilverHalideEmulsionSeatPin.EmulsionSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.Developed": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developedSet": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedBelow": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedAt": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedZero": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developed_iff": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.mem_developedSet": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developedSet_congr": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developedSet_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedBelow_self": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedBelow_other": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.not_developed_seedBelow": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedAt_self": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.seedAt_other": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developed_seedAt": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.not_developed_seedZero": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideEmulsionSeatPin.developedSet_seedZero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

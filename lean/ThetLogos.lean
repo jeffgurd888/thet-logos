@@ -617,3 +617,5 @@ import ThetLogos.ContainerDynamicsPin
 import ThetLogos.MaxwellianSeatPin
 
 import ThetLogos.ContainerChainExamPin
+
+import ThetLogos.SilverHalideEmulsionSeatPin
