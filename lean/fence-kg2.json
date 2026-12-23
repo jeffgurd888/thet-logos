@@ -1,0 +1,116 @@
+{
+  "ThetLogos.KnotGroundPersistencePin.ContactPersists": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.HasAnchor": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.Persists": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.anchor_pos_eq_ground": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.findsGround_of_hasAnchor": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.hasAnchor_of_findsGround": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.anchor_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.hasKnot_of_contactPersists": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.contactPersists_of_hasKnot": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.contact_persists_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.knot_of_persists": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.ground_of_persists": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.persists_of_knot_ground": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.persists_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.not_persists_of_knot_not_ground": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.not_persists_of_ground_not_knot": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.iter_add": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundPersistencePin.persists_iter": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

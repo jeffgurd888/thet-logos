@@ -631,3 +631,5 @@ import ThetLogos.SilverHalideCorrespondenceExamPin
 import ThetLogos.MaxwellianSaddleFacePin
 
 import ThetLogos.KnotGroundSeatPin
+
+import ThetLogos.KnotGroundPersistencePin
