@@ -601,3 +601,5 @@ import ThetLogos.CrossSeamInteractionSeatPin
 import ThetLogos.TernaryJunctionSeatPin
 
 import ThetLogos.CrossSeamCouplingPin
+
+import ThetLogos.TernaryJunctionDirectedFacePin
