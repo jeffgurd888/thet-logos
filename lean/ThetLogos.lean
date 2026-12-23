@@ -625,3 +625,5 @@ import ThetLogos.SilverHalideAccretionPin
 import ThetLogos.SilverHalideRegressionPin
 
 import ThetLogos.SilverHalideDevelopmentPin
+
+import ThetLogos.SilverHalideCorrespondenceExamPin

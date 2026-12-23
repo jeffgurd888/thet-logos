@@ -1,0 +1,172 @@
+{
+  "ThetLogos.SilverHalideCorrespondenceExamPin.examSeat": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.examCfg": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_nu": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_developedSet_eq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.examCfg_count": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_sub_count": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_sub_not_developed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_cross_count": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_cross_developed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.examCfg_count_mono": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_mem_developedSet": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_developedSet_append_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_thermal_le": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_thermal_developedSet_subset": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_witness_count": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_witness_decay": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_witness_decay_exact": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_developed_fixed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_developedSet_wash": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_wash_idempotent": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_weight_wash": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.exam_info_loss": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideCorrespondenceExamPin.correspondence_exam": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
