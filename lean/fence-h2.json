@@ -1,0 +1,115 @@
+{
+  "ThetLogos.SilverHalideAccretionPin.expose": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.exposeSeq": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.arrivals": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.expose_self": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.expose_other": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.le_expose": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.exposeSeq_nil": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.exposeSeq_cons": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.le_exposeSeq": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.exposeSeq_count": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developed_expose_of_developed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developedSet_expose_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developedSet_exposeSeq_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developed_expose_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developedSet_expose_eq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.developed_exposeSeq_of_developed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.exposeSeq_eq_of_arrivals_zero": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideAccretionPin.mem_developedSet_exposeSeq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
