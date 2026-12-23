@@ -611,3 +611,5 @@ import ThetLogos.IdentityContainerSeatPin
 import ThetLogos.IdentityBoundaryPin
 
 import ThetLogos.BoundaryInformationPin
+
+import ThetLogos.ContainerDynamicsPin

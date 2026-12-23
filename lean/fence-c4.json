@@ -1,0 +1,116 @@
+{
+  "ThetLogos.ContainerDynamicsPin.Dynamics": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.traj": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.idAt": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.changeInd": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.traj_zero": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.traj_succ": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.idAt_zero": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_succ": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.changeInd_eq_one_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.changeInd_eq_zero_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_le": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.contained_traj": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_congr": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerDynamicsPin.derivedReadout_eq_zero_of_idAt_const": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
