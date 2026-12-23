@@ -1,0 +1,96 @@
+{
+  "ThetLogos.IdentityContainerSeatPin.ContainerSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.BdryIdx": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.IdentityDatum": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.Config": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.trace": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.ContainedBy": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.fiber": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.trace_apply": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.containedBy_self_trace": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.containedBy_iff": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.containedBy_decidable": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.mem_fiber_iff": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spikeSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike\u03b3\u2081": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike\u03b3\u2082": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike\u03b3\u2083": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike\u03b3\u2081_ne_spike\u03b3\u2082": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike_same_trace": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike_fiber_pair": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.IdentityContainerSeatPin.spike_diff_trace": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  }
+}

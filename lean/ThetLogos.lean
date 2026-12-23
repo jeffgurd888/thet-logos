@@ -605,3 +605,5 @@ import ThetLogos.CrossSeamCouplingPin
 import ThetLogos.TernaryJunctionDirectedFacePin
 
 import ThetLogos.CrossSeamPositivityExamPin
+
+import ThetLogos.IdentityContainerSeatPin
