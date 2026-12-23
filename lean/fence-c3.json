@@ -1,0 +1,99 @@
+{
+  "ThetLogos.BoundaryInformationPin.diffSet": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.bitSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.bitFalse": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.bitTrue": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.identity_ext_iff": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.identity_ext": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.card_identityDatum": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.bitFalse_ne_bitTrue": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.bitDatum_eq": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.card_bitSeat": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.mem_diffSet": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.diffSet_eq_empty_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.diffSet_nonempty_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.exists_bdry_ne_of_trace_ne": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.BoundaryInformationPin.surjective_trace": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

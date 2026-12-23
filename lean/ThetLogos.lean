@@ -609,3 +609,5 @@ import ThetLogos.CrossSeamPositivityExamPin
 import ThetLogos.IdentityContainerSeatPin
 
 import ThetLogos.IdentityBoundaryPin
+
+import ThetLogos.BoundaryInformationPin
