@@ -595,3 +595,5 @@ import ThetLogos.FiniteReflectionPositivityPin
 import ThetLogos.RopeCopyGatePin
 
 import ThetLogos.RopeCopyVariationPin
+
+import ThetLogos.CrossSeamInteractionSeatPin

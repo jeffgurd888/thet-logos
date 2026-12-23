@@ -1,0 +1,177 @@
+{
+  "ThetLogos.CrossSeamInteractionSeatPin.seamProd": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamAll": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledForm": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledPairing": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamRight_seamReflect": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamProd_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamAll_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledForm_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledPairing_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_seamReflect_of": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_seamProd_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_seamAll_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.gibbsProb_coupledProd_seamReflect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_split_defect": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamProd_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamProd_left_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.seamProd_right_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_prod_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_prod_left_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.CrossSeamInteractionSeatPin.coupledEnergy_separates": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
