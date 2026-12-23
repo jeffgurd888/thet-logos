@@ -1,0 +1,254 @@
+{
+  "ThetLogos.ContainerChainExamPin.instDecidableEqSpikeA": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.instFintypeSpikeA": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.instFintypeBdrySpike": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.instFintypeDatumSpike": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.instFintypeDatumBit": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.b0": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.b1": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam\u03b3\u2081\u2080": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam\u03b3\u2080\u2081": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam\u03b3\u2081\u2081": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.examStep": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.examBase": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.examDyn": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.examStasis": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.bdry_cases": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.b0_ne_b1": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_fiber_eq": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_contained\u2081": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_contained\u2082": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_not_contained": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_nondetermination": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_boundary_single_diff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_boundary_determines": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_card": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_four_distinct": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_identities": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_id_decided": {
+    "axioms": [
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_first_bit": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.examStep_preserves": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_traj_eq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_contained_traj": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_idAt_succ_b0": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_idAt_even": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_idAt_odd": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_changeInd": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_readout": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_readout_mono": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_stasis_readout": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.ContainerChainExamPin.exam_verdict": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
