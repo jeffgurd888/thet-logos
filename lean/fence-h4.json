@@ -1,0 +1,102 @@
+{
+  "ThetLogos.SilverHalideDevelopmentPin.developedReadout": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developedWeight": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developedReadout_eq_one_iff": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developedReadout_eq_zero_iff": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.sum_developedReadout": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_developed": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_sub": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_le": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developed_wash_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developedSet_wash": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_idempotent": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.developedWeight_wash": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_eq_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.SilverHalideDevelopmentPin.wash_fiber_pair": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
