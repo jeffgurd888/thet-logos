@@ -1,0 +1,184 @@
+{
+  "ThetLogos.KnotGroundSeatPin.KnotGroundSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.ground": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.step": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.iter": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.HasKnot": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.FindsGround": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.examSeat": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.groundedKnotted": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.ungroundedKnotted": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.groundedPlain": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.ground_val": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_val": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_ground": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_eq_self_iff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_iter_val": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_iter_ground": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.pull_iter_eq_ground": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.step_apply": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.iter_zero": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.iter_succ": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.iter_apply": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.knot_iter": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.findsGround_iter": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.anchor_iter": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.iter_settles": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_groundedKnotted_knot": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_groundedKnotted_ground": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_ungroundedKnotted_knot": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_ungroundedKnotted_not_ground": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_groundedPlain_ground": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.KnotGroundSeatPin.exam_groundedPlain_not_knot": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
