@@ -1,0 +1,108 @@
+{
+  "ThetLogos.TernaryJunctionSeatPin.TernaryJunction": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.windValue": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.revTube": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.tubeWithWind": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.windValue_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.windValue_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.windValue_add": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.windValue_period": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.tubeWithWind_wind": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.tubeWithWind_self": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.revTube_wind": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.revTube_torsion": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.revTube_involutive": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.spikeA": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.spikeB": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSeatPin.spikeC": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
