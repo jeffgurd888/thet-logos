@@ -599,3 +599,5 @@ import ThetLogos.RopeCopyVariationPin
 import ThetLogos.CrossSeamInteractionSeatPin
 
 import ThetLogos.TernaryJunctionSeatPin
+
+import ThetLogos.CrossSeamCouplingPin
