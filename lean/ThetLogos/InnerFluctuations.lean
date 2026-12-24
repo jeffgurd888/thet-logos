@@ -709,14 +709,21 @@ theorem inner_fluctuation_majorana_subspace
   rw [h24, h8, Matrix.add_apply, Matrix.add_apply, smDirac_24_8M, hA0, hJ0,
     add_zero, add_zero]
 
-/-! ### Full E-block rigidity from the 46→10 classification (H13 — proved)
+/-! ### E-block of the SM ansatz (supporting lemmas)
 
-The theorem above covers only the single `(24,8)` entry. The full 8×8
-E-block rigidity — all 64 entries controlled by the one complex parameter
-`yR` — follows from the 46→10 classification
-(`cf_kernel_classification_46_10`): order-one + `[D, C_F] = 0` eliminates
-the 36 exotic directions, forcing `D = smDirac yNu yE yU yD yR`, whose
-E-block is exactly `majoranaBlock yR = yR • majoranaBlock 1`. -/
+The theorem above covers only the single `(24,8)` entry. The lemmas below
+compute the E-block of the `smDirac` ansatz itself: it is exactly
+`majoranaBlock yR = yR • majoranaBlock 1`.
+
+REPAIR (2026-12-24): the full E-block rigidity theorem
+`majorana_Eblock_rigidity` that formerly stood here was DELETED. Its proof
+routed through `cf_kernel_classification_46_10`, which rested on the axiom
+`exotic_decomposition` — proved FALSE AS STATED in-tree (the scratch
+derivation `verdict_false : False` compiles at ledger 508 from that axiom
+together with `exoticReNuLeR_mem`). The axiom and all its dependents were
+removed in the 2026-12-24 axiom repair. Full E-block rigidity for a
+general order-one `D` is OPEN again; it must be re-proved, if at all,
+from the corrected classification `cf_kernel_classification_46_22`. -/
 
 /-- Entry of `buildDirac` in the E region (i in [24,32), j in [8,16)). -/
 theorem buildDirac_E_entry (A B C E : Block8) (i j : I32)
@@ -755,31 +762,5 @@ theorem majoranaBlock_eq_smul_one (yR : ℂ) :
   · subst h
     by_cases h0 : i.val = 0 <;> simp [h0]
   · simp [h]
-
-/-- Full E-block rigidity (H13 — proved): for order-one `D` with `[D, C_F] = 0`,
-    the 8×8 E-block (rows 24–31, cols 8–15) lies in the scalar span of the
-    single-entry Majorana form `majoranaBlock 1` — all 64 entries are
-    controlled by the one complex parameter `yR`.
-
-    ⚠ UNSOUND AS STATED — flagged 2026-09-30 (H4 retarget 46→22). The
-    statement itself was not refuted, but the proof rests on the
-    false-as-stated `exotic_decomposition` axiom via the flagged
-    `cf_kernel_classification_46_10`. Per the relabeling rule the statement
-    stands unmodified; see whitepaper/gut-roadmap-2026-09-29.md, Step D.
-
-    Proof: the 46→10 classification (`cf_kernel_classification_46_10`)
-    eliminates the 36 exotic directions, forcing
-    `D = smDirac yNu yE yU yD yR`, whose E-block is `majoranaBlock yR`
-    (`smDirac_E_block`), which is `yR • majoranaBlock 1`
-    (`majoranaBlock_eq_smul_one`).
-
-    Tier: T3 logic conditional on the T4 `exotic_decomposition` axiom
-    (inherited from the classification — that axiom is unchanged).
-    Zero sorrys, zero new axioms. -/
-theorem majorana_Eblock_rigidity (D : Matrix I32 I32 ℂ)
-    (h_oo : OrderOneHolds D) (h_cf : cfCommutatorMap D = 0) :
-    IsMajoranaSubspace (eBlockOf D) (majoranaBlock 1) := by
-  obtain ⟨yNu, yE, yU, yD, yR, hD⟩ := cf_kernel_classification_46_10 D h_oo h_cf
-  exact ⟨yR, by rw [hD, smDirac_E_block, majoranaBlock_eq_smul_one]⟩
 
 end ThetLogos

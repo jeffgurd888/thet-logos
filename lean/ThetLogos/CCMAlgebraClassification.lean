@@ -187,15 +187,28 @@ the diagonal projector `cfMat` (ThetLogos.CFKernel) with support
 stage. It does not mention M_3(ℂ) "projections": with the grounded matrix,
 the C_F action is the support split, not a color-block projector.
 
-What remains open for `ccm_classification` (line 202): the opaque predicate
-`AdmitsClassifyingDirac A` carries the Dirac-side analysis (order-one over
-the correct generator family + [D,cfMat] = 0 + J-compat + grading + the
-algebra↔Dirac reconstruction). It cannot be discharged by casing on the
-scaffold list `A` — the opaque hypothesis yields no usable data, and
-`filters_do_not_classify` already proves the algebra-side filters are
-insufficient. The honest dependency: `ccm_classification` closes when the
-Dirac kernel classification `cf_kernel_classification` (ThetLogos.CFKernel,
-Q3.1/Q3.2) is discharged. Until then this remains a labeled T3 work item.
+REPAIR (2026-12-24): the theorem `ccm_classification` that formerly stood
+at the end of this file was DELETED. Its proof routed through
+`cf_kernel_classification_46_10`, which rested on the axiom
+`exotic_decomposition` — an axiom proved FALSE AS STATED in-tree: the
+scratch derivation `verdict_false : False` compiles at ledger 508 from
+`exotic_decomposition` together with `exoticReNuLeR_mem` (CFKernel22),
+so the axiom set was inconsistent. The axiom, its dependents
+(`cf_kernel_classification_46_10`, `cf_kernel_classification_full`,
+`ccm_classification`, `majorana_Eblock_rigidity`), and the auxiliary
+`exoticBasisAux` were all removed in the 2026-12-24 axiom repair.
+
+What remains open: the CCM classification target itself. The opaque
+predicate `AdmitsClassifyingDirac A` carries the Dirac-side analysis
+(order-one over the correct generator family + [D,cfMat] = 0 + J-compat +
+grading + the algebra↔Dirac reconstruction). It cannot be discharged by
+casing on the scaffold list `A` — the opaque hypothesis yields no usable
+data, and `filters_do_not_classify` already proves the algebra-side
+filters are insufficient. The corrected Dirac kernel classification is
+`cf_kernel_classification_46_22` (ThetLogos.CFKernel22); a future CCM
+classification must be re-proved from it. Until then this remains a
+labeled T3 work item. The premise axiom `AdmitsClassifyingDirac_unpack`
+below is retained and is catalogued in AXIOMS.md.
 -/
 
 /-- T4 axiom: unpacking `AdmitsClassifyingDirac`.
@@ -212,27 +225,5 @@ axiom AdmitsClassifyingDirac_unpack (A : List RepFactor)
       OrderOneHolds D ∧ cfCommutatorMap D = 0 ∧
       (IsSMPhysicalSector D → A = smFactors)
 
-/-- Q3 target: CCM-style classification WITH the Dirac side.
-    Status: PROVED conditional on T4 axioms (via `cf_kernel_classification_46_10`)
-    plus the `AdmitsClassifyingDirac_unpack` reconstruction axiom.
-    The algebra-side filters (§2) provably do not suffice alone.
-
-    ⚠ UNSOUND AS STATED — flagged 2026-09-30 (H4 retarget 46→22). False as
-    stated via its dependence on the flagged `cf_kernel_classification_46_10`.
-    Per the relabeling rule the statement stands unmodified; the corrected
-    classification is proved as new entries in `ThetLogos.CFKernelRetarget`.
-    See whitepaper/gut-roadmap-2026-09-29.md, Step D. -/
-theorem ccm_classification (A : List RepFactor)
-    (h_dim : totalRepDim A = 16)
-    (h_faith : IsFaithful A = true)
-    (h_c : HasComplexUnit A = true)
-    (h_dirac : AdmitsClassifyingDirac A) :
-    A = smFactors := by
-  -- Unpack the Dirac operator from the hypothesis.
-  obtain ⟨D, h_oo, h_cf, h_recon⟩ := AdmitsClassifyingDirac_unpack A h_dirac
-  -- The 46→10 classification forces D into the SM sector.
-  have h_SM : IsSMPhysicalSector D := cf_kernel_classification_46_10 D h_oo h_cf
-  -- The reconstruction gives A = smFactors.
-  exact h_recon h_SM
 
 end ThetLogos

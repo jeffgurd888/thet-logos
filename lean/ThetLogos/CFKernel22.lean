@@ -8,9 +8,12 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 Machine-checked capstone for the corrected classification.
 
 **Status.** The original 46 → 10 claim (`cf_kernel_classification_46_10`,
-`exotic_decomposition`, and downstream results) is flagged **UNSOUND AS STATED**
-and left unmodified. This file proves a *new*, corrected classification as a new
-theorem entry.
+`exotic_decomposition`, and downstream results) was flagged **UNSOUND AS
+STATED**; on 2026-12-24 the axiom was proved inconsistent in-tree (the
+scratch derivation `verdict_false : False` compiles at ledger 508 from
+`exotic_decomposition` together with this file's `exoticReNuLeR_mem`) and
+the axiom with all its dependents was DELETED in the axiom repair. This
+file proves the corrected classification as a new theorem entry.
 
 **What is proved.** Let `IsW22 D` be the repaired admissibility predicate
 (repaired `OrderOneHolds` + `cfCommutatorMap D = 0` + self-adjointness +
@@ -29,10 +32,11 @@ J-compatibility + grading oddness). Then:
 **Honesty ledger.** Step (D) is now unconditional: the dimension bound
 `Module.finrank ℝ W22 ≤ 22` is proved in `CFKernelRetarget.lean`
 (`finrank_W22_le_22`, via the injective pivot map into `Fin 11 → ℂ`),
-so no numerical census hypothesis is needed. The old 46 → 10 chain
-remains flagged unsound-as-stated and is not modified (relabeling rule).
+so no numerical census hypothesis is needed. The old 46 → 10 chain was
+removed in the 2026-12-24 axiom repair (see the Status paragraph above);
+this corrected classification is the surviving result.
 
-No `sorry`s. The old flagged chain is not modified.
+No `sorry`s.
 -/
 
 namespace ThetLogos

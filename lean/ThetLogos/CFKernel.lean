@@ -295,9 +295,15 @@ theorem cf_support_card :
     Option-A version was unsatisfiable; see `not_OrderOneHolds_optionA_smDirac`
     in OrderOneFull.lean.)
 
-    NOTE (2026-09-28): This classification is now PROVED as
-    `ThetLogos.CFKernelClassification.cf_kernel_classification_full`.
-    The theorem statement is retained here for documentation; see
-    CFKernelClassification.lean for the machine-checked proof. -/
+    NOTE (2026-09-28, superseded 2026-12-24): This classification was
+    formerly proved as
+    `ThetLogos.CFKernelClassification.cf_kernel_classification_full`,
+    resting on the axiom `exotic_decomposition`. That axiom was proved
+    FALSE AS STATED in-tree (a compiled `False` derivation at ledger 508)
+    and the axiom with all its dependents was DELETED in the 2026-12-24
+    axiom repair. The corrected classification is
+    `cf_kernel_classification_46_22` in ThetLogos.CFKernel22. The theorem
+    statement is retained here for documentation only; it is NOT proved
+    in this form. -/
 
 end ThetLogos

@@ -79,9 +79,11 @@ and records the Python conj form in `IsAdmBlock` for the blocks.
 * Generations are IMPOSED; CKM/PMNS are input-only. The census counts
   slots/directions and derives NO flavour quantity. Dial 1 unmoved.
 * Posted question Q3 (generations) stays OPEN under any outcome.
-* The old 46→10 classification (`cf_kernel_classification_46_10`) is
-  UNSOUND AS STATED and is NOT revived here; the standing corrected
-  cut is 46→22 (`CFKernel22`).
+* The old 46→10 classification (`cf_kernel_classification_46_10`) was
+  UNSOUND AS STATED and was DELETED in the 2026-12-24 axiom repair
+  (its axiom `exotic_decomposition` was proved inconsistent in-tree);
+  it is NOT revived here. The standing corrected cut is 46→22
+  (`CFKernel22`).
 * NO CLAIM. The target number 402 is a T4 note's content being pinned
   for proof or kill (K-C96-1 armed over the whole line). The pins in
   this module are T2.

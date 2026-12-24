@@ -84,7 +84,8 @@ Generations are IMPOSED; CKM/PMNS are input-only; the census counts
 slots and derives no flavour quantity; posted question Q3 stays OPEN
 under any outcome; NO CLAIM; no dial moves. The corrected cut stands
 (46 -> 22 via the landed retarget); the old `cf_kernel_classification_46_10`
-gloss is UNSOUND AS STATED and is not cited as support anywhere here.
+was UNSOUND AS STATED and was DELETED in the 2026-12-24 axiom repair;
+it is not cited as support anywhere here.
 K-C96-2 (vacuity guard): nothing in this module re-counts 2352, the 84
 parameters, or the diagonal 46; the only content claimed is the bridge
 itself and the predicate identification above.
