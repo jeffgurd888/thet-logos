@@ -639,3 +639,5 @@ import ThetLogos.KnotGroundExamPin
 import ThetLogos.TernaryJunctionSymmetricFacePin
 
 import ThetLogos.TernaryJunctionDualPairPin
+
+import ThetLogos.TernaryJunctionDualityExamPin
