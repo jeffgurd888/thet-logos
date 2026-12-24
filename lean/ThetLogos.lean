@@ -645,3 +645,5 @@ import ThetLogos.TernaryJunctionDualityExamPin
 import ThetLogos.MaxwellianResponseFacePin
 
 import ThetLogos.PlanckScaleSeatPin
+
+import ThetLogos.ReflectionFractalSpectrumPin
