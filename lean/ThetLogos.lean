@@ -649,3 +649,5 @@ import ThetLogos.PlanckScaleSeatPin
 import ThetLogos.ReflectionFractalSpectrumPin
 
 import ThetLogos.PlanckFrequencyExamPin
+
+import ThetLogos.DualityClosingInventoryPin

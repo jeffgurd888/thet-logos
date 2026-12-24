@@ -1,0 +1,124 @@
+{
+  "ThetLogos.DualityClosingInventoryPin.EntryKind": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.VerdictField": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.InventoryEntry": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.consideredExcluded": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.entryNamed": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.verdictOf": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory_length": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory_names_nodup": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.considered_excluded_disjoint": {
+    "axioms": [
+      "propext"
+    ],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory_decided_count": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory_unfilled_count": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.inventory_killed_count": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.unfilled_exactly": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.root_ruled_out": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.root_not_earned": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.heisenberg_earned": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.heisenberg_exam_cited": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.gauge_earned": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.gauge_exam_cited": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.seam_uncoupled_earned": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.seam_pairing_cited": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.tet_ec1_ruled_out": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.dial4_ruled_out": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.tst_conditional_ruled_out": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.junction_unfilled": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.DualityClosingInventoryPin.seam_coupled_unfilled": {
+    "axioms": [],
+    "pass": true
+  }
+}
