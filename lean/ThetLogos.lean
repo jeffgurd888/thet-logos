@@ -647,3 +647,5 @@ import ThetLogos.MaxwellianResponseFacePin
 import ThetLogos.PlanckScaleSeatPin
 
 import ThetLogos.ReflectionFractalSpectrumPin
+
+import ThetLogos.PlanckFrequencyExamPin
