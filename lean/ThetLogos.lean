@@ -655,3 +655,5 @@ import ThetLogos.DualityClosingInventoryPin
 import ThetLogos.SaddleFaceSeatPin
 
 import ThetLogos.NestedSaddleFacePin
+
+import ThetLogos.DualityClosingExamPin
