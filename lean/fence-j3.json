@@ -1,0 +1,186 @@
+{
+  "ThetLogos.TernaryJunctionSymmetricFacePin.cycJ": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.withWinds": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.cycJ_cycJ_cycJ": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.zeta_sq_add_zeta_add_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.zeta_sq_ne_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.windValue_neg_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.windValue_three": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_closed": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_cycJ": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_swapAB": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_swapBC": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_swapAC": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_withWinds_zero": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_withWinds_spikeA": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_withWinds_spikeB": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_withWinds_spikeC": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.two_zeta_add_sq_ne_three": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_spikeA_ne": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_spikeB_ne": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_spikeC_ne": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.symValue_withWinds_two_zero_one": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.TernaryJunctionSymmetricFacePin.exhibit_terms_pairwise_distinct": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}

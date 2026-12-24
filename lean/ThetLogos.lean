@@ -635,3 +635,5 @@ import ThetLogos.KnotGroundSeatPin
 import ThetLogos.KnotGroundPersistencePin
 
 import ThetLogos.KnotGroundExamPin
+
+import ThetLogos.TernaryJunctionSymmetricFacePin
