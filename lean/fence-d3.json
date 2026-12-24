@@ -1,0 +1,133 @@
+{
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient_face": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient_right": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient_left_self": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient_left_noteq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.fin2_add_one_ne": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.shiftAmbient_ne": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.crux_at_every_seat": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.seatWith": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.seatWith_face": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.seatWith_left": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.seatWith_right": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.seatWith_injective": {
+    "axioms": [],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.pin_not_injective": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.witness_distinct": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.witness_same_face": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.witness_face_nested": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.witness_sizes_agree": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.NestedSaddleFacePin.nested_saddle_face_crux": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
