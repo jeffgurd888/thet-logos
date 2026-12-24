@@ -1,0 +1,170 @@
+{
+  "ThetLogos.MaxwellianResponseFacePin.combinedResp": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.examSeat": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.balancedExamSeat": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.combinedResp_eq": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.combinedResp_ratio": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.combinedResp_im": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.balance_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.balanced_combined": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.lead_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.lag_iff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.combined_determined": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.combined_shift": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_ratioR": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_ratioC": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_ratioL": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_ratios_distinct": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_composition": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_face_value": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_witness": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.exam_balanced": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  },
+  "ThetLogos.MaxwellianResponseFacePin.response_face_exam": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pass": true
+  }
+}
