@@ -172,6 +172,7 @@ import ThetLogos.TetPrimitivePin
 import ThetLogos.TetsiteConfigurationPin
 import ThetLogos.WoundStringPin
 import ThetLogos.TetsiteReadoutPin
+import ThetLogos.TetsiteSandboxPin
 import ThetLogos.YangMillsStatementPin
 import ThetLogos.RiemannStatementPin
 import ThetLogos.SliceHfBridgePin
