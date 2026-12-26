@@ -170,6 +170,7 @@ import ThetLogos.IdensityFlowPin
 import ThetLogos.GravityShadowPin
 import ThetLogos.TetPrimitivePin
 import ThetLogos.TetsiteConfigurationPin
+import ThetLogos.WoundStringPin
 import ThetLogos.YangMillsStatementPin
 import ThetLogos.RiemannStatementPin
 import ThetLogos.SliceHfBridgePin
