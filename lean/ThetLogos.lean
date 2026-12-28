@@ -175,6 +175,9 @@ import ThetLogos.TetsiteReadoutPin
 import ThetLogos.TetsiteSandboxPin
 import ThetLogos.SpinHalfThermalStringPin
 import ThetLogos.UnityLawZeroCouplingPin
+import ThetLogos.TorsionLayerPin
+import ThetLogos.TetsiteGraphPin
+import ThetLogos.UnityLawDLRPin
 import ThetLogos.YangMillsStatementPin
 import ThetLogos.RiemannStatementPin
 import ThetLogos.SliceHfBridgePin
