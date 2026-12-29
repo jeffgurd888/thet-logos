@@ -15,12 +15,17 @@ and scope it"), and built on the Step 1 state brick
 
 ## Status of the chairs — READ FIRST
 
-The three definitions in this brick are **scoped proposals, not rulings**.
-Chairs **DP-C1** (connectivity), **DP-C2** (degree), and **DP-C3**
-(adjacency-change) stand **UNRULED**. This brick states each proposed
-definition as an exact Lean object so the chairs can be ruled on the
-objects themselves, per the scope. Nothing in this module is a chair
-decision, and no later text may cite it as one.
+The three definitions in this brick were built as **scoped proposals**
+and were **RULED by Zero on 2026-12-28 (22:53 EST), all three as
+recommended**, with two scope-preserving clarifications recorded
+verbatim in the rulings file: (i) an island is a *nonempty*
+reachability component, the islands partition the whole, and the
+empty configuration has no islands; (ii) any later physical cap on
+degree must arrive as a theorem or measurement at its own tier, and
+the fold-then-cool process may *use* the DP-C3 operation but may not
+redefine it. The rulings stand on the objects exactly as stated in
+this module; the module records the objects, the rulings live in the
+rulings file.
 
 ## What this brick is
 
@@ -69,9 +74,12 @@ irreflexive, declared):
 3. **The empty configuration is islanded, by the stated convention.**
    `ConnectedConfig` requires `Nonempty C.ι` (a zero-site state has no
    connectivity to speak of), so `IslandedConfig` — defined as its
-   negation — holds of the empty configuration. The convention is this
-   sentence; a ruling may reverse it, and the decomposition theorems do
-   not depend on it.
+   negation — holds of the empty configuration. Zero's 2026-12-28
+   ruling adopts the convention as stated, and adds: the empty
+   configuration has no islands (its `components` are the empty
+   range), and every island is nonempty, as `mem_componentSet_self`
+   already proves. The decomposition theorems do not depend on the
+   convention.
 4. **A flip certificate is data.** `FlipStep C` is the subtype of pairs
    `p : C.ι × C.ι` with `p.1 ≠ p.2`. A flip of a site against itself is
    not a suppressed side condition — it is *inexpressible* in a flip
@@ -95,19 +103,21 @@ irreflexive, declared):
 ## What this brick does NOT do
 
 No dynamics (above), no conservation statement, no readout, no energy,
-no β, no continuum statement, no interaction, no physical claim. It
-does not rule DP-C1/C2/C3, and it does not amend Ruling 1 — adjacency
-remains primitive, symmetric, irreflexive, declared.
+no β, no continuum statement, no interaction, no physical claim. It does not amend Ruling 1 — adjacency remains
+primitive, symmetric, irreflexive, declared. (The DP chairs were ruled
+on these objects by Zero on 2026-12-28; see the status note at the
+head of this module.)
 
-**Grade: finite definitions + bookkeeping theorems, stated as chair
-proposals. NO CLAIM. DIAL-INELIGIBLE. Dials 1/4, moved 0.**
+**Grade: finite definitions + bookkeeping theorems, built as chair
+proposals and RULED as stated on 2026-12-28. NO CLAIM.
+DIAL-INELIGIBLE. Dials 1/4, moved 0.**
 -/
 
 open Classical
 
 namespace ThetLogos
 
-/-! ## DP-C1 — Connectivity and the island decomposition (PROPOSAL) -/
+/-! ## DP-C1 — Connectivity and the island decomposition (RULED 2026-12-28) -/
 
 /-- **DP-C1, proposed definition — connected configuration.** Every site
 reaches every site along the declared adjacency, and the configuration
@@ -245,7 +255,7 @@ theorem connectedConfig_iff_componentSet_univ {Ω : Type u}
       exact Set.mem_univ j
     exact hj
 
-/-! ## DP-C2 — Degree (PROPOSAL) -/
+/-! ## DP-C2 — Degree (RULED 2026-12-28) -/
 
 /-- **DP-C2, proposed definition — the degree of a site**: the number
 of its neighbours in the configuration's declared adjacency, counted
@@ -308,7 +318,7 @@ theorem TetsiteConfiguration.sum_degrees_eq_card_ordered_adj
   rw [← Finset.sum_product']
   simp [Finset.univ_product_univ]
 
-/-! ## DP-C3 — Adjacency-change as a declared operation (PROPOSAL)
+/-! ## DP-C3 — Adjacency-change as a declared operation (RULED 2026-12-28)
 
 An operation on states only (K-DP-DYNAMICS-SMUGGLE): nothing here says
 any configuration ever becomes another. -/
