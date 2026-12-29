@@ -71,6 +71,7 @@ import ThetLogos.MVStackPin
 import ThetLogos.AdjointedSumPin
 import ThetLogos.SeparationPin
 import ThetLogos.ThermalAcousticPin
+import ThetLogos.ThermomagneticSpectralAcousticBridgePin
 import ThetLogos.ReadingRulePin
 import ThetLogos.PhaseRingSteps
 import ThetLogos.PhaseRingRelaxStep
