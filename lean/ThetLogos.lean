@@ -178,6 +178,7 @@ import ThetLogos.SpinHalfThermalStringPin
 import ThetLogos.UnityLawZeroCouplingPin
 import ThetLogos.TorsionLayerPin
 import ThetLogos.TetsiteGraphPin
+import ThetLogos.FoldThenCoolPin
 import ThetLogos.UnityLawDLRPin
 import ThetLogos.YangMillsStatementPin
 import ThetLogos.RiemannStatementPin
@@ -515,6 +516,9 @@ import ThetLogos.ThermodynamicLimitShadowSeatPin
 import ThetLogos.ScalingLimitShadowSeatPin
 import ThetLogos.ConcreteThermoPressureSeatPin
 import ThetLogos.InfiniteDLRSpecificationSeatPin
+import ThetLogos.DLRVolumeKernelPin
+import ThetLogos.DLRApproxFamilyPin
+import ThetLogos.DLRGibbsExistencePin
 import ThetLogos.UnitarizationFiniteSeatPin
 import ThetLogos.WhaleLaneSumCongrPin
 import ThetLogos.AdjointQuarterTurnHeatGravitySeatPin
