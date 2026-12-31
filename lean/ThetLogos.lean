@@ -672,3 +672,7 @@ import ThetLogos.SaddleFaceSeatPin
 import ThetLogos.NestedSaddleFacePin
 
 import ThetLogos.DualityClosingExamPin
+
+import ThetLogos.StepperKnotPin
+
+import ThetLogos.StepperKnotBranchPin
