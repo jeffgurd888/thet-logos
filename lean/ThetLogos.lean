@@ -679,3 +679,6 @@ import ThetLogos.StepperKnotBranchPin
 import ThetLogos.VertexNinetyPin
 import ThetLogos.SeventeenHarmonicPin
 import ThetLogos.SeventeenHarmonicSpectralPin
+
+import ThetLogos.ACMD_T06_GeneratorWordCommutation
+import ThetLogos.ACMD_T06_RegularBimodule
