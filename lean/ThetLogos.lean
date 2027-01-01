@@ -677,3 +677,5 @@ import ThetLogos.StepperKnotPin
 
 import ThetLogos.StepperKnotBranchPin
 import ThetLogos.VertexNinetyPin
+import ThetLogos.SeventeenHarmonicPin
+import ThetLogos.SeventeenHarmonicSpectralPin
