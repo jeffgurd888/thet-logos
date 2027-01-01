@@ -682,3 +682,4 @@ import ThetLogos.SeventeenHarmonicSpectralPin
 
 import ThetLogos.ACMD_T06_GeneratorWordCommutation
 import ThetLogos.ACMD_T06_RegularBimodule
+import ThetLogos.ACMD_T06_AlgebraClosure
