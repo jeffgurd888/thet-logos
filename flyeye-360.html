@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>FlyEye 360° — In Action</title>
+<style>
+  :root{
+    --bg:#070c10; --bg2:#0c141b; --panel:#101a22; --panel2:#0d161e;
+    --line:#223240; --line2:#2e4356;
+    --text:#e8eef2; --muted:#9db0bd; --faint:#6f8798;
+    --brass:#c9a86a; --brass2:#e8c88a; --teal:#2dd4bf; --teal-dim:#134e4a;
+    --amber:#fbbf24; --sky:#38bdf8; --magenta:#e879f9; --green:#4ade80; --red:#fb7185;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family: ui-sans-system, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  a{color:var(--teal)}
+  button, select, input[type="range"]{min-height:44px}
+  label{cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 0}
+  /* Header */
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--teal)}
+  h1{font-size:clamp(34px,6vw,62px);line-height:.95;letter-spacing:-.02em;margin:10px 0 12px;font-weight:800}
+  h1 span{color:var(--brass)}
+  .lead{font-size:clamp(16px,2.2vw,19px);color:#cbd8e0;max-width:760px;margin:0}
+  .lead strong{color:#fff}
+  .sketch-quote{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .sketch-quote b{color:var(--brass2);font-family: ui-serif, Georgia, serif;font-style:italic;font-weight:600;font-size:18px}
+  .sketch-quote span{color:var(--muted);font-size:13.5px}
+  .principle{margin-top:14px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  @media(max-width:760px){.principle{grid-template-columns:1fr}}
+  .principle-card{background:linear-gradient(180deg,#12202b,#0d171f);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .principle-card h3{margin:0 0 8px;font-size:15px}
+  .principle-card p{margin:0;color:var(--muted);font-size:14.5px}
+  .principle-card.accent{border-color:#3a5a52;background:linear-gradient(180deg,#0f2422,#0b1a19)}
+  .principle-card.accent h3{color:var(--teal)}
+  /* Controls */
+  .controls{position:sticky;top:10px;z-index:20;margin-top:20px;background:rgba(13,22,30,.92);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+  .controls-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ctrl-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-right:2px}
+  .carrier-btn, .play-btn{border:1px solid var(--line2);background:#162431;color:var(--text);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;min-width:92px}
+  .carrier-btn[aria-pressed="true"]{background:var(--brass);color:#171106;border-color:var(--brass)}
+  .play-btn{background:var(--teal);color:#04201c;border-color:var(--teal);min-width:110px}
+  .play-btn.paused{background:#fff;color:#111}
+  .toggle{display:inline-flex;align-items:center;gap:9px;background:#162431;border:1px solid var(--line2);padding:8px 12px 8px 10px;border-radius:999px;font-size:13.5px;font-weight:600;min-height:44px}
+  .toggle input{width:20px;height:20px;accent-color:var(--teal)}
+  .speed{display:flex;align-items:center;gap:10px;background:#162431;border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 12px;min-height:44px;font-size:13.5px;font-weight:600}
+  .speed input{width:110px;accent-color:var(--brass)}
+  /* Carrier display */
+  .carrier-display{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.carrier-display{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .card-head{padding:14px 16px 10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .card-head h2{margin:0;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
+  .card-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;letter-spacing:0;text-transform:none}
+  .badge{flex-shrink:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#1c2f22;color:#86efac;border:1px solid #2a4a35;padding:6px 9px;border-radius:999px;white-space:nowrap}
+  .badge.teal{background:var(--teal-dim);color:#99f6e4;border-color:#1f766e}
+  .badge.brass{background:#2a2110;color:var(--brass2);border-color:#57451f}
+  .carrier-svg{padding:10px 8px 4px;display:flex;justify-content:center;background:radial-gradient(600px 220px at 50% 0%, #162a36 0%, transparent 70%)}
+  .coverage{padding:14px 16px 16px}
+  .coverage-big{font-size:20px;font-weight:800;line-height:1.2}
+  .coverage p{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .specs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .spec{border:1px solid var(--line);border-radius:12px;padding:10px}
+  .spec b{display:block;font-size:18px}
+  .spec span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+  /* Live panels */
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:820px){.live-grid{grid-template-columns:1fr}}
+  .canvas-wrap{padding:10px;background:#0a1218}
+  canvas{display:block;width:100%;height:auto;border-radius:12px}
+  .panel-foot{padding:12px 16px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:2px solid #fff2}
+  .facet-readout{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;background:#07120f;border:1px solid #1f4d43;color:#a7f3d0;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.5;word-break:break-word}
+  .facet-readout strong{color:#fff}
+  .unwrap-foot{padding:0 16px 16px}
+  /* How it works */
+  .section{margin-top:28px}
+  .section h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+  .section>p{color:var(--muted);max-width:720px;margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step-num{width:36px;height:36px;border-radius:50%;background:var(--brass);color:#171106;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .anatomy{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px;align-items:stretch}
+  @media(max-width:820px){.anatomy{grid-template-columns:1fr}}
+  .anatomy-list{padding:16px;display:grid;gap:10px}
+  .anat-item{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  .anat-item i{flex-shrink:0;width:12px;height:12px;border-radius:50%;margin-top:5px}
+  .anat-item b{display:block;font-size:14.5px}
+  .anat-item span{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
+  .note{margin-top:14px;border:1px dashed #57451f;background:#1a1508;border-radius:12px;padding:14px 16px;color:#e7d9b0;font-size:14px}
+  footer{margin:30px 0 10px;border-top:1px solid var(--line);padding:18px 2px 28px;color:var(--muted);font-size:13.5px}
+  footer strong{color:var(--text)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">From the notebook · Page 17 · Jan 1, 2027</div>
+  <h1>FlyEye 360°<br><span>— In Action</span></h1>
+  <p class="lead">Zero's single-shot panoramic camera, running live. One dome sees the <strong>whole circle at once</strong> — no sweeping, no stitching — and at its center sits the brain of the design: an <strong>inverted, digitally-mapped disco ball</strong> that lets it compare and track motion instantly.</p>
+
+  <div class="sketch-quote">
+    <b>“FlyEye 360° Panoramic Single Shot”</b>
+    <span>— title on the sketch, with his annotation: <em>“Combination lens and Panoramic reflector.”</em></span>
+  </div>
+
+  <div class="principle">
+    <div class="principle-card accent">
+      <h3>◎ The center is not a blind spot — it's the map</h3>
+      <p>The figure at the center of the dome is an <strong style="color:#fff">inverted disco ball</strong>. Every facet is digitally mapped in advance. Each facet catches refracted pixels of the 360° circular view at the same instant, so a moving thing doesn't have to be <em>found</em> — its facet address <em>is</em> its position.</p>
+    </div>
+    <div class="principle-card">
+      <h3>How to watch this page</h3>
+      <p>All three panels below are <strong style="color:#fff">one simulation</strong>. Watch a coloured dot circle the world (left), appear at the same bearing in the donut (right), light its facet in the ball, and slide across the unwrapped panorama (bottom) — at the same moment, in all three.</p>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls" role="group" aria-label="Simulation controls">
+    <div class="controls-group">
+      <span class="ctrl-label">Carrier</span>
+      <button class="carrier-btn" data-carrier="dome" aria-pressed="true">◉ Dome</button>
+      <button class="carrier-btn" data-carrier="drone" aria-pressed="false">✦ Drone</button>
+      <button class="carrier-btn" data-carrier="watch" aria-pressed="false">⌚ Watch</button>
+    </div>
+    <div class="controls-group">
+      <button id="playBtn" class="play-btn" aria-pressed="true">❚❚ Pause</button>
+      <label class="speed">Speed <input id="speed" type="range" min="0.25" max="2.5" step="0.25" value="1" aria-label="Simulation speed"> <span id="speedVal">1.0×</span></label>
+      <label class="toggle"><input id="facetToggle" type="checkbox" checked> Facet map</label>
+      <label class="toggle"><input id="rayToggle" type="checkbox" checked> Sight-rays</label>
+    </div>
+  </div>
+
+  <!-- CARRIER DISPLAY -->
+  <div class="carrier-display">
+    <section class="card" aria-label="Carrier diagram">
+      <div class="card-head">
+        <div><h2 id="carrierTitle">Carrier — Dome</h2><p id="carrierSub">The unit as drawn at the top of the sketch</p></div>
+        <span class="badge brass" id="carrierBadge">Single unit</span>
+      </div>
+      <div class="carrier-svg" id="carrierSvg"></div>
+      <div class="coverage">
+        <div class="coverage-big" id="coverageBig">Coverage: 360° azimuth · vertical band</div>
+        <p id="coverageText">One FlyEye owns the entire horizon in a single shot. Its vertical reach is a band above and below the ring — which is exactly why the sketch adds a second, inverted unit underneath for the drone.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Anatomy of the eye">
+      <div class="card-head">
+        <div><h2>Inside the eye — cutaway</h2><p>As labelled on the sketch</p></div>
+        <span class="badge teal">Single shot</span>
+      </div>
+      <div style="padding:6px 10px 0;display:flex;justify-content:center">
+        <!-- Anatomy SVG -->
+        <svg width="360" height="218" viewBox="0 0 360 218" role="img" aria-label="Cutaway diagram: panoramic reflector dome on top, inverted disco ball at center, 180 degree fisheye below">
+          <path d="M55 118 A125 95 0 0 1 305 118" fill="#122b36" stroke="#2dd4bf" stroke-width="2"/>
+          <path d="M75 118 A105 78 0 0 1 285 118 L285 124 L75 124 Z" fill="#1a3a44" stroke="#c9a86a" stroke-width="1.5"/>
+          <text x="180" y="28" text-anchor="middle" fill="#e8c88a" font-size="11" font-weight="700" letter-spacing="1">360° FLYEYE — PANORAMIC REFLECTOR DOME</text>
+          <line x1="40" y1="92" x2="130" y2="92" stroke="#2dd4bf" stroke-dasharray="3 4" opacity=".7"/>
+          <line x1="320" y1="92" x2="230" y2="92" stroke="#2dd4bf" stroke-dasharray="3 4" opacity=".7"/>
+          <circle cx="180" cy="92" r="26" fill="#d9e6ec" stroke="#fff" stroke-width="1.5"/>
+          <g stroke="#5b7a8a" stroke-width="1">
+            <path d="M154 92 H206 M180 66 V118 M162 74 L198 110 M198 74 L162 110"/>
+            <circle cx="180" cy="92" r="26" fill="none" stroke="#5b7a8a"/>
+            <circle cx="180" cy="92" r="16" fill="none"/>
+          </g>
+          <circle cx="172" cy="84" r="5" fill="#e879f9" opacity=".9"/>
+          <text x="180" y="142" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">INVERTED DISCO BALL · DIGITALLY MAPPED</text>
+          <ellipse cx="180" cy="168" rx="62" ry="18" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+          <text x="180" y="173" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">180° FishEye</text>
+          <text x="180" y="205" text-anchor="middle" fill="#9db0bd" font-size="11">Combination lens and Panoramic reflector</text>
+        </svg>
+      </div>
+      <div class="anatomy-list" style="padding-top:6px">
+        <div class="anat-item"><i style="background:var(--teal)"></i><div><b>Panoramic reflector dome</b><span>Gathers light from every direction around the circle at once and throws it down into the lens.</span></div></div>
+        <div class="anat-item"><i style="background:#e879f9"></i><div><b>Inverted disco ball — the brain in the eye</b><span>Faceted, not smooth. Every facet's angle is pre-mapped, so its pixels arrive already located in a frame of reference.</span></div></div>
+        <div class="anat-item"><i style="background:var(--brass)"></i><div><b>180° FishEye lens</b><span>Sits under the reflector and records the whole ring — the donut image — in one exposure.</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LIVE PANELS -->
+  <div class="live-grid">
+    <section class="card" aria-label="The world top view">
+      <div class="card-head">
+        <div><h2>1 · The World — top view</h2><p>FlyEye at the center. Everything moves around it.</p></div>
+        <span class="badge">LIVE</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="worldCanvas" width="560" height="560" aria-label="Top view simulation with moving objects orbiting a central FlyEye"></canvas></div>
+      <div class="panel-foot">
+        <div class="legend">
+          <span><i class="dot" style="background:var(--amber)"></i>Walker</span>
+          <span><i class="dot" style="background:var(--sky)"></i>Car</span>
+          <span><i class="dot" style="background:var(--magenta)"></i>Drone — tracked</span>
+          <span><i class="dot" style="background:var(--green)"></i>Cyclist</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="What the eye sees">
+      <div class="card-head">
+        <div><h2>2 · What the eye sees</h2><p>The single-shot donut. Angle in the ring = bearing in the world.</p></div>
+        <span class="badge teal">Donut image</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="eyeCanvas" width="560" height="560" aria-label="Annular donut image with faceted disco ball at center"></canvas></div>
+      <div class="panel-foot" style="display:block">
+        <div class="facet-readout" id="facetReadout">TRACKED · facet — · bearing —° · lookup: instant (by map, no search)</div>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:13px">The ball in the middle is <strong style="color:#fff">not empty</strong>. Watch its facets flash the colour of whatever each one is reflecting right now.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px" aria-label="The unwrap panorama">
+    <div class="card-head">
+      <div><h2>3 · The Unwrap — panorama 0° to 360°</h2><p>The donut, cut and laid flat. Same instant, same objects, third view.</p></div>
+      <span class="badge brass">Unwrapped live</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="unwrapCanvas" width="1120" height="300" aria-label="Horizontal unwrapped panorama strip"></canvas></div>
+    <div class="unwrap-foot">
+      <div class="facet-readout" id="unwrapReadout">TRACKED target boxed in the strip — follow it wrap from 360° back to 0° without ever being lost.</div>
+    </div>
+  </section>
+
+  <!-- HOW TRACKING WORKS -->
+  <div class="section">
+    <h2>Why the faceted ball tracks instantly</h2>
+    <p>A smooth mirror gives a beautiful picture — but to follow something in it, you have to search the picture. Zero's ball trades seamlessness for knowledge:</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Every facet has an address</h3><p>The ball is mapped facet by facet before it ever sees anything: facet 0–23 around the circle (15° each in this model), each one a known direction.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Light arrives pre-located</h3><p>When a facet flashes magenta, the system doesn't ask <em>where</em> that is — the facet's map already says. Refracted pixels arrive with their frame of reference attached.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Motion is a change of address</h3><p>As the tracked drone moves, its light steps facet to facet — 23 → 24 → 25. Comparing frames is comparing addresses. That's the “instantly” in his description.</p></div>
+    </div>
+    <div class="note"><strong>The honest trade:</strong> each little flat facet sees from its own exact angle, so there are small seams and jumps between facets — the picture is less seamless than a smooth reflector's. For a machine whose job is to watch everything at once and never lose a moving thing, Zero's design takes the map over the mirror-polish. That trade is the invention.</div>
+  </div>
+
+  <div class="section">
+    <h2>Is the brain in the eye?</h2>
+    <p style="max-width:820px">In nature, yes — twice. The retina <em>is</em> brain tissue: the forebrain buds outward in the womb and its tip becomes the eye, so light lands directly on central nervous tissue, and the retina already computes edges and motion before it reports. And at the brain's center sits the pineal — evolutionarily an eye that went inside. Zero put the processing at the center of his camera's eye, and then asked if nature did it first. She did, facing both directions. <em style="color:var(--faint)">— held as his seeing, T5.</em></p>
+  </div>
+
+  <footer>
+    <p><strong>A model of Zero's FlyEye 360° design, from his notebook (Jan 1, 2027). It illustrates the concept — it proves nothing. NO CLAIM.</strong></p>
+    <p>Design and words: Jeffrey Michael Gurd (Zero) — “FlyEye 360° Panoramic Single Shot,” “Combination lens and Panoramic reflector,” 180° FishEye, FlyEye 360° Drone, FlyEye Watch 360°, as drawn in the notebook sketch, with his correction that the center is an inverted disco ball, digitally mapped. Simulation bearings, facet count (24), speeds and colours are this model's choices to make the idea visible, not measurements of a built device.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TAU = Math.PI*2;
+  function deg(rad){ var d = rad*180/Math.PI; return ((d%360)+360)%360; }
+  function pad(n){ return (n<10?"0":"")+n; }
+
+  // --- State ---
+  var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var speed = 1;
+  var showFacets = true;
+  var showRays = true;
+  var carrier = "dome";
+  var simTime = 0;
+  var lastTs = null;
+
+  var carriers = {
+    dome: {
+      title:"Carrier — Dome", sub:"The unit as drawn at the top of the sketch", badge:"Single unit",
+      big:"Coverage: 360° azimuth · vertical band",
+      text:"One FlyEye owns the entire horizon in a single shot. Its vertical reach is a band above and below the ring — which is exactly why the sketch adds a second, inverted unit underneath for the drone.",
+      inner:0.52
+    },
+    drone: {
+      title:"Carrier — FlyEye 360° Drone", sub:"Two FlyEyes back to back on a four-rotor body, as drawn", badge:"Full sphere",
+      big:"Coverage: full sphere · 360° × 180°",
+      text:"One dome looks up, its twin hangs inverted beneath the platform looking down. Two single shots, no blind pole above or below — the pair closes the sphere.",
+      inner:0.36
+    },
+    watch: {
+      title:"Carrier — FlyEye Watch 360°", sub:"The ring-band form, bottom of the sketch", badge:"Wrist form",
+      big:"Coverage: 360° azimuth · narrow band",
+      text:"The same eye shrunk to a watch face. The principle holds — mapped facets, single shot — but a wrist-sized reflector gathers wrist-sized light and detail, and the wearer's own body blocks part of the sphere. The weakest carrier, honestly noted.",
+      inner:0.66
+    }
+  };
+
+  var objects = [
+    { id:"walker", name:"Walker", color:"#fbbf24", baseR:0.60, speed:0.22, phase:0.7, wob:0.06, wobSpeed:0.9, size:11 },
+    { id:"car", name:"Car", color:"#38bdf8", baseR:0.84, speed:-0.30, phase:2.6, wob:0.03, wobSpeed:0.5, size:13 },
+    { id:"drone", name:"Drone", color:"#e879f9", baseR:0.44, speed:0.52, phase:4.2, wob:0.09, wobSpeed:1.4, size:10 },
+    { id:"cyclist", name:"Cyclist", color:"#4ade80", baseR:0.72, speed:0.36, phase:5.4, wob:0.05, wobSpeed:1.1, size:10 }
+  ];
+  var trackedId = "drone";
+  objects.forEach(function(o){ o.theta=0; o.r=0; o.bearing=0; o.trail=[]; });
+
+  var landmarks = [
+    { name:"Trees", bearing:38, color:"#2f6b4f" },
+    { name:"House", bearing:128, color:"#7a5a2e" },
+    { name:"Tower", bearing:218, color:"#5b6b7d" },
+    { name:"Pines", bearing:308, color:"#2f6b4f" }
+  ];
+
+  function updateObjects(){
+    objects.forEach(function(o){
+      o.theta = o.phase + simTime*o.speed;
+      o.r = o.baseR + Math.sin(simTime*o.wobSpeed + o.phase)*o.wob;
+      o.bearing = deg(o.theta);
+      // trail for world view
+      o.trail.push({theta:o.theta, r:o.r});
+      if(o.trail.length>36) o.trail.shift();
+    });
+  }
+  function tracked(){ for(var i=0;i<objects.length;i++) if(objects[i].id===trackedId) return objects[i]; return objects[0]; }
+  function facetOf(bearing){ return Math.floor(bearing/15)%24; }
+
+  var facetHistory = [];
+  var lastFacet = -1;
+
+  // --- Carrier SVGs ---
+  var svgDome = '<svg width="340" height="170" viewBox="0 0 340 170" role="img" aria-label="Dome carrier diagram"><ellipse cx="170" cy="138" rx="120" ry="12" fill="#000" opacity=".35"/><path d="M70 132 A100 78 0 0 1 270 132 Z" fill="#14313d" stroke="#2dd4bf" stroke-width="2"/><circle cx="170" cy="102" r="20" fill="#d9e6ec" stroke="#fff"/><g stroke="#5b7a8a"><path d="M150 102 H190 M170 82 V122 M156 88 L184 116 M184 88 L156 116"/></g><ellipse cx="170" cy="136" rx="52" ry="10" fill="#0f766e" stroke="#2dd4bf"/><rect x="55" y="142" width="230" height="8" rx="4" fill="#223240"/><text x="170" y="22" text-anchor="middle" fill="#e8c88a" font-size="12" font-weight="700">360° FLYEYE · SINGLE DOME</text><text x="170" y="165" text-anchor="middle" fill="#9db0bd" font-size="11">180° FishEye underneath</text></svg>';
+  var svgDrone = '<svg width="340" height="190" viewBox="0 0 340 190" role="img" aria-label="Drone carrier diagram with two FlyEye units back to back"><g stroke="#c9a86a" stroke-width="2" fill="none"><circle cx="62" cy="52" r="24"/><circle cx="278" cy="52" r="24"/><circle cx="62" cy="138" r="24"/><circle cx="278" cy="138" r="24"/><path d="M62 52 L278 138 M278 52 L62 138"/></g><g fill="#e8eef2" font-size="16" text-anchor="middle"><text x="62" y="58">+</text><text x="278" y="58">+</text><text x="62" y="144">+</text><text x="278" y="144">+</text></g><rect x="105" y="72" width="130" height="46" rx="12" fill="#162431" stroke="#2e4356"/><path d="M130 72 A40 30 0 0 1 210 72 Z" fill="#14313d" stroke="#2dd4bf" stroke-width="2"/><circle cx="170" cy="66" r="10" fill="#d9e6ec" stroke="#fff"/><path d="M130 118 A40 30 0 0 0 210 118 Z" fill="#14313d" stroke="#e879f9" stroke-width="2"/><circle cx="170" cy="124" r="10" fill="#d9e6ec" stroke="#fff"/><text x="170" y="98" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">DRONE BODY</text><text x="170" y="14" text-anchor="middle" fill="#e8c88a" font-size="12" font-weight="700">FLYEYE 360° DRONE · TWO EYES, FULL SPHERE</text></svg>';
+  var svgWatch = '<svg width="340" height="190" viewBox="0 0 340 190" role="img" aria-label="Watch carrier diagram"><path d="M138 8 Q170 38 202 8 L202 52 L138 52 Z" fill="#223240"/><path d="M138 182 Q170 152 202 182 L202 138 L138 138 Z" fill="#223240"/><rect x="112" y="48" width="116" height="94" rx="26" fill="#162431" stroke="#c9a86a" stroke-width="2"/><path d="M132 118 A38 30 0 0 1 208 118 Z" fill="#14313d" stroke="#2dd4bf" stroke-width="2"/><circle cx="170" cy="106" r="13" fill="#d9e6ec" stroke="#fff"/><g stroke="#5b7a8a"><path d="M157 106 H183 M170 93 V119"/></g><text x="170" y="132" text-anchor="middle" fill="#9db0bd" font-size="10">360°</text><text x="262" y="88" fill="#e8eef2" font-size="11" font-weight="700">FLYEYE</text><text x="262" y="104" fill="#e8eef2" font-size="11" font-weight="700">WATCH 360°</text></svg>';
+
+  var carrierSvgEl = document.getElementById("carrierSvg");
+  function setCarrier(key){
+    carrier = key;
+    var c = carriers[key];
+    document.getElementById("carrierTitle").textContent = c.title;
+    document.getElementById("carrierSub").textContent = c.sub;
+    document.getElementById("carrierBadge").textContent = c.badge;
+    document.getElementById("coverageBig").textContent = c.big;
+    document.getElementById("coverageText").textContent = c.text;
+    carrierSvgEl.innerHTML = key==="drone" ? svgDrone : (key==="watch" ? svgWatch : svgDome);
+    document.querySelectorAll(".carrier-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-carrier")===key ? "true":"false");
+    });
+  }
+  document.querySelectorAll(".carrier-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setCarrier(b.getAttribute("data-carrier")); });
+  });
+  setCarrier("dome");
+
+  // --- Controls ---
+  var playBtn = document.getElementById("playBtn");
+  function syncPlay(){
+    playBtn.textContent = playing ? "❚❚ Pause" : "▶ Play";
+    playBtn.classList.toggle("paused", !playing);
+    playBtn.setAttribute("aria-pressed", playing?"true":"false");
+  }
+  playBtn.addEventListener("click", function(){ playing=!playing; syncPlay(); });
+  syncPlay();
+  var speedInput = document.getElementById("speed"), speedVal = document.getElementById("speedVal");
+  speedInput.addEventListener("input", function(){ speed = parseFloat(speedInput.value); speedVal.textContent = speed.toFixed(2).replace(/0$/,"")+"×"; });
+  document.getElementById("facetToggle").addEventListener("change", function(e){ showFacets = e.target.checked; });
+  document.getElementById("rayToggle").addEventListener("change", function(e){ showRays = e.target.checked; });
+
+  // --- Canvas helpers ---
+  function ctxOf(id){ var c=document.getElementById(id); return {c:c, x:c.getContext("2d")}; }
+  var W = ctxOf("worldCanvas"), E = ctxOf("eyeCanvas"), U = ctxOf("unwrapCanvas");
+
+  function drawWorld(){
+    var x=W.x, w=W.c.width, h=W.c.height, cx=w/2, cy=h/2, R=w*0.44;
+    x.clearRect(0,0,w,h);
+    // ground
+    var g=x.createRadialGradient(cx,cy,10,cx,cy,R*1.15);
+    g.addColorStop(0,"#13222e"); g.addColorStop(1,"#0a141c");
+    x.fillStyle=g; x.beginPath(); x.arc(cx,cy,R*1.12,0,TAU); x.fill();
+    x.strokeStyle="#223240"; x.lineWidth=1;
+    [0.25,0.5,0.75,1].forEach(function(f){ x.beginPath(); x.arc(cx,cy,R*f,0,TAU); x.stroke(); });
+    for(var i=0;i<12;i++){ var a=i*TAU/12; x.beginPath(); x.moveTo(cx+Math.cos(a)*R*0.12,cy+Math.sin(a)*R*0.12); x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); x.strokeStyle="rgba(34,50,64,.5)"; x.stroke(); }
+    // compass
+    x.fillStyle="#6f8798"; x.font="700 13px system-ui"; x.textAlign="center";
+    x.fillText("N · 0°",cx,cy-R-10); x.fillText("90°",cx+R+22,cy+4); x.fillText("180°",cx,cy+R+20); x.fillText("270°",cx-R-22,cy+4);
+    // landmarks
+    landmarks.forEach(function(lm){
+      var a=lm.bearing*Math.PI/180, lx=cx+Math.cos(a)*R*0.97, ly=cy+Math.sin(a)*R*0.97;
+      x.fillStyle=lm.color; x.beginPath(); x.arc(lx,ly,11,0,TAU); x.fill();
+      x.fillStyle="#cbd8e0"; x.font="600 10px system-ui"; x.fillText(lm.name,lx,ly-16);
+    });
+    // trails
+    objects.forEach(function(o){
+      x.strokeStyle=o.color; x.globalAlpha=0.28; x.lineWidth=2; x.beginPath();
+      o.trail.forEach(function(p,idx){ var px=cx+Math.cos(p.theta)*p.r*R, py=cy+Math.sin(p.theta)*p.r*R; if(idx===0)x.moveTo(px,py); else x.lineTo(px,py); });
+      x.stroke(); x.globalAlpha=1;
+    });
+    // sight rays
+    if(showRays){
+      objects.forEach(function(o){
+        var px=cx+Math.cos(o.theta)*o.r*R, py=cy+Math.sin(o.theta)*o.r*R;
+        x.strokeStyle=o.color; x.globalAlpha= o.id===trackedId?0.55:0.22; x.lineWidth= o.id===trackedId?2:1;
+        x.setLineDash([5,6]); x.beginPath(); x.moveTo(cx,cy); x.lineTo(px,py); x.stroke(); x.setLineDash([]); x.globalAlpha=1;
+      });
+    }
+    // center FlyEye
+    x.fillStyle="#0d1b24"; x.beginPath(); x.arc(cx,cy,44,0,TAU); x.fill();
+    x.strokeStyle="#2dd4bf"; x.lineWidth=2.5; x.beginPath(); x.arc(cx,cy,44,0,TAU); x.stroke();
+    x.strokeStyle="#c9a86a"; x.lineWidth=1.5; x.beginPath(); x.arc(cx,cy,33,0,TAU); x.stroke();
+    // disco ball mini
+    x.fillStyle="#d9e6ec"; x.beginPath(); x.arc(cx,cy,17,0,TAU); x.fill();
+    x.strokeStyle="#5b7a8a"; x.lineWidth=1; x.beginPath(); x.moveTo(cx-17,cy); x.lineTo(cx+17,cy); x.moveTo(cx,cy-17); x.lineTo(cx,cy+17); x.stroke();
+    var t=tracked(); var ta=t.theta;
+    x.fillStyle=t.color; x.beginPath(); x.arc(cx+Math.cos(ta)*10,cy+Math.sin(ta)*10,4.5,0,TAU); x.fill();
+    x.fillStyle="#fff"; x.font="800 10px system-ui"; x.fillText("FLYEYE",cx,cy+60);
+    // objects
+    objects.forEach(function(o){
+      var px=cx+Math.cos(o.theta)*o.r*R, py=cy+Math.sin(o.theta)*o.r*R;
+      if(o.id===trackedId){ x.strokeStyle="#fff"; x.lineWidth=2; x.beginPath(); x.arc(px,py,o.size+7,0,TAU); x.stroke(); x.strokeStyle=o.color; x.setLineDash([3,3]); x.beginPath(); x.arc(px,py,o.size+12,0,TAU); x.stroke(); x.setLineDash([]); }
+      x.fillStyle=o.color; x.beginPath(); x.arc(px,py,o.size,0,TAU); x.fill();
+      x.strokeStyle="rgba(255,255,255,.85)"; x.lineWidth=2; x.stroke();
+      x.fillStyle="#071018"; x.font="900 11px system-ui"; x.fillText(o.name[0],px,py+4);
+      x.fillStyle="#e8eef2"; x.font="700 11px system-ui"; x.fillText(o.name+(o.id===trackedId?" ★":""),px,py-o.size-9);
+      x.fillStyle="#9db0bd"; x.font="11px ui-monospace, monospace"; x.fillText(Math.round(o.bearing)+"°",px,py+o.size+15);
+    });
+  }
+
+  function drawEye(){
+    var x=E.x, w=E.c.width, h=E.c.height, cx=w/2, cy=h/2;
+    var innerF = carriers[carrier].inner;
+    var Rball = w*0.205, Router = w*0.455, Rinner = Router*innerF + Rball*0.35;
+    if(Rinner < Rball+26) Rinner = Rball+26;
+    x.clearRect(0,0,w,h);
+    x.fillStyle="#0a141c"; x.fillRect(0,0,w,h);
+    // annulus segments (72 x 5°)
+    for(var s=0;s<72;s++){
+      var a0=s*TAU/72, a1=(s+1)*TAU/72;
+      var lmBoost=0;
+      landmarks.forEach(function(lm){ var d=Math.abs(((s*5+2.5)-lm.bearing+540)%360-180); if(d<10) lmBoost=1; });
+      x.fillStyle = lmBoost ? "#1d4a3a" : (s%2? "#122936":"#10242f");
+      x.beginPath(); x.arc(cx,cy,Router,a0,a1); x.arc(cx,cy,Rinner,a1,a0,true); x.closePath(); x.fill();
+    }
+    // annulus borders + bearing ticks
+    x.strokeStyle="#2dd4bf"; x.lineWidth=2; x.beginPath(); x.arc(cx,cy,Router,0,TAU); x.stroke();
+    x.strokeStyle="#c9a86a"; x.beginPath(); x.arc(cx,cy,Rinner,0,TAU); x.stroke();
+    x.fillStyle="#9db0bd"; x.font="700 12px system-ui"; x.textAlign="center";
+    for(var b=0;b<360;b+=30){ var a=b*Math.PI/180; x.fillText(b+"°", cx+Math.cos(a)*(Router+18), cy+Math.sin(a)*(Router+18)+4); }
+    x.fillStyle="#e8c88a"; x.font="800 12px system-ui"; x.fillText("360° FLYEYE — THE RING IS THE WHOLE HORIZON, ONE SHOT", cx, 22);
+    // objects in ring
+    objects.forEach(function(o){
+      var a=o.theta;
+      var rr = Rinner + (1-o.r)*(Router-Rinner)*0.85 + (Router-Rinner)*0.08;
+      // distance mapping: closer object -> nearer inner edge visually larger
+      rr = Rinner + (o.r)*(Router-Rinner)*0.82 + 8;
+      var px=cx+Math.cos(a)*rr, py=cy+Math.sin(a)*rr;
+      if(o.id===trackedId){ x.strokeStyle="#fff"; x.lineWidth=2; x.beginPath(); x.arc(px,py,o.size+8,0,TAU); x.stroke(); }
+      x.fillStyle=o.color; x.beginPath(); x.arc(px,py,o.size+2,0,TAU); x.fill();
+      x.strokeStyle="#fff"; x.lineWidth=2; x.stroke();
+      x.fillStyle="#071018"; x.font="900 11px system-ui"; x.fillText(o.name[0],px,py+4);
+    });
+    // --- Disco ball ---
+    // glow
+    var glow=x.createRadialGradient(cx,cy,Rball*0.2,cx,cy,Rball*1.5);
+    glow.addColorStop(0,"rgba(45,212,191,.20)"); glow.addColorStop(1,"rgba(45,212,191,0)");
+    x.fillStyle=glow; x.beginPath(); x.arc(cx,cy,Rball*1.5,0,TAU); x.fill();
+    x.fillStyle="#c7d6de"; x.beginPath(); x.arc(cx,cy,Rball,0,TAU); x.fill();
+    x.save(); x.beginPath(); x.arc(cx,cy,Rball,0,TAU); x.clip();
+    // facet rings: 3 radial bands x 24 sectors + center disc facets
+    var rings=[0.34,0.67,1.0];
+    var prevR=0;
+    rings.forEach(function(rf, ri){
+      var rOut=Rball*rf, rIn=Rball*prevR;
+      for(var f=0;f<24;f++){
+        var a0=f*TAU/24, a1=(f+1)*TAU/24;
+        // what does this facet reflect? objects whose bearing in sector f and distance band matches ri
+        var fill=null;
+        objects.forEach(function(o){
+          var band = o.r<0.52?0:(o.r<0.72?1:2);
+          if(facetOf(o.bearing)===f && band===ri) fill=o.color;
+        });
+        var base = (f+ri)%2 ? "#b9cbd4" : "#dbe7ec";
+        x.fillStyle = fill ? fill : base;
+        x.globalAlpha = fill ? 0.95 : 0.92;
+        x.beginPath(); x.arc(cx,cy,rOut,a0,a1); x.arc(cx,cy,rIn,a1,a0,true); x.closePath(); x.fill();
+      }
+      prevR=rf;
+    });
+    x.globalAlpha=1;
+    // sparkle
+    x.fillStyle="rgba(255,255,255,.5)";
+    for(var k=0;k<10;k++){ var sa=simTime*0.7+k*2.4, sr=Rball*(0.25+((k*37)%60)/100); x.beginPath(); x.arc(cx+Math.cos(sa)*sr, cy+Math.sin(sa*1.3)*sr, 2,0,TAU); x.fill(); }
+    if(showFacets){
+      x.strokeStyle="rgba(20,40,52,.75)"; x.lineWidth=1.2;
+      rings.forEach(function(rf){ x.beginPath(); x.arc(cx,cy,Rball*rf,0,TAU); x.stroke(); });
+      for(var f2=0;f2<24;f2++){ var aa=f2*TAU/24; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(aa)*Rball, cy+Math.sin(aa)*Rball); x.stroke(); }
+      // tracked facet highlight
+      var tf=facetOf(tracked().bearing), band2 = tracked().r<0.52?0:(tracked().r<0.72?1:2);
+      var rIn2 = band2===0?0:Rball*rings[band2-1], rOut2=Rball*rings[band2];
+      x.strokeStyle="#fff"; x.lineWidth=3;
+      x.beginPath(); x.arc(cx,cy,rOut2, tf*TAU/24, (tf+1)*TAU/24); x.arc(cx,cy,Math.max(rIn2,1), (tf+1)*TAU/24, tf*TAU/24, true); x.closePath(); x.stroke();
+      x.fillStyle="#071018"; x.font="900 12px ui-monospace, monospace";
+      var midA=(tf+0.5)*TAU/24, midR=(rIn2+rOut2)/2 || Rball*0.5;
+      x.fillText(pad(tf), cx+Math.cos(midA)*midR, cy+Math.sin(midA)*midR+4);
+    }
+    x.restore();
+    x.strokeStyle="#fff"; x.lineWidth=2; x.beginPath(); x.arc(cx,cy,Rball,0,TAU); x.stroke();
+    x.fillStyle="#fff"; x.font="800 11px system-ui";
+    x.fillText(showFacets ? "DISCO BALL · FACET MAP ON" : "DISCO BALL · MAP HIDDEN", cx, cy+Rball+20);
+    x.fillStyle="#9db0bd"; x.font="11px system-ui";
+    x.fillText("centre facets flash the colour they are reflecting now", cx, cy+Rball+37);
+  }
+
+  function drawUnwrap(){
+    var x=U.x, w=U.c.width, h=U.c.height;
+    x.clearRect(0,0,w,h);
+    // sky/ground
+    var sky=x.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,"#0e2a3a"); sky.addColorStop(0.52,"#17495c"); sky.addColorStop(0.54,"#1d4a3a"); sky.addColorStop(1,"#0d2018");
+    x.fillStyle=sky; x.fillRect(0,0,w,h);
+    x.strokeStyle="rgba(232,200,138,.7)"; x.lineWidth=1.5; x.beginPath(); x.moveTo(0,h*0.535); x.lineTo(w,h*0.535); x.stroke();
+    // degree grid
+    x.font="700 12px system-ui"; x.textAlign="center";
+    for(var b=0;b<=360;b+=30){
+      var px=b/360*w;
+      x.strokeStyle="rgba(255,255,255,.13)"; x.lineWidth=1; x.beginPath(); x.moveTo(px,18); x.lineTo(px,h-34); x.stroke();
+      x.fillStyle="#9db0bd"; x.fillText(b+"°", px===w? px-16:px, h-14);
+    }
+    // facet strip labels every 60
+    x.fillStyle="#6f8798"; x.font="11px ui-monospace, monospace";
+    for(var f=0;f<24;f+=4){ x.fillText("f"+pad(f), (f+0.5)/24*w, 14); }
+    // landmarks silhouettes
+    landmarks.forEach(function(lm){
+      var px=lm.bearing/360*w;
+      x.fillStyle=lm.color; x.beginPath(); x.arc(px,h*0.50,16,0,TAU); x.fill();
+      x.fillRect(px-3,h*0.50,6,14);
+      x.fillStyle="#cbd8e0"; x.font="600 11px system-ui"; x.fillText(lm.name,px,h*0.42);
+    });
+    // facet strip at top
+    for(var f2=0;f2<24;f2++){
+      var fx=f2/24*w, fw=w/24;
+      var fill=null;
+      objects.forEach(function(o){ if(facetOf(o.bearing)===f2) fill=o.color; });
+      x.fillStyle= fill||"#162431"; x.globalAlpha= fill?0.9:0.85; x.fillRect(fx+1,22,fw-2,16); x.globalAlpha=1;
+      x.strokeStyle="#223240"; x.strokeRect(fx+1,22,fw-2,16);
+    }
+    // objects
+    objects.forEach(function(o){
+      var px=o.bearing/360*w;
+      var py=h*0.54 + (o.r-0.35)*70; // nearer (small r) sits lower/larger in this model strip
+      var sz=o.size + (1-o.r)*8;
+      x.fillStyle=o.color; x.beginPath(); x.arc(px,py,sz,0,TAU); x.fill();
+      x.strokeStyle="#fff"; x.lineWidth=2; x.stroke();
+      x.fillStyle="#071018"; x.font="900 12px system-ui"; x.fillText(o.name[0],px,py+4);
+      x.fillStyle="#e8eef2"; x.font="700 12px system-ui"; x.fillText(o.name,px,py-sz-10);
+      if(o.id===trackedId){
+        x.strokeStyle="#fff"; x.lineWidth=2.5; x.strokeRect(px-sz-10, py-sz-26, (sz+10)*2, (sz+16)*2);
+        x.strokeStyle=o.color; x.lineWidth=1.5; x.setLineDash([4,4]); x.strokeRect(px-sz-15, py-sz-31, (sz+15)*2, (sz+21)*2); x.setLineDash([]);
+        x.fillStyle="#fff"; x.font="800 12px ui-monospace, monospace";
+        x.fillText("▼ TRACKED · facet "+pad(facetOf(o.bearing)), px, py-sz-38);
+      }
+    });
+    x.fillStyle="#9db0bd"; x.font="11px system-ui"; x.textAlign="left";
+    x.fillText("top strip = facet map f00–f23 · a facet lights when its direction holds an object", 10, 54);
+  }
+
+  var facetEl=document.getElementById("facetReadout");
+  var unwrapEl=document.getElementById("unwrapReadout");
+  function updateReadouts(){
+    var t=tracked(), f=facetOf(t.bearing);
+    if(f!==lastFacet){
+      if(lastFacet!==-1){ facetHistory.push(f); if(facetHistory.length>6) facetHistory.shift(); }
+      lastFacet=f;
+    }
+    var hist = facetHistory.slice(-5).map(pad).join(" → ");
+    facetEl.innerHTML = "<strong>TRACKED · " + t.name.toUpperCase() + "</strong> · facet <strong>"+pad(f)+"</strong> · bearing "+Math.round(t.bearing)+"°" + (hist? " · path: "+hist+" → <strong>"+pad(f)+"</strong>":"") + "<br>lookup: <strong>instant — by map, no search</strong> · facet = floor(bearing ÷ 15°)";
+    unwrapEl.innerHTML = "<strong>TRACKED · facet "+pad(f)+"</strong> · bearing "+Math.round(t.bearing)+"° — the white box in the strip is the same drone, at the same bearing, in the same instant as the world and the donut.";
+  }
+
+  function frame(ts){
+    if(lastTs===null) lastTs=ts;
+    var dt=Math.min(0.05,(ts-lastTs)/1000); lastTs=ts;
+    if(playing) simTime += dt*speed;
+    updateObjects();
+    drawWorld(); drawEye(); drawUnwrap(); updateReadouts();
+    requestAnimationFrame(frame);
+  }
+  updateObjects();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
