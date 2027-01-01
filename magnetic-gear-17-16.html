@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>17:16 Magnetic Gear — The 272 Return</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#0a101d;
+        --bg2:#0e1626;
+        --panel:#111b30;
+        --panel2:#0d1524;
+        --line:#26334f;
+        --ink:#e8edf6;
+        --muted:#9fb0c9;
+        --faint:#6b7d9c;
+        --brass:#c9a86a;
+        --brass-bright:#eed9a4;
+        --gold:#f2c230;
+        --red:#d8402e;
+        --blue:#2f7fd0;
+        --cyan:#57c8dc;
+        --green:#4ecb8f;
+        --amber:#e8a33d;
+        --radius:14px;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        background: radial-gradient(1200px 700px at 50% -10%, #16233d 0%, var(--bg) 55%) fixed, var(--bg);
+        color:var(--ink);
+        font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:20px 16px 40px; }
+
+      header{ text-align:center; padding:10px 4px 4px; }
+      .ratio-line{
+        font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--brass);
+        margin:0 0 8px;
+      }
+      h1{
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight:600; font-size:clamp(30px, 6vw, 52px); line-height:1.05; margin:0;
+        color:var(--ink);
+      }
+      h1 .gold{ color:var(--gold); }
+      .sub{
+        margin:12px auto 0; max-width:620px; color:var(--muted);
+        font-size:clamp(15px, 2.6vw, 17px); line-height:1.55;
+      }
+      .sub strong{ color:var(--ink); font-weight:600; }
+      .sub .mono{ font-variant-numeric:tabular-nums; }
+
+      .stage{
+        margin-top:20px; background:linear-gradient(180deg, var(--bg2), var(--panel2));
+        border:1px solid var(--line); border-radius:var(--radius);
+        overflow:hidden; position:relative;
+      }
+      .stage-head{
+        display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between;
+        padding:12px 16px; border-bottom:1px solid var(--line);
+      }
+      .rotor-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+      .tag{
+        display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted);
+        border:1px solid var(--line); border-radius:999px; padding:6px 12px; background:rgba(255,255,255,.02);
+      }
+      .tag b{ color:var(--ink); font-weight:600; }
+      .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
+      .dot-a{ background:var(--gold); box-shadow:0 0 8px rgba(242,194,48,.8); }
+      .dot-b{ background:var(--cyan); box-shadow:0 0 8px rgba(87,200,220,.7); }
+      .lock-pill{
+        display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.12em;
+        border-radius:999px; padding:8px 14px; border:1px solid;
+      }
+      .lock-pill .dot{ width:9px; height:9px; }
+      .lock-pill.locked{ color:var(--green); border-color:rgba(78,203,143,.5); background:rgba(78,203,143,.08); }
+      .lock-pill.locked .dot{ background:var(--green); box-shadow:0 0 9px rgba(78,203,143,.9); }
+      .lock-pill.slipping{ color:var(--amber); border-color:rgba(232,163,61,.55); background:rgba(232,163,61,.08); }
+      .lock-pill.slipping .dot{ background:var(--amber); box-shadow:0 0 9px rgba(232,163,61,.9); }
+
+      .canvas-box{ position:relative; }
+      canvas#scene{ display:block; width:100%; height:auto; }
+      .return-banner{
+        position:absolute; left:50%; top:14px; transform:translateX(-50%) translateY(-6px);
+        background:rgba(20,26,12,.88); border:1px solid rgba(242,194,48,.75); color:var(--brass-bright);
+        font-weight:700; letter-spacing:.14em; font-size:13px; padding:9px 18px; border-radius:999px;
+        opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; white-space:nowrap;
+      }
+      .return-banner.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      .readouts{
+        display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:14px;
+      }
+      @media (min-width:720px){ .readouts{ grid-template-columns:repeat(4, 1fr); } }
+      .readout{
+        background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+      }
+      .readout .k{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin:0 0 5px; }
+      .readout .v{ font-size:clamp(22px, 4.5vw, 30px); font-weight:650; line-height:1.1; font-variant-numeric:tabular-nums; margin:0; }
+      .readout .v small{ font-size:14px; color:var(--muted); font-weight:500; }
+      .readout .note{ font-size:12.5px; color:var(--muted); margin:5px 0 0; line-height:1.4; }
+      .readout.highlight{ border-color:rgba(242,194,48,.55); background:linear-gradient(180deg, #17233c, var(--panel)); }
+      .progress{
+        height:6px; background:#0a1120; border:1px solid var(--line); border-radius:99px; margin-top:9px; overflow:hidden;
+      }
+      .progress > div{ height:100%; background:linear-gradient(90deg, var(--brass), var(--gold)); width:0%; transition:width .12s linear; }
+
+      .controls{
+        margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:16px;
+      }
+      .btn-row{ display:flex; flex-wrap:wrap; gap:10px; }
+      .btn{
+        appearance:none; border:1px solid var(--line);
+        background:#182540; color:var(--ink); border-radius:10px;
+        min-height:48px; padding:10px 20px; font-size:15.5px; font-weight:600; cursor:pointer;
+        display:inline-flex; align-items:center; gap:9px; flex:1 1 auto; justify-content:center;
+      }
+      .btn:active{ transform:translateY(1px); }
+      .btn.primary{ background:linear-gradient(180deg, #d9b877, #b8934a); border-color:#8a6f34; color:#191204; }
+      .btn:focus-visible, input[type="range"]:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+      .btn .ic{ font-size:13px; line-height:1; }
+
+      .sliders{ display:grid; grid-template-columns:1fr; gap:16px; margin-top:18px; }
+      @media (min-width:720px){ .sliders{ grid-template-columns:1fr 1fr; gap:22px; } }
+      .slider-block label{
+        display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+        font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;
+      }
+      .slider-block label output{ font-size:15px; color:var(--ink); font-weight:700; letter-spacing:0; text-transform:none; font-variant-numeric:tabular-nums; }
+      input[type="range"]{
+        width:100%; min-height:44px; accent-color:var(--brass); cursor:pointer; margin:0;
+      }
+      .slider-block .hint{ font-size:12.5px; color:var(--faint); line-height:1.45; margin:2px 0 0; }
+      .threshold-note{ color:var(--muted); }
+
+      .trace-panel{
+        margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px 10px;
+      }
+      .trace-head{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; align-items:baseline; }
+      .trace-head h2{ font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0; font-weight:600; }
+      .trace-head p{ font-size:12.5px; color:var(--faint); margin:0; }
+      canvas#trace{ display:block; width:100%; height:96px; margin-top:8px; }
+      .trace-legend{ display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--faint); padding:6px 0 4px; }
+      .trace-legend span::before{ content:""; display:inline-block; width:16px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+      .trace-legend .lg-line::before{ background:var(--cyan); }
+      .trace-legend .lg-zero::before{ background:#43536f; }
+
+      .explain{
+        margin-top:14px; display:grid; grid-template-columns:1fr; gap:10px;
+      }
+      @media (min-width:720px){ .explain{ grid-template-columns:1fr 1fr 1fr; } }
+      .explain section{
+        background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+      }
+      .explain h3{ margin:0 0 7px; font-size:15px; color:var(--brass-bright); font-weight:650; }
+      .explain p{ margin:0; font-size:14px; line-height:1.6; color:var(--muted); }
+      .explain p strong{ color:var(--ink); }
+
+      footer{
+        margin-top:22px; border-top:1px solid var(--line); padding-top:16px;
+        font-size:13px; line-height:1.65; color:var(--faint);
+      }
+      footer .fence{ color:var(--muted); }
+      footer strong{ color:var(--brass-bright); letter-spacing:.06em; }
+
+      @media (prefers-reduced-motion: reduce){
+        .return-banner{ transition:none; }
+        .progress > div{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="ratio-line">Magnetic gear &middot; phase coupling</p>
+        <h1>17 : 16 &mdash; The <span class="gold">272</span> Return</h1>
+        <p class="sub">Two rotors, <strong>seventeen against sixteen</strong>, meshed without touching &mdash;
+          torque carried across the gap by the field. The gold markers start together and first realign at
+          <strong class="mono">272 = lcm(17, 16)</strong> tooth steps: rotor A has turned 16 times, rotor B 17 times.</p>
+      </header>
+
+      <div class="stage">
+        <div class="stage-head">
+          <div class="rotor-tags">
+            <span class="tag"><span class="dot dot-a"></span> Rotor A &mdash; <b>17 poles</b> &middot; driver</span>
+            <span class="tag"><span class="dot dot-b"></span> Rotor B &mdash; <b>16 poles</b> &middot; driven</span>
+          </div>
+          <span class="lock-pill locked" id="lockPill"><span class="dot"></span><span id="lockText">LOCKED</span></span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="scene" width="960" height="560" aria-label="Animated model of two meshed magnetic rotors, one with 17 poles and one with 16 poles, counter-rotating"></canvas>
+          <div class="return-banner" id="returnBanner">&#10038; RETURN &mdash; MARKERS REALIGNED</div>
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="off">
+        <div class="readout">
+          <p class="k">Ratio</p>
+          <p class="v">17 : 16</p>
+          <p class="note">Counter-rotating, externally meshed. One pitch of A = one pitch of B.</p>
+        </div>
+        <div class="readout">
+          <p class="k">Step</p>
+          <p class="v" id="roStep">0</p>
+          <p class="note">A: <span id="roRevA">0.00</span> turns &middot; B: <span id="roRevB">0.00</span> turns</p>
+        </div>
+        <div class="readout">
+          <p class="k">Marker phase offset</p>
+          <p class="v"><span id="roPhase">0.0</span><small>&deg;</small></p>
+          <p class="note">Angular separation of the two gold markers. 0&deg; only at the return.</p>
+        </div>
+        <div class="readout highlight">
+          <p class="k">Returns completed</p>
+          <p class="v" id="roReturns">0</p>
+          <p class="note"><span id="roCountdown">272</span> steps to next return</p>
+          <div class="progress" aria-hidden="true"><div id="cycleBar"></div></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn primary" id="btnPlay" type="button"><span class="ic" id="playIcon">&#10073;&#10073;</span><span id="playLabel">Pause</span></button>
+          <button class="btn" id="btnStep" type="button"><span class="ic">&#9654;&#10073;</span> Single step</button>
+          <button class="btn" id="btnReset" type="button"><span class="ic">&#8634;</span> Reset</button>
+        </div>
+        <div class="sliders">
+          <div class="slider-block">
+            <label for="speed">Speed <output id="speedOut">1.0&times;</output></label>
+            <input type="range" id="speed" min="0.2" max="2.5" step="0.1" value="1" />
+            <p class="hint">How fast the driver advances, in tooth steps per second.</p>
+          </div>
+          <div class="slider-block">
+            <label for="coupling">Coupling &mdash; sympathetic pull <output id="couplingOut">1.00</output></label>
+            <input type="range" id="coupling" min="0" max="1" step="0.01" value="1" />
+            <p class="hint">The field&rsquo;s pull on rotor B toward its locked position. Lock holds above
+              <span class="threshold-note">&asymp; 0.20</span>; below it, B runs at its own slightly faster
+              natural rate and <strong>slips cycles</strong> &mdash; watch the phase trace sawtooth.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="trace-panel">
+        <div class="trace-head">
+          <h2>Phase trace</h2>
+          <p>Driven rotor&rsquo;s phase error vs. its locked position, scrolling</p>
+        </div>
+        <canvas id="trace" width="960" height="96" aria-label="Scrolling trace of the driven rotor phase error over time"></canvas>
+        <div class="trace-legend">
+          <span class="lg-line">Phase error</span>
+          <span class="lg-zero">0&deg; = locked position</span>
+          <span>Flat = locked &middot; sawtooth = slipping</span>
+        </div>
+      </div>
+
+      <div class="explain">
+        <section>
+          <h3>Why 272</h3>
+          <p>17 and 16 share no factor, so the pair only comes home when both counts divide the step total:
+            <strong>17 &times; 16 = 272</strong>. Before that, at least one marker is always somewhere it has never paired before.</p>
+        </section>
+        <section>
+          <h3>Phase coupling</h3>
+          <p>No teeth touch. Each pole of A tugs the nearest pole of B across the air gap, and B is pulled
+            toward the one position where the fields mesh &mdash; the same pull two oscillators exert on each other
+            when they entrain.</p>
+        </section>
+        <section>
+          <h3>Sympathetic harmonics</h3>
+          <p>Strong coupling and the driven rotor has no choice but to keep the beat. Weaken it past the
+            threshold and sympathy fails gracefully: B drifts, slips a whole cycle, drifts again &mdash;
+            entrainment lost, not broken.</p>
+        </section>
+      </div>
+
+      <footer>
+        <p class="fence"><strong>T5 MODEL</strong> &mdash; a mechanical analogue of phase coupling and sympathetic
+          harmonics, proposed Jan 1, 2027. The 272 return is the same arithmetic as the certified K-17 coupled
+          17&times;16 machine (Ledger 519, level 2). This model illustrates; it proves nothing. <strong>NO CLAIM.</strong></p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var POLES_A = 17, POLES_B = 16, LCM = 272;
+        var TAU = Math.PI * 2;
+        var BASE_STEPS = 5;            // driver tooth-steps per second at speed 1
+        var DETUNE = 0.06;             // B's natural rate is 6% fast (magnitude)
+        var K_FACTOR = 0.30;           // coupling pull, as a fraction of drive rate
+        var LOCK_THRESHOLD = DETUNE / K_FACTOR; // = 0.20
+
+        var state = {
+          playing: true,
+          speed: 1,
+          coupling: 1,
+          stepFloat: 0,        // driver position, in tooth steps (continuous)
+          thetaB: 0,           // driven rotor angle, radians (0 = marker at top)
+          returns: 0,
+          lastWholeStep: 0,
+          pulse: 0,            // return glow, 1 -> 0
+          bannerUntil: 0,
+          locked: true
+        };
+
+        function driverAngle() { return -state.stepFloat * TAU / POLES_A; } // A turns clockwise
+        function idealB() { return state.stepFloat * TAU / POLES_B; }       // B counter-rotates
+        function wrapPi(x) {
+          x = (x + Math.PI) % TAU;
+          if (x < 0) x += TAU;
+          return x - Math.PI;
+        }
+        function phaseError() { return wrapPi(idealB() - state.thetaB); }   // radians, 0 = locked position
+
+        // ---------- DOM ----------
+        var scene = document.getElementById("scene");
+        var sctx = scene.getContext("2d");
+        var trace = document.getElementById("trace");
+        var tctx = trace.getContext("2d");
+        var roStep = document.getElementById("roStep");
+        var roRevA = document.getElementById("roRevA");
+        var roRevB = document.getElementById("roRevB");
+        var roPhase = document.getElementById("roPhase");
+        var roReturns = document.getElementById("roReturns");
+        var roCountdown = document.getElementById("roCountdown");
+        var cycleBar = document.getElementById("cycleBar");
+        var lockPill = document.getElementById("lockPill");
+        var lockText = document.getElementById("lockText");
+        var banner = document.getElementById("returnBanner");
+        var btnPlay = document.getElementById("btnPlay");
+        var playIcon = document.getElementById("playIcon");
+        var playLabel = document.getElementById("playLabel");
+        var btnStep = document.getElementById("btnStep");
+        var btnReset = document.getElementById("btnReset");
+        var speedIn = document.getElementById("speed");
+        var speedOut = document.getElementById("speedOut");
+        var coupIn = document.getElementById("coupling");
+        var coupOut = document.getElementById("couplingOut");
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) { state.playing = false; playLabel.textContent = "Play"; playIcon.innerHTML = "&#9654;"; }
+
+        // ---------- Canvas sizing ----------
+        function fitCanvas(cv, cssH) {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w = cv.parentElement.clientWidth || cv.clientWidth || 320;
+          cv.style.height = cssH + "px";
+          cv.width = Math.round(w * dpr);
+          cv.height = Math.round(cssH * dpr);
+          var ctx = cv.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { w: w, h: cssH };
+        }
+        var sceneSize = { w: 960, h: 560 };
+        function layout() {
+          var w = scene.parentElement.clientWidth || 320;
+          var h = Math.max(300, Math.min(560, w * 0.58));
+          sceneSize = fitCanvas(scene, h);
+          var tw = trace.parentElement.clientWidth || 320;
+          fitCanvas(trace, 96);
+          trace._w = tw;
+        }
+        layout();
+        window.addEventListener("resize", layout);
+
+        // ---------- Drawing helpers ----------
+        function drawPole(ctx, x, y, ang, len, wid, northOut, isMarker) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(ang);
+          if (isMarker) {
+            ctx.shadowColor = "rgba(242,194,48,.95)";
+            ctx.shadowBlur = 16;
+            ctx.fillStyle = "#f2c230";
+            roundRect(ctx, -wid / 2, -len / 2, wid, len, 3);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#8a6a10";
+            roundRect(ctx, -wid / 2, -2, wid, 4, 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffe98a";
+            ctx.lineWidth = 1.4;
+            roundRect(ctx, -wid / 2, -len / 2, wid, len, 3);
+            ctx.stroke();
+          } else {
+            // outer half
+            ctx.fillStyle = northOut ? "#d8402e" : "#2f7fd0";
+            roundRect(ctx, -wid / 2, -len / 2, wid, len / 2, 3);
+            ctx.fill();
+            // inner half
+            ctx.fillStyle = northOut ? "#2f7fd0" : "#d8402e";
+            roundRect(ctx, -wid / 2, 0, wid, len / 2, 3);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(6,10,18,.65)";
+            ctx.lineWidth = 1;
+            roundRect(ctx, -wid / 2, -len / 2, wid, len, 3);
+            ctx.stroke();
+            ctx.fillStyle = "rgba(255,255,255,.85)";
+            ctx.font = "700 " + Math.max(7, wid * 0.62) + "px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(northOut ? "N" : "S", 0, -len / 4);
+            ctx.fillText(northOut ? "S" : "N", 0, len / 4);
+          }
+          ctx.restore();
+        }
+        function roundRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+
+        function drawRotor(ctx, cx, cy, R, poles, angle, isA) {
+          // gear teeth (decorative, brass) — two per pole pitch
+          var teeth = poles * 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle * 0.5); // teeth drift at half rate so rim motion reads separately from poles
+          ctx.fillStyle = "#7d6535";
+          for (var t = 0; t < teeth; t++) {
+            ctx.save();
+            ctx.rotate((t / teeth) * TAU);
+            ctx.fillRect(-2.5, -R - 6, 5, 9);
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // brass ring
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, TAU);
+          ctx.strokeStyle = "#c9a86a";
+          ctx.lineWidth = 9;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, TAU);
+          ctx.strokeStyle = "rgba(238,217,164,.55)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          // inner disc
+          ctx.beginPath();
+          ctx.arc(cx, cy, R - 6, 0, TAU);
+          ctx.fillStyle = isA ? "#101b31" : "#0f1a2e";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R - 26, 0, TAU);
+          ctx.strokeStyle = "rgba(120,140,175,.28)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // spokes (rotate with rotor)
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+          ctx.strokeStyle = "rgba(159,176,201,.35)";
+          ctx.lineWidth = 3;
+          for (var s = 0; s < 4; s++) {
+            ctx.save();
+            ctx.rotate((s / 4) * TAU);
+            ctx.beginPath();
+            ctx.moveTo(0, -14);
+            ctx.lineTo(0, -(R - 34));
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // marker spoke (gold, to the marker pole)
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+          ctx.strokeStyle = "rgba(242,194,48,.85)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -(R - 16));
+          ctx.stroke();
+          ctx.restore();
+
+          // poles around the rim
+          var poleR = R - 16;
+          var len = Math.max(20, R * 0.21), wid = Math.max(11, R * 0.105);
+          for (var i = 0; i < poles; i++) {
+            var a = angle + (i / poles) * TAU; // a measured from +x axis; poles placed below
+            var px = cx + Math.cos(a - Math.PI / 2) * poleR;
+            var py = cy + Math.sin(a - Math.PI / 2) * poleR;
+            // radial direction at this pole:
+            var radial = Math.atan2(py - cy, px - cx);
+            drawPole(ctx, px, py, radial + Math.PI / 2, len, wid, i % 2 === 0, i === 0);
+          }
+
+          // hub
+          ctx.beginPath();
+          ctx.arc(cx, cy, 15, 0, TAU);
+          ctx.fillStyle = "#c9a86a";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 15, 0, TAU);
+          ctx.strokeStyle = "#7d6535";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 6, 0, TAU);
+          ctx.fillStyle = "#0a101d";
+          ctx.fill();
+
+          // fixed reference tick at top
+          ctx.beginPath();
+          ctx.moveTo(cx - 7, cy - R - 16);
+          ctx.lineTo(cx + 7, cy - R - 16);
+          ctx.lineTo(cx, cy - R - 6);
+          ctx.closePath();
+          ctx.fillStyle = "#e8edf6";
+          ctx.fill();
+
+          // label
+          ctx.fillStyle = "rgba(232,237,246,.92)";
+          ctx.font = "600 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(isA ? "A · 17" : "B · 16", cx, cy + R + 30);
+        }
+
+        function drawScene(now) {
+          var W = sceneSize.w, H = sceneSize.h;
+          var ctx = sctx;
+          ctx.clearRect(0, 0, W, H);
+
+          var RB = Math.min(W * 0.185, H * 0.335);
+          var RA = RB * POLES_A / POLES_B;
+          var gap = 10;
+          var cxA = W / 2 - (RA + RB + gap) / 2;
+          var cxB = W / 2 + (RA + RB + gap) / 2;
+          var cy = H / 2 - 8;
+
+          // return pulse glow
+          if (state.pulse > 0.01) {
+            var p = state.pulse;
+            var grd = ctx.createRadialGradient(W / 2, cy, 10, W / 2, cy, W * 0.55);
+            grd.addColorStop(0, "rgba(242,194,48," + (0.30 * p) + ")");
+            grd.addColorStop(1, "rgba(242,194,48,0)");
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, W, H);
+            ctx.beginPath();
+            ctx.arc(cxA, cy, RA + 14 + (1 - p) * 46, 0, TAU);
+            ctx.strokeStyle = "rgba(242,194,48," + (0.55 * p) + ")";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cxB, cy, RB + 14 + (1 - p) * 46, 0, TAU);
+            ctx.strokeStyle = "rgba(242,194,48," + (0.55 * p) + ")";
+            ctx.stroke();
+          }
+
+          // coupling field hints at the mesh point
+          var meshX = cxA + RA + gap / 2;
+          ctx.save();
+          ctx.strokeStyle = state.locked ? "rgba(87,200,220,.34)" : "rgba(232,163,61,.30)";
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 6]);
+          for (var f = -2; f <= 2; f++) {
+            ctx.beginPath();
+            ctx.arc(meshX, cy + f * 22, 15 + Math.abs(f) * 7, Math.PI * 0.62, Math.PI * 1.38);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(meshX, cy + f * 22, 15 + Math.abs(f) * 7, -Math.PI * 0.38, Math.PI * 0.38);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // centre line
+          ctx.save();
+          ctx.strokeStyle = "rgba(120,140,175,.16)";
+          ctx.setLineDash([2, 7]);
+          ctx.beginPath();
+          ctx.moveTo(cxA, cy);
+          ctx.lineTo(cxB, cy);
+          ctx.stroke();
+          ctx.restore();
+
+          drawRotor(ctx, cxA, cy, RA, POLES_A, driverAngle(), true);
+          drawRotor(ctx, cxB, cy, RB, POLES_B, state.thetaB, false);
+        }
+
+        // ---------- Phase trace ----------
+        var traceData = [];
+        var TRACE_MAX = 340;
+        function drawTrace() {
+          var W = trace._w || trace.clientWidth || 320, H = 96;
+          var ctx = tctx;
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = "#0a1120";
+          ctx.fillRect(0, 0, W, H);
+          // grid
+          ctx.strokeStyle = "rgba(120,140,175,.14)";
+          ctx.lineWidth = 1;
+          [-90, 90].forEach(function (deg) {
+            var y = H / 2 - (deg / 180) * (H / 2 - 6);
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+          });
+          // zero line
+          ctx.strokeStyle = "#43536f";
+          ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+          ctx.fillStyle = "#6b7d9c";
+          ctx.font = "10px sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText("+180\u00B0", 5, 12);
+          ctx.fillText("\u2212180\u00B0", 5, H - 5);
+          if (traceData.length < 2) return;
+          ctx.beginPath();
+          ctx.strokeStyle = state.locked ? "#57c8dc" : "#e8a33d";
+          ctx.lineWidth = 2;
+          for (var i = 0; i < traceData.length; i++) {
+            var x = (i / (TRACE_MAX - 1)) * W;
+            var y = H / 2 - (traceData[i] / 180) * (H / 2 - 6);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // ---------- Readouts ----------
+        function updateReadouts() {
+          var steps = Math.floor(state.stepFloat);
+          var mod = ((steps % LCM) + LCM) % LCM;
+          roStep.textContent = steps.toLocaleString("en-US");
+          roRevA.textContent = (steps / POLES_A).toFixed(2);
+          roRevB.textContent = (steps / POLES_B).toFixed(2);
+          var sep = Math.abs(wrapPi(driverAngle() - state.thetaB)) * 180 / Math.PI;
+          roPhase.textContent = sep.toFixed(1);
+          roReturns.textContent = state.returns.toLocaleString("en-US");
+          roCountdown.textContent = (LCM - mod).toLocaleString("en-US");
+          cycleBar.style.width = (mod / LCM * 100).toFixed(1) + "%";
+          var locked = state.coupling > LOCK_THRESHOLD;
+          if (locked !== state.locked) {
+            state.locked = locked;
+            lockPill.className = "lock-pill " + (locked ? "locked" : "slipping");
+            lockText.textContent = locked ? "LOCKED" : "SLIPPING";
+          }
+        }
+
+        function fireReturn() {
+          state.returns += 1;
+          state.pulse = 1;
+          state.bannerUntil = performance.now() + 2200;
+          banner.classList.add("show");
+        }
+
+        // ---------- Simulation ----------
+        var lastT = null;
+        function tick(now) {
+          if (lastT === null) lastT = now;
+          var dt = Math.min(0.05, (now - lastT) / 1000);
+          lastT = now;
+
+          if (state.playing && dt > 0) {
+            var wSteps = BASE_STEPS * state.speed;               // steps / sec
+            var wB = wSteps * TAU / POLES_B;                     // |ideal d(thetaB)/dt|, rad/sec
+            var psi = phaseError();
+            var K = state.coupling * K_FACTOR * Math.max(wB, 0.0001);
+            var naturalVel = wB * (1 + DETUNE);                  // B counter-rotates +, naturally fast
+            // When coupling = 0 the pull term vanishes on its own (K = 0) and B free-runs.
+            state.thetaB += (naturalVel + K * Math.sin(psi)) * dt;
+            state.stepFloat += wSteps * dt;
+
+            var whole = Math.floor(state.stepFloat);
+            if (whole !== state.lastWholeStep) {
+              if (whole > 0 && whole % LCM === 0 && state.lastWholeStep < whole) fireReturn();
+              state.lastWholeStep = whole;
+            }
+          }
+
+          if (state.pulse > 0) state.pulse = Math.max(0, state.pulse - dt * 0.55);
+          if (state.bannerUntil && now > state.bannerUntil) {
+            banner.classList.remove("show");
+            state.bannerUntil = 0;
+          }
+
+          traceData.push(phaseError() * 180 / Math.PI);
+          if (traceData.length > TRACE_MAX) traceData.shift();
+
+          drawScene(now);
+          drawTrace();
+          updateReadouts();
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        // ---------- Controls ----------
+        function setPlayUI() {
+          playLabel.textContent = state.playing ? "Pause" : "Play";
+          playIcon.innerHTML = state.playing ? "&#10073;&#10073;" : "&#9654;";
+        }
+        btnPlay.addEventListener("click", function () {
+          state.playing = !state.playing;
+          setPlayUI();
+        });
+        btnStep.addEventListener("click", function () {
+          // Advance the driver exactly one tooth pitch.
+          state.stepFloat = Math.floor(state.stepFloat) + 1;
+          var wB = TAU / POLES_B;
+          if (state.coupling > LOCK_THRESHOLD) {
+            // Locked: B sits at its locked position, offset by the steady-state lag.
+            var ratio = DETUNE / (state.coupling * K_FACTOR);
+            var psiSS = Math.asin(Math.max(-1, Math.min(1, ratio)));
+            state.thetaB = idealB() - psiSS;
+          } else {
+            // Slipping / free: B advances by its own natural pitch.
+            state.thetaB += wB * (1 + DETUNE);
+          }
+          var whole = Math.floor(state.stepFloat);
+          if (whole > 0 && whole % LCM === 0) fireReturn();
+          state.lastWholeStep = whole;
+          updateReadouts();
+        });
+        btnReset.addEventListener("click", function () {
+          state.stepFloat = 0;
+          state.thetaB = 0;
+          state.returns = 0;
+          state.lastWholeStep = 0;
+          state.pulse = 0;
+          traceData.length = 0;
+          banner.classList.remove("show");
+          updateReadouts();
+        });
+        speedIn.addEventListener("input", function () {
+          state.speed = parseFloat(speedIn.value);
+          speedOut.textContent = state.speed.toFixed(1) + "\u00D7";
+        });
+        coupIn.addEventListener("input", function () {
+          state.coupling = parseFloat(coupIn.value);
+          coupOut.textContent = state.coupling.toFixed(2);
+        });
+        setPlayUI();
+        updateReadouts();
+      })();
+    </script>
+  </body>
+</html>
