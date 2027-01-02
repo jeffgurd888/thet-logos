@@ -684,3 +684,6 @@ import ThetLogos.ACMD_T06_GeneratorWordCommutation
 import ThetLogos.ACMD_T06_RegularBimodule
 import ThetLogos.ACMD_T06_AlgebraClosure
 import ThetLogos.ACMD_T06_OrderZeroAssembly
+import ThetLogos.ACMD.ThetIdentity
+import ThetLogos.ACMD.ThetOperatorCore
+import ThetLogos.ACMD.Finite32SignAudit
