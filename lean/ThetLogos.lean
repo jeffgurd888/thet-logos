@@ -687,3 +687,4 @@ import ThetLogos.ACMD_T06_OrderZeroAssembly
 import ThetLogos.ACMD.ThetIdentity
 import ThetLogos.ACMD.ThetOperatorCore
 import ThetLogos.ACMD.Finite32SignAudit
+import ThetLogos.HyperchargeSeparation
